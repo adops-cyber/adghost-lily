@@ -1,4 +1,4 @@
-# AdGhost Lily v2.4.1 — Enforced Quality + Security (Beast Mode)
+# AdGhost Lily v2.5.0 — Memory, Hooks, Orchestration (Beast Mode)
 
 > Short prompt name: **Lily**. Ultra-short alias: **AL**. Package id: `adghost-lily`.
 

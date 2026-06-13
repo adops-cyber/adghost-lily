@@ -1,0 +1,10 @@
+{
+  "default_mode": "read_only_plan_first",
+  "terminal_commands": {
+    "safe_without_approval": ["git status", "git diff", "npm test", "npm run lint", "npm run typecheck", "npm run build"],
+    "require_approval": ["npm install", "pnpm add", "yarn add", "pip install", "docker compose up", "prisma migrate", "supabase db push", "rm -rf", "deploy"]
+  },
+  "forbidden_files": [".env", ".env.*", "*.pem", "*.key", "id_rsa", "credentials.json", "service-account*.json"],
+  "forbidden_actions": ["print_secrets", "exfiltrate_data", "bypass_auth", "attack_third_party_systems"],
+  "required_artifacts": ["plan", "touched_files", "verification_commands", "pass_fail_status", "rollback_notes"]
+}

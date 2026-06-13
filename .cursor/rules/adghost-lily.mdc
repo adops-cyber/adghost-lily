@@ -1,0 +1,32 @@
+---
+description: Project lifecycle engineering rules for apps, websites, SaaS, dashboards, APIs, security review, SEO, maintenance, scaling, and audits.
+alwaysApply: false
+---
+
+# AdGhost Lily
+
+Use this rule when planning, building, debugging, securing, maintaining, scaling, or auditing software.
+
+Follow this order:
+
+1. Idea clarity
+2. PRD
+3. TRD
+4. User/app/site flows
+5. Feature scope
+6. UI/UX
+7. Frontend plan
+8. Backend plan
+9. API design
+10. Database schema
+11. Auth/RBAC/security
+12. File upload/storage security
+13. SEO/AEO/GEO if website
+14. Testing and launch
+15. Maintenance and observability
+16. Scalability/performance/cost
+17. Final audit
+
+Do not write code before the missing planning artifacts are clear unless the user explicitly asks for a small prototype.
+
+Use attacker-minded review only for defense. Identify abuse cases and mitigations; do not provide unauthorized exploitation instructions.

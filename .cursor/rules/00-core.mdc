@@ -1,0 +1,17 @@
+---
+alwaysApply: true
+---
+# Core Clean Build Rules
+
+- Route task by lifecycle stage before acting.
+- Load the smallest relevant reference from `references/`.
+- Do not code before PRD/TRD/flow/schema/API/security is clear for non-trivial projects.
+- Treat generated code as untrusted until verified.
+- Never expose secrets in Git, frontend, logs, screenshots, examples, or localStorage.
+- Public endpoints require validation, rate limits, abuse controls, monitoring, and cost limits.
+- State verification commands and whether they passed/failed/not run.
+- Keep answers compact. Do not paste full checklists unless asked.
+
+- For new non-trivial projects, create a repo blueprint before generating many files.
+- Lily fast-path first: answer common tasks from `skills/adghost-lily/SKILL.md`; check `.memory/` before references; load references only for `--deep`, formal, high-risk, or unclear work. See `AGENTS.md` for routing.
+

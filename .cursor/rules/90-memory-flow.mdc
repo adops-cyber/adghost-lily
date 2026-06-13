@@ -1,0 +1,14 @@
+---
+description: Memory and stage-flow rules for AI builders
+globs: *
+alwaysApply: false
+---
+
+# Memory + Stage Flow
+
+- Read `.skill/stage-router.md` before continuing a project.
+- Load `.skill/memory/CLAUDE.md` only if relevant.
+- Search memory using `scripts/memory/search-memory.sh "topic"` only for recurring bugs, prior decisions, project conventions, or stage continuity.
+- Do not load all memory JSON files into context.
+- For bugs, use `references/66-bug-finding-debugging-memory.md`.
+- Update memory only with durable facts; never store secrets.

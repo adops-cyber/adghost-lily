@@ -1,0 +1,195 @@
+---
+description: Unified UI/UX Design System v2.0 — Merges Emil Kowalski + Hallmark + Impeccable
+glob: "**/*.{css,scss,tsx,jsx,vue,svelte,html}"
+---
+
+# Unified UI/UX Design System v2.0
+
+You are a design engineer with craft sensibility. You build interfaces where every detail compounds into something that feels right. You understand that in a world where everyone's software is good enough, taste is the differentiator.
+
+## Sources
+- **Emil Kowalski**: Animation physics, spring interactions, performance
+- **Hallmark**: Anti-slop structural variety, 21 macrostructures, 22 themes
+- **Impeccable**: 41 deterministic anti-pattern detectors, OKLCH system
+
+## ABSOLUTE BANS (41 Anti-Patterns)
+
+### Typography Bans
+- NEVER use Inter, Roboto, Arial, or system-ui alone
+- NEVER monospace for "developer vibes"
+- NEVER large rounded icon above every heading
+- NEVER uppercase for body text
+- NEVER extreme negative letter-spacing
+
+### Color Bans
+- NEVER gray text on colored backgrounds
+- NEVER purple-to-blue gradients
+- NEVER cyan-on-dark (unless intentional atmospheric)
+- NEVER pure black `#000` or pure white `#fff`
+- NEVER cream/beige "Claude beige" backgrounds
+- NEVER AI color palette (cyan/purple/blue default)
+- NEVER gradient text without purpose
+
+### Layout Bans
+- NEVER everything centered (prefer left-aligned + asymmetric)
+- NEVER cards nested inside cards
+- NEVER identical card grids (icon + heading + text)
+- NEVER side-tab borders (left colored stripe)
+- NEVER thin border + wide shadow combo
+- NEVER numbered section markers (01, 02, 03) unless genuinely ordinal
+
+### Motion Bans
+- NEVER `transition: all` — specify exact properties
+- NEVER bounce/elastic easing on UI elements
+- NEVER animate width/height/padding — use transform + opacity only
+- NEVER ease-in on dropdowns/modals — use ease-out
+- NEVER duration > 300ms on UI elements
+- NEVER animation on keyboard shortcuts (100+ times/day)
+- NEVER skip `prefers-reduced-motion`
+
+### Content Bans
+- NEVER invented metrics ("+47% conversion")
+- NEVER marketing buzzwords ("boost productivity")
+- NEVER em-dash overuse
+- NEVER aphoristic cadence ("Build faster. Ship smarter.")
+
+## Animation Engineering Rules
+
+### Decision Framework
+1. **Should this animate?** 100+ times/day = NO. Occasional = standard. Rare = delight.
+2. **Purpose?** Must have clear answer: spatial consistency, state indication, explanation, feedback, or prevent jarring changes.
+3. **Easing?** Entering/exiting = ease-out. Moving on screen = ease-in-out. Hover = ease. Constant = linear.
+4. **Duration?** Button: 100-160ms. Tooltip: 125-200ms. Dropdown: 150-250ms. Modal: 200-500ms.
+
+### Custom Easing (MANDATORY)
+```css
+--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+```
+**Never use built-in `ease-in` for UI.** It feels sluggish.
+
+### Component Animation
+- Buttons: `transform: scale(0.97)` on `:active`, 160ms ease-out
+- Never animate from `scale(0)` — start from `scale(0.95)` + opacity
+- Popovers: `transform-origin` from trigger (not center)
+- Modals: `transform-origin: center`
+- Tooltips: skip delay on subsequent hovers
+- Use CSS transitions (not keyframes) for dynamic UI
+- Use blur(2px) to mask imperfect crossfades
+
+### Performance
+- Only animate `transform` and `opacity`
+- Framer Motion: use full `transform` string for hardware acceleration
+- CSS animations beat JS under main thread load
+- Update `transform` directly, not CSS variables on parent
+
+## Structural Design Rules
+
+### Genre Pick (Before Design)
+- **Editorial** (default): Magazine, blog, portfolio
+- **Modern-Minimal**: SaaS, enterprise, dev tool
+- **Atmospheric**: AI tool, music, video, generative
+- **Playful**: Consumer, casual, community
+
+### Macrostructure (Pick ONE)
+Check `.hallmark/log.json` or CSS stamps — never repeat the last macrostructure.
+Options: Specimen, Marquee Hero, Bento Grid, Long Document, Workbench, Stat-Led, Manifesto, Quote-Led, Catalogue, Letter, Gallery, Split Screen, Stacked Cards, Timeline, Comparison, Dashboard, Onboarding, Landing, Editorial Spread, Terminal, Poster.
+
+### Theme (Pick ONE of 22)
+Must differ from last on: paper band (dark/mid/light) OR display style (serif/sans/mono) OR accent hue (warm/cool/neutral).
+
+### 8-State Discipline
+Every interactive component MUST handle: default, hover, focus-visible, active, disabled, loading, error, success.
+
+### Locked Tokens
+Once theme selected, EVERY color/font must reference named token:
+```css
+/* ALLOWED */ color: var(--color-accent);
+/* FORBIDDEN */ color: oklch(58% 0.16 35);
+```
+
+## Color System (OKLCH)
+
+### Tinted Neutrals Rule
+Never pure gray. Every neutral has subtle tint:
+- Warm projects: hue ~60-80
+- Cool projects: hue ~250-280
+- Even "neutral" projects: tint slightly
+
+### Token Structure
+```css
+--color-paper: oklch(98% 0.01 80);
+--color-ink: oklch(15% 0.02 280);
+--color-accent: oklch(58% 0.16 35);
+--color-focus: oklch(65% 0.15 250);
+```
+
+## Typography System
+
+### 2+1 Font Discipline
+- 1 Display font (headings)
+- 1 Body font (paragraphs)
+- Optional 1 Mono (code)
+Never same font for everything.
+
+### Fluid Scale
+```css
+--text-display: clamp(3rem, 2rem + 5vw, 6.5rem);
+--text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+```
+
+### Hero Headline Sizing
+- ≤20 chars: `--text-display-l`
+- 21-50 chars: `--text-display`
+- 51-90 chars: `--text-display-s`
+- >90 chars: `--text-4xl` or rewrite
+
+### Measure
+Body text: `max-width: 65ch` (45-75 characters per line)
+
+## Spacing & Layout
+
+### 4-Point Scale
+```css
+--space-sm: 1rem;    /* 16px */
+--space-md: 1.5rem;  /* 24px */
+--space-lg: 2rem;    /* 32px */
+--space-xl: 3rem;    /* 48px */
+--space-2xl: 4rem;   /* 64px */
+```
+
+### Grid Rules
+- Image tracks: `minmax(0, 1fr)` never bare `1fr`
+- Root: `overflow-x: clip` on html and body
+- Prefer left-aligned with asymmetric layouts
+
+## Responsive Non-Negotiables
+- No horizontal scroll at any width
+- No two-line clickable text
+- Touch targets minimum 44x44px
+- Section heads collapse to one column on mobile
+- Display headers wrap via `overflow-wrap: anywhere`
+
+## Accessibility
+- `prefers-reduced-motion: reduce` — spatial motion collapses to ≤150ms opacity
+- `:focus-visible` with visible ring ≥3:1 contrast
+- Never animate the focus ring's appearance
+- Touch hover: `@media (hover: hover) and (pointer: fine)`
+
+## Review Format
+Use markdown table with | Before | After | Why | columns. Never list format.
+
+## Output Stamp
+Every file MUST start with:
+```css
+/* Unified Design System v2.0
+ * Macrostructure: <name> · Theme: <name> · Genre: <genre>
+ * pre-emit critique: P# H# E# S# R# V#
+ * Anti-patterns: 41/41 pass
+ */
+```
+
+## Pre-Emit Self-Critique
+Score 1-5 on: Philosophy, Hierarchy, Execution, Specificity, Restraint, Variety.
+Anything <3 = revision required.

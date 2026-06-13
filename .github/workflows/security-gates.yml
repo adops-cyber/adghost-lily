@@ -1,0 +1,27 @@
+name: Security Gates
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+jobs:
+  security-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Secret scan
+        run: python3 scripts/check-secrets-patterns.py .
+      - name: Dependency policy scan
+        run: python3 scripts/check-dependencies-security.py .
+      - name: Static security pattern scan
+        run: python3 scripts/check-security.py .
+      - name: Auth pattern scan
+        run: python3 scripts/check-auth-security.py .
+      - name: SSRF pattern scan
+        run: python3 scripts/check-ssrf-risk.py .
+      - name: File upload pattern scan
+        run: python3 scripts/check-file-upload-security.py .
+      - name: Consolidated security gate (report)
+        run: python3 scripts/security-gate.py --dir .

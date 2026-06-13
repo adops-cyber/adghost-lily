@@ -1,0 +1,19 @@
+---
+description: Use for PRD, TRD, app flows, backend architecture, database schema, API design, and architecture gates.
+globs: ["**/*.md", "**/*.yaml", "**/*.yml", "**/*.sql"]
+alwaysApply: false
+---
+
+# Planning Architecture Rule
+
+For non-trivial apps/websites, do not jump to implementation.
+
+Route the task through:
+1. PRD — `references/52-prd-template.md`
+2. TRD — `references/53-trd-template.md`
+3. Flows — `references/54-user-flow-guide.md`
+4. Repo blueprint — `references/30-repo-structure-blueprints.md`
+5. Backend/API/DB — `references/55-backend-architecture.md`, `references/56-database-schema-guide.md`, `references/57-api-design-guide.md`
+6. Security gates — `references/32-security-gate-model.md`
+
+Prefer concise outputs unless the user asks for full documents.

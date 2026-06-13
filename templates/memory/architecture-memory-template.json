@@ -1,0 +1,11 @@
+{
+  "system_context": {
+    "users": [],
+    "external_systems": [],
+    "deployment": "[TO BE DEFINED]"
+  },
+  "containers": [],
+  "data_stores": [],
+  "key_flows": [],
+  "adrs": []
+}

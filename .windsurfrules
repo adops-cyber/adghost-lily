@@ -1,0 +1,5 @@
+Use AGENTS.md as the main router. Keep context lean. Do not load all references. For each task, identify stage, load only the relevant reference, make small changes, and verify.
+
+Never expose secrets. Public APIs need validation, rate limits, abuse controls, and monitoring. File uploads are hostile. Do not claim success without tests/build/lint/typecheck or clear not-run status.
+
+For multi-file work, produce a plan first: files to touch, risks, verification commands, rollback notes.

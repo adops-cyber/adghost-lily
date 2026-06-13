@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.7.0",
+  "session_id": "sess-YYYY-MM-DD-001",
+  "started_at": "YYYY-MM-DDTHH:MM:SSZ",
+  "last_activity": "YYYY-MM-DDTHH:MM:SSZ",
+  "agent": "[claude|cursor|codex|antigravity|copilot|other]",
+  "stage": {
+    "number": 1,
+    "name": "Idea Discussion",
+    "status": "in_progress"
+  },
+  "summary": "[short session summary]",
+  "files_touched": [],
+  "commands_run": [],
+  "errors_encountered": [],
+  "decisions_made": [],
+  "docs_referenced": [],
+  "tests_run": [],
+  "security_findings": [],
+  "next_tasks": [],
+  "do_not_store": [
+    "secrets",
+    "tokens",
+    "private keys",
+    "full .env contents",
+    "personal data not needed for engineering"
+  ]
+}

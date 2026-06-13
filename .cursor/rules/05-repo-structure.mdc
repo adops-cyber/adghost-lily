@@ -1,0 +1,12 @@
+---
+description: Use when creating or restructuring a repo, scaffolding a new project, or deciding monorepo vs single repo.
+globs: ["**/*"]
+alwaysApply: false
+---
+# Repo Structure Rules
+
+- Before major code generation, create a repo blueprint.
+- Use `references/30-repo-structure-blueprints.md` and, if stack is known, `references/31-stack-specific-repo-patterns.md`.
+- Do not put secrets, env values, generated junk, or runtime artifacts in source folders.
+- Separate docs, frontend, backend, database, workers, shared packages, infra, scripts, and tests.
+- Explain boundaries and verification commands.

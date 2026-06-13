@@ -1,0 +1,16 @@
+---
+description: UI/UX design-system router. Load detailed rules only for design, UI polish, animation, visual QA, or 3D website tasks.
+globs: **/*.{tsx,jsx,css,scss,mdx,html,astro,vue,svelte}
+alwaysApply: false
+---
+# UI/UX Design Router
+
+Use this only for UI/UX work. Do not load large design references during backend, database, auth, or deployment tasks.
+
+Load when needed:
+- references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md
+- references/ui-ux-design/3D_MOTION_SYSTEM.md
+- .cursor/rules/ui-ux/00-unified-design-system.mdc
+- .cursor/rules/ui-ux/10-3d-motion-system.mdc
+
+Before emitting UI: define genre, macrostructure, theme, tokens, component states, accessibility checks, and motion/performance budget.

@@ -1,0 +1,46 @@
+{
+  "version": "1.6.0",
+  "auto_save": {
+    "on_commit": true,
+    "on_file_save": false,
+    "interval_minutes": 30
+  },
+  "retention": {
+    "session_memory_days": 7,
+    "snapshot_count": 10,
+    "archive_after_days": 30
+  },
+  "load_policy": {
+    "hot_memory": true,
+    "session_memory": "on_continue",
+    "deep_memory": "on_demand"
+  },
+  "agents": {
+    "claude": {
+      "load_on_start": [
+        "hot",
+        "stage-router"
+      ],
+      "write_on_complete": [
+        "sessions/current"
+      ]
+    },
+    "cursor": {
+      "load_on_start": [
+        "hot",
+        "stage-router"
+      ],
+      "write_on_complete": [
+        "sessions/current"
+      ]
+    },
+    "codex": {
+      "load_on_start": [
+        "stage-router"
+      ],
+      "write_on_complete": [
+        "sessions/current"
+      ]
+    }
+  }
+}

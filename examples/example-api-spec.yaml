@@ -1,0 +1,16 @@
+openapi: 3.1.0
+info:
+  title: Invoice Tracker API
+  version: 1.0.0
+paths:
+  /invoices:
+    get:
+      summary: List invoices
+      responses:
+        '200':
+          description: Invoice list
+    post:
+      summary: Create invoice
+      responses:
+        '201':
+          description: Invoice created

@@ -1,0 +1,11 @@
+# Optional Ruler config example.
+# Ruler can distribute one source of instructions into multiple agent-specific files.
+
+[agents]
+claude = true
+cursor = true
+codex = true
+copilot = true
+
+[paths]
+source = ".ruler/instructions"

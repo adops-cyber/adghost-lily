@@ -1,0 +1,14 @@
+---
+description: Compact Cursor UI/UX router. Load the full design reference only for UI/design tasks.
+globs: **/*.{tsx,jsx,css,scss,html,astro,vue,svelte,mdx}
+alwaysApply: false
+---
+# UI/UX Router
+
+Use only when designing or reviewing UI.
+
+Load detailed references on demand:
+- references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md
+- references/ui-ux-design/agent-rules/cursor-unified-design-system-full.mdc
+
+Before emitting UI, state: genre, macrostructure, theme, tokens, component states, accessibility checks, and performance/motion budget.

@@ -1,0 +1,14 @@
+---
+description: Compact Cursor 3D/motion router. Load only when user asks for 3D or advanced motion.
+globs: **/*.{tsx,jsx,css,scss,html,astro,vue,svelte,mdx}
+alwaysApply: false
+---
+# 3D/Motion Router
+
+Use only for 3D, WebGL, scroll motion, Framer Motion, GSAP, or R3F work.
+
+Load detailed references on demand:
+- references/ui-ux-design/3D_MOTION_SYSTEM.md
+- references/ui-ux-design/agent-rules/cursor-3d-motion-system-full.mdc
+
+Default to CSS transforms/Framer Motion before R3F. Use R3F only when true WebGL is needed.

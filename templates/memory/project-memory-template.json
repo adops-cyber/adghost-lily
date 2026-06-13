@@ -1,0 +1,22 @@
+{
+  "version": "1.6.0",
+  "created_at": "",
+  "updated_at": "",
+  "project": {
+    "name": "[PROJECT_NAME]",
+    "description": "[PROJECT_DESCRIPTION]",
+    "stage": 1,
+    "stage_name": "Idea Discussion",
+    "stage_progress": 0,
+    "tech_stack": {
+      "frontend": "[TO BE DEFINED]",
+      "backend": "[TO BE DEFINED]",
+      "database": "[TO BE DEFINED]",
+      "auth": "[TO BE DEFINED]",
+      "hosting": "[TO BE DEFINED]"
+    }
+  },
+  "milestones": [],
+  "active_tasks": [],
+  "recent_decisions": []
+}

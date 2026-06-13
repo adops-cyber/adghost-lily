@@ -1,0 +1,21 @@
+{
+  "coding_conventions": {
+    "naming": {
+      "files": "kebab-case for utilities, PascalCase for components",
+      "components": "PascalCase",
+      "functions": "camelCase verb-first",
+      "constants": "UPPER_SNAKE_CASE",
+      "types": "PascalCase"
+    },
+    "structure": {
+      "imports_order": [
+        "runtime/framework",
+        "third-party",
+        "project absolute",
+        "project relative"
+      ],
+      "error_handling": "structured errors with safe logging"
+    }
+  },
+  "patterns": []
+}

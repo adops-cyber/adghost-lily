@@ -53,11 +53,12 @@ command:
 | `/lily judge-response` | read-only | yes | none |
 | `/lily fix-one` | patch-proposal after approval | yes | none unless risky change |
 | `/lily audit repo --simple` | read-only | yes | none unless `--deep` |
-| `/lily audit repo` | read-only | yes | one-if-needed for large/unclear repos |
+| `/lily audit repo` / `full` | read-only (auto-chains all scans) | yes | one-if-needed for large/unclear repos |
 | `/lily audit ui` | read-only | yes | one-if-needed for tokens/design-system/motion |
 | `/lily audit frontend` | read-only | yes | one-if-needed for complex framework issues |
 | `/lily audit backend` | read-only | yes | one-if-needed for architecture/API/DB deep dive |
 | `/lily audit security` | read-only | yes | one-if-needed for high-risk auth/upload/deploy |
+| `/lily audit docs` | read-only | yes | none unless `--deep` |
 | `/lily bug <issue>` | diagnose-first | yes | one-if-needed if memory/evidence is insufficient |
 | `/lily prp <feature>` | plan-only | yes | one-if-needed for formal PRP |
 | `/lily handoff` | summary-only | yes | none unless memory system is missing |
@@ -71,6 +72,8 @@ command:
 ## Default safety
 
 - Audit commands are read-only.
+- `/lily audit repo` and `/lily audit full` are comprehensive: one pass over security + structure + frontend + backend + UI + docs/code, merged into a single consolidated report. Do not equate `repo` with structure-only.
+- Read-only steps auto-chain. Never ask permission between scans or file reads; finish the audit, then give one ranked next-action list. Approval is required only before a write/fix.
 - Bug commands are diagnose-first, then patch-proposal.
 - Build/fix commands require PRD/TRD/repo map or a PRP for non-trivial work.
 - Auth, database, migration, dependency, deployment, delete, or large refactor changes require explicit approval.

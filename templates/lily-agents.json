@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "note": "Machine-readable registry for Lily personas and subagent orchestration. The host IDE (Cursor Task tool, Claude Code subagents, Antigravity subagents) performs the actual spawning; Lily supplies the recipe. SAFETY: read-only subagents may run in parallel; any write/fix is serialized and approved.",
+  "personas": {
+    "product-architect": { "use": "idea, PRD, scope", "concerns": "problem, users, goals, success metrics" },
+    "system-architect": { "use": "TRD, architecture", "concerns": "boundaries, tradeoffs, scalability" },
+    "backend-engineer": { "use": "backend, API", "concerns": "services, validation, errors, integration" },
+    "frontend-engineer": { "use": "frontend code", "concerns": "components, state, routing, API client" },
+    "ui-ux-auditor": { "use": "UI/UX, design", "concerns": "hierarchy, spacing, responsive, accessibility, conversion" },
+    "database-engineer": { "use": "schema, data", "concerns": "indexes, constraints, migrations, RLS" },
+    "security-reviewer": { "use": "security (defensive only)", "concerns": "authz, secrets, uploads, SSRF, dependency risk" },
+    "qa-test-engineer": { "use": "testing", "concerns": "coverage, regression, smoke/e2e" },
+    "devops-sre": { "use": "launch, ops", "concerns": "deploy, rollback, monitoring, incidents" },
+    "seo-growth": { "use": "SEO, content", "concerns": "metadata, schema, IA, conversion" },
+    "bug-investigator": { "use": "bug, debug", "concerns": "evidence, root cause, smallest fix" },
+    "technical-writer": { "use": "docs, handoff", "concerns": "clarity, accuracy, maintainability" }
+  },
+  "subagents": {
+    "audit-security": {
+      "persona": "security-reviewer", "scope": "security", "mode": "read-only", "parallel_safe": true,
+      "run": "python scripts/security-gate.py --dir .",
+      "returns": "security score, verdict, blockers, top issues"
+    },
+    "audit-frontend": {
+      "persona": "frontend-engineer", "scope": "frontend", "mode": "read-only", "parallel_safe": true,
+      "run": null,
+      "returns": "frontend score, top issues (components, state, a11y, perf)"
+    },
+    "audit-backend": {
+      "persona": "backend-engineer", "scope": "backend", "mode": "read-only", "parallel_safe": true,
+      "run": null,
+      "returns": "backend score, top issues (routes, validation, errors, auth, db)"
+    },
+    "audit-ui": {
+      "persona": "ui-ux-auditor", "scope": "ui", "mode": "read-only", "parallel_safe": true,
+      "run": null,
+      "returns": "ui score, top issues (hierarchy, spacing, contrast, states, conversion)"
+    },
+    "audit-docs": {
+      "persona": "technical-writer", "scope": "docs", "mode": "read-only", "parallel_safe": true,
+      "run": null,
+      "returns": "docs score, top issues (README accuracy, setup, stale docs)"
+    },
+    "verify-changes": {
+      "persona": "qa-test-engineer", "scope": "tests", "mode": "read-only", "parallel_safe": false,
+      "run": "python scripts/verify-changes.py",
+      "returns": "lint/typecheck/test/build pass-fail"
+    },
+    "apply-fix": {
+      "persona": "backend-engineer", "scope": "any", "mode": "apply-after-approval", "parallel_safe": false,
+      "run": null,
+      "returns": "minimal diff, verification, rollback"
+    }
+  },
+  "orchestrations": {
+    "audit-repo-parallel": {
+      "goal": "Comprehensive repo audit using parallel read-only persona subagents.",
+      "fan_out": ["audit-security", "audit-frontend", "audit-backend", "audit-ui", "audit-docs"],
+      "merge": "One report: overall health, per-area scores, ranked top-10 fixes, fix order, next actions.",
+      "rule": "All members are read-only and parallel_safe. Merge, then propose fixes serially via apply-fix with approval."
+    },
+    "feature-build": {
+      "goal": "Plan then build a feature safely.",
+      "sequence": ["audit-backend", "apply-fix", "verify-changes", "audit-security"],
+      "rule": "Plan/analyze in parallel where read-only; writes (apply-fix) run one at a time; verify + security gate before done."
+    }
+  }
+}

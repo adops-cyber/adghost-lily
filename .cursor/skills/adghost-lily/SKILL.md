@@ -30,6 +30,21 @@ Never load the whole pack for a scoped task.
 
 ---
 
+## Agentic Coding Loop (default for write / build / fix / refactor)
+
+This is the core that reduces errors and tokens. Run it top-to-bottom; stop at the first gate that fails.
+
+1. **Locate before reading.** Grep the symbol/file first. Read only the needed range; never full-read a file > 500 lines. Never re-read a file already seen this session.
+2. **Reuse, don't invent.** Match existing patterns, names, and libraries. Never invent an API, package, flag, or config — verify it exists or mark it `Unknown`.
+3. **Scope gate.** > 3 files, or risky surface (auth, DB, migration, deploy, secrets, payments, public endpoint, package install) → stop, plan, get approval via `/lily fix-one` or `/lily prp`. Otherwise proceed.
+4. **Edit as diffs.** Smallest safe change, one concern per edit, no full-file rewrites, no narration comments.
+5. **Verify once at the end.** `python3 scripts/verify-changes.py` (lint/typecheck/test/build). Security-touching change → also `python3 scripts/security-gate.py`. No "done" and no "tests pass" claim without the script output; if it didn't run, status is "NOT verified".
+6. **Record.** One-line handoff + memory note (decision, risky file, next task). Never store secrets.
+
+Waste/risk to avoid: re-reading seen files, re-running lint after every edit, speculative exploration, broad refactors without approval, and claiming success without evidence.
+
+---
+
 ## Zero-Reference Fast Paths
 
 Use these directly from this file. Do **not** load a reference unless the user asks for `--deep` or the repo evidence is insufficient.
@@ -171,17 +186,50 @@ Run `python3 scripts/verify-changes.py` (or `--quick` for lint+typecheck only). 
 
 Never claim tests pass without this output. Deep detail: `references/94-enforced-verification.md`.
 
-### `/lily audit <scope>` — repo · ui · frontend · backend · security
+### `/lily audit <scope>` — repo · full · ui · frontend · backend · security · docs
 
-Mode: `read-only`. Persona matches scope. No edits unless `--fix`. Return: score/health, top 10 issues max, risk, fix order, files to inspect.
+Mode: `read-only`. Persona matches scope. No edits unless `--fix`.
+
+**Auto-chain rule (no prompt spam):** read-only steps run back-to-back inside one audit. Never stop to ask "shall I run X now?" / "should I scan Y?" between read-only scans or file reads. Only pause for approval before a write/fix. Deliver the full result in one message.
+
+**`/lily audit repo` = `/lily audit full` = comprehensive.** It does NOT mean "structure only". It runs every area below in a single pass, then merges everything into ONE consolidated report. Run all of these without asking between them:
+
+- Security: `python3 scripts/security-gate.py --dir <app-source>` (all six scanners).
+- Structure/health: naming, package files, scripts, env examples, generated junk, CI, memory.
+- Frontend: components, routing, state, API client, forms, loading/error states, a11y, bundle/perf.
+- Backend: routes, services, validation, error handling, logging, auth middleware, DB access, jobs/queues, integrations.
+- UI/UX: hierarchy, spacing, contrast, mobile, CTA clarity, loading/empty/error states, conversion friction.
+- Docs/code: README accuracy, setup/run steps, env docs, dead/duplicated code, TODO/FIXME, test coverage.
+
+Scoped audits (`ui`/`frontend`/`backend`/`security`/`docs`) check only their own column. Use `--simple` for the owner scorecard (top 5, no deep theory).
 
 | Scope | Check |
 |---|---|
-| repo | structure, naming, package files, scripts, env examples, docs, tests, CI, memory, security basics, generated junk |
+| repo / full | every row below, merged into one report (no mid-audit prompts) |
 | ui | hierarchy, spacing, alignment, typography, contrast, mobile, CTA clarity, loading/empty/error states, form UX, accessibility, consistency, conversion friction |
 | frontend | components, routing, state, API client, forms, loading/error states, a11y basics, hydration/render, bundle/perf, tests |
 | backend | routes, services, validation, error handling, logging, auth middleware, DB access, jobs/queues, integrations, tests |
 | security | secrets, dependency risk, auth, authorization, API validation, rate limits, CORS, uploads, SSRF, env exposure, deploy risk (defensive output only; no offensive instructions) |
+| docs | README accuracy, setup/run steps, env/config docs, API docs, changelog, stale or missing docs |
+
+Comprehensive output (`repo`/`full`) — one message, no "shall I run X?" between scans:
+
+```txt
+## Overall health: __/100
+## Per-area scores
+- Security: __/100 (verdict)
+- Frontend: __/100
+- Backend: __/100
+- UI/UX: __/100
+- Structure: __/100
+- Docs/Code: __/100
+## Top issues (ranked, max 10) — area · severity · file
+## Risk level: Low / Medium / High / Critical
+## Fix order (1..n, highest impact first)
+## Suggested next actions — do these now, in order
+```
+
+Scoped output (single area): score/health, top 10 issues max, risk, fix order, files to inspect. End with the next action; do not chain a permission prompt.
 
 ### `/lily bug <issue>`
 
@@ -222,45 +270,53 @@ Return: current stage, blocker if any, next single action, why it matters, one p
 
 ---
 
-## Tight Command Table
+## Command Index
 
-| Command | Default mode | Fast path | Load reference only when |
-|---|---|---:|---|
-| `/lily doctor` | read-only | Yes | never (runs scripts) |
-| `/lily owner audit` | read-only | Yes | never unless `--deep` |
-| `/lily token audit` | read-only | Yes | never unless `--deep` |
-| `/lily judge-response` | read-only | Yes | never |
-| `/lily fix-one` | patch-after-approval | Yes | never unless risky change |
-| `/lily verify` | read-only (runs checks) | Yes | never |
-| `/lily secure` | read-only (runs scanners) | Yes | high-risk auth/upload/deploy |
-| `/lily gate <feature>` | read-only | Yes | never unless `--deep` |
-| `/lily audit repo --simple` | read-only | Yes | never unless `--deep` |
-| `/lily audit repo` | read-only | Yes | repo is large/unclear or `--deep` |
-| `/lily audit ui` | read-only | Yes | design-system/tokens/3D motion required |
-| `/lily audit frontend` | read-only | Yes | complex framework issue |
-| `/lily audit backend` | read-only | Yes | architecture/API/DB deep dive |
-| `/lily audit security` | read-only | Yes | high-risk auth/upload/SSRF/deploy review |
-| `/lily bug <issue>` | diagnose-first | Yes | complex recurring bug or no evidence |
-| `/lily prp <feature>` | plan-only | Yes | formal PRP template needed |
-| `/lily handoff` | summary-only | Yes | never unless memory system missing |
-| `/lily next` | planning-light | Yes | never |
-| `/lily start` | planning-light | Partial | PRD/idea detail needed |
-| `/lily prd` | plan-only | Partial | formal PRD requested |
-| `/lily trd` | plan-only | Partial | formal TRD requested |
-| `/lily execute-prp` | apply-after-approval | No | always use PRP + permission policy |
-| `/lily final-audit` | read-only | Partial | pre-ship/deep audit |
+Each command's mode/output is defined in its fast-path section above. Full mode + reference policy: `references/80-lily-command-router.md`.
 
-Alias: `/al` means `/lily`.
+- **Audit/review:** `/lily audit repo|full|ui|frontend|backend|security|docs` (`--simple` = owner scorecard) · `/lily owner audit` · `/lily final-audit`
+- **Quality gates:** `/lily verify` · `/lily secure` · `/lily gate <feature>` · `/lily doctor` · `/lily token audit` · `/lily judge-response`
+- **Build/fix:** `/lily fix-one` · `/lily prp <feature>` · `/lily execute-prp --approved` · `/lily bug <issue>`
+- **Orchestrate:** `/lily orchestrate <goal>` · `/lily audit repo --parallel` (parallel read-only subagents; writes stay serial)
+- **Plan/flow:** `/lily start` · `/lily prd` · `/lily trd` · `/lily next` · `/lily handoff`
+
+All audits are read-only and auto-chain (no mid-audit prompts). Any build/fix touching auth, DB, migrations, deploy, secrets, payments, or installs needs approval. Alias: `/al` = `/lily`.
 
 ---
 
-## Memory-First Rule
+## Memory-First Boot Sequence (run every session — cross-platform, no bash needed)
 
-For existing repos, memory is cheaper than references. Check in order: `.memory/` → `.skill/memory/` → latest session/handoff → README/architecture → reference only if needed.
+Memory is what makes Lily feel like it remembers. It is file-based and agent-driven, so it works on Windows/PowerShell too.
 
-Use memory for: stack, architecture, conventions, current stage, prior bugs, risky files, decisions, next tasks.
-Never store: secrets, credentials, keys, full logs, full code dumps, failed attempts.
-If memory conflicts with repo files, the repo wins; mark stale memory as stale.
+**On task start:**
+
+1. **Memory-first:** read `.memory/hot-memory.md` before loading any reference. If `.memory/` is missing, create it — `pwsh scripts/init-memory.ps1` (Windows) or `bash scripts/setup-project.sh` (mac/Linux); if neither can run, create `.memory/hot-memory.md` directly from `templates/memory/CLAUDE_MEMORY.md`.
+2. Recover from memory: stack, conventions, current stage, prior bugs, risky files, decisions, next tasks.
+3. **Load exactly one expert reference for the task domain** (Stage Router below). Never answer a design / bug / backend / API / app-flow task generically — open the matching reference first.
+
+**On task end (always):**
+
+4. Append to `.memory/hot-memory.md`: one line each for the decision made, files touched, and the next task; keep "Decisions" and "Next 3 Tasks" current. Never store secrets, keys, tokens, or full logs.
+
+If memory conflicts with repo files, the repo wins (mark stale memory stale). Keep `hot-memory.md` under ~150 lines; archive old entries.
+
+### Auto-journal (IDE hooks — all editors)
+
+IDE hooks run `scripts/lily-journal.py` automatically after edits/commands and append each action to `.memory/session-journal.md`. This is harness-run, so the model cannot skip it. Configs ship for: Cursor `.cursor/hooks.json`, Claude Code `.claude/settings.json`, Antigravity `.agents/hooks.json`. Run `python scripts/setup-hooks.py` once per machine to bake in the correct interpreter (`python`/`py` on Windows, `python3` on mac/Linux). The journal is the literal activity log; `hot-memory.md` is the decisions/why. On continuation, read both.
+
+### Developer Toolchain (scripts that actually run — no slop)
+
+| Need | Command |
+|---|---|
+| Security audit (6 scanners) | `python scripts/security-gate.py --dir <src>` |
+| Verify "done" (lint/type/test/build) | `python scripts/verify-changes.py` |
+| Grade a response vs the form | `python scripts/check-execution-form.py <file>` |
+| Install / self-check | `python scripts/check-lily-install.py` |
+| Init memory (Windows) | `pwsh scripts/init-memory.ps1` |
+| Wire IDE journal hooks (per machine) | `python scripts/setup-hooks.py` |
+| Validate persona/subagent registry | `python scripts/check-agents.py` |
+
+"Analyze code / find errors / security audit" = run the scanners + verify, read the real output, then answer in the Execution Form. Never report a result no script produced.
 
 ---
 
@@ -315,14 +371,9 @@ Use this only when a fast path is not enough.
 
 ## Code Fast-Path
 
-Use when the user says: write, build, generate, create, scaffold, implement, add, code.
+Trigger: write, build, generate, create, scaffold, implement, add, code, refactor.
 
-1. Identify layer: frontend · backend · API · database · script · config.
-2. Check memory/conventions first. Non-trivial feature -> pass the spec gate (`/lily gate`) before code.
-3. If simple, output code directly. If risky or > 3 files, use `patch-proposal` / `/lily fix-one`.
-4. Verify with `python3 scripts/verify-changes.py` and show output before reporting done.
-
-Code output:
+Run the **Agentic Coding Loop** above. Identify the layer (frontend · backend · API · database · script · config), check memory/conventions first, and pass `/lily gate` before non-trivial features. Output contract:
 
 ```txt
 ## File
@@ -335,17 +386,7 @@ Code output:
 <one next step>
 ```
 
-Agent-efficiency rules (low-token, `references/92-agent-efficiency.md`):
-
-```txt
-Answer first; edits are diffs, not full-file rewrites.
-Never re-read a file or re-list a directory already seen this session.
-Search before read; for files > 500 lines read only the needed range.
-Batch independent tool calls; no speculative exploration.
-Do not build/test/lint after every edit; verify once at the end or on risky changes.
-> 3 files unprompted -> stop and ask, or use /lily fix-one.
-No full files unless needed, no line-by-line explanation, no invented packages, no installs without verification.
-```
+Deep low-token rules: `references/92-agent-efficiency.md`.
 
 ---
 
@@ -370,55 +411,60 @@ Load design references only for deep design-system/token/motion work.
 
 ---
 
-## Output Contract
+## Lily Execution Form (enforced default output)
 
-Default compact contract:
+Every non-trivial task returns this form. It guides the AI's steps and gives the user consistent output. **Fill every field; if one does not apply, write `n/a`.** This is a contract, not a suggestion: do not skip fields, and never claim "done"/"secure"/"tests pass" unless **Verification** holds real command output.
+
+**Standard form** — audit · plan · bug · code · build:
 
 ```txt
-## Mode
-## Scope
-## Known / Assumed / Unknown
-## Findings or Plan
-## Risk Level
-## Verification
-## Next Action
+## Mode            read-only / plan / patch-proposal / apply-after-approval
+## Goal            what + why, one line
+## Context         memory read + files inspected + reference loaded (max 1)
+## Work            findings / plan / minimal diff
+## Verification    commands run + result, or "NOT verified"
+## Risk            risk level + how to roll back
+## Next            single next action
+## Memory          one line to append to .memory/hot-memory.md (no secrets)
 ```
 
-Owner mode contract:
+**Quick answer** (no repo work): skip the form — give the answer plus one `Next` line.
+
+**Owner / `--simple` mode** — never more than 5 issues, no deep theory, always one next action:
 
 ```txt
-## Score
-## Good
-## Bad / Risky
-## Top 5 Fixes
-## Next Action
-```
-
-### No-Overwhelm Rule
-
-If the user says `--simple` or uses owner mode:
-
-```txt
-Never show more than 5 issues unless asked.
-Never explain deeply unless asked.
-Always give one next action.
-```
-
-Simple output format:
-
-```txt
-## Simple Verdict
-## Score
+## Verdict         Good to continue / Cleanup first / Stop and fix basics
+## Score           __/100
 ## Top 5 Issues
-## What to Fix First
-## What Not to Touch
+## Fix First
+## Don't Touch
 ```
+
+**Enforcement.** Self-check before sending: every field present, no "done" without Verification, no invented facts (mark `Unknown`), at most one reference loaded. Lily can grade any saved response against this form:
+
+```txt
+python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / FAIL
+```
+
+---
+
+## Personas & Subagent Orchestration
+
+**Personas** = specialist lens per task (a persona changes priorities, not truth). Registry: `templates/lily-agents.json`; deep table: `references/84-lily-personas.md`. Assign one by scope: security → Security Reviewer, frontend → Frontend Engineer, backend → Backend Engineer, ui → UI/UX Auditor, db → Database Engineer, bug → Bug Investigator, docs → Technical Writer, plan → Product/System Architect, tests → QA, ops → DevOps/SRE.
+
+**Subagent orchestration** — `/lily orchestrate <goal>` or `/lily audit repo --parallel`. Lily supplies the recipe + registry; the host IDE spawns the subagents (Cursor Task tool, Claude Code subagents, Antigravity subagents). Hard rules:
+
+- **Read-only audits fan out in parallel** (security · frontend · backend · ui · docs), each with its persona, then merge into ONE report (overall + per-area scores + ranked fixes).
+- **Writes are serialized** — never run parallel edits on the same repo. Apply fixes one at a time, then `verify-changes` + `security-gate` before "done".
+
+Flow: decompose goal → assign personas → run parallel read-only subagents → merge ranked findings → apply fixes serially with approval → verify. Validate the registry: `python scripts/check-agents.py`.
 
 ---
 
 ## Hard Safety Rules
 
 - Audit commands never modify files.
+- Read-only steps auto-chain: never ask permission to run another scanner, read another file, or move to the next audit area. Approval is required only before a write/fix. Do not end an audit with "shall I run the next scan?" — finish the whole audit, then give one ranked next-action list.
 - Fix/build commands require approval when touching auth, DB, migrations, deploy, secrets, payments, package installs, destructive commands, or large refactors.
 - No code until stage and repo structure are clear for non-trivial projects.
 - No public endpoint without validation, rate limit/abuse plan, and monitoring.

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "hooks": {
+    "afterFileEdit": [
+      {
+        "command": "python scripts/lily-journal.py afterFileEdit"
+      }
+    ],
+    "afterShellExecution": [
+      {
+        "command": "python scripts/lily-journal.py afterShellExecution"
+      }
+    ],
+    "stop": [
+      {
+        "command": "python scripts/lily-journal.py stop"
+      }
+    ]
+  }
+}

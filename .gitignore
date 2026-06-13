@@ -4,3 +4,9 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# AI session memory local runtime
+.memory/session-handoff.json
+.memory/hot-memory.json
+.memory/session-journal.md
+

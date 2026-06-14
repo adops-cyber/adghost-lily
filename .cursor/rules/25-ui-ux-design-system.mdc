@@ -8,9 +8,10 @@ alwaysApply: false
 Use this only for UI/UX work. Do not load large design references during backend, database, auth, or deployment tasks.
 
 Load when needed:
-- references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md
-- references/ui-ux-design/3D_MOTION_SYSTEM.md
+- references/ui-ux-design/COMPONENT_SYSTEM.md  (DESIGN.md, real components, depth, recipes, taste dials, Playwright test §8)
+- references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md  (41 anti-slop rules + motion)
+- references/ui-ux-design/3D_MOTION_SYSTEM.md  (motion / WebGPU)
 - .cursor/rules/ui-ux/00-unified-design-system.mdc
 - .cursor/rules/ui-ux/10-3d-motion-system.mdc
 
-Before emitting UI: define genre, macrostructure, theme, tokens, component states, accessibility checks, and motion/performance budget.
+Before emitting UI: DESIGN.md tokens first, pull real components (shadcn/21st.dev/Radix) not flat boxes, give surfaces depth (border OR shadow), all 8 states, set taste dials (VARIANCE/MOTION/DENSITY), accessibility + motion/perf budget. When asked to test ui/ux, drive it with the Playwright CLI and report evidence.

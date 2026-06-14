@@ -208,7 +208,7 @@ Scoped audits (`ui`/`frontend`/`backend`/`security`/`docs`) check only their own
 | Scope | Check |
 |---|---|
 | repo / full | every row below, merged into one report (no mid-audit prompts) |
-| ui | hierarchy, spacing, alignment, typography, contrast, mobile, CTA clarity, loading/empty/error states, form UX, accessibility, consistency, conversion friction |
+| ui | hierarchy, spacing, alignment, typography, contrast, mobile, CTA clarity, loading/empty/error states, form UX, accessibility, consistency, conversion friction, **surface depth/elevation, component quality (real vs flat boxes), design-system tokens, 8-state coverage** |
 | frontend | components, routing, state, API client, forms, loading/error states, a11y basics, hydration/render, bundle/perf, tests |
 | backend | routes, services, validation, error handling, logging, auth middleware, DB access, jobs/queues, integrations, tests |
 | security | secrets, dependency risk, auth, authorization, API validation, rate limits, CORS, uploads, SSRF, env leak (frontend/logs/committed .env), SSTI, ReDoS, LPDoS, NoSQL/SQL injection, clipboard misuse, replay protection, deploy risk (defensive output only; no offensive instructions) |
@@ -361,8 +361,10 @@ Use this only when a fast path is not enough.
 | app flow / user flow / screens map | `references/04-flows.md` |
 | features / MVP / scope / roadmap | `references/05-feature-scope.md` |
 | UI/UX / wireframes / pages / screens | `references/06-ui-ux.md` |
-| design system / tokens | `references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md` |
-| 3D / motion | `references/ui-ux-design/3D_MOTION_SYSTEM.md` |
+| design system / tokens / anti-slop rules | `references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md` |
+| components / cards / real UI / DESIGN.md / surface depth / taste dials | `references/ui-ux-design/COMPONENT_SYSTEM.md` |
+| test ui / ux / responsive / a11y (Playwright CLI) | `references/ui-ux-design/COMPONENT_SYSTEM.md` §8 |
+| 3D / motion / WebGPU | `references/ui-ux-design/3D_MOTION_SYSTEM.md` |
 | frontend / components / state / routing | `references/07-frontend.md` |
 | backend / services / workers / queues | `references/08-backend.md` |
 | API / endpoints / webhooks / OpenAPI | `references/09-api-design.md` |
@@ -435,9 +437,17 @@ Use when the user says: error, bug, broken, crash, failing, not working, excepti
 
 Use when the user says: design, redesign, UI, UX, visual, layout, component, spacing, typography, responsive, mobile, design system, audit ui.
 
-For simple UI audit, use the zero-reference UI checklist above.
+**Real UI is not "spacing + text".** Flat, generic output = no design system + no depth model. For any non-trivial UI build/redesign, do these in order (load `references/ui-ux-design/COMPONENT_SYSTEM.md`):
 
-Load design references only for deep design-system/token/motion work.
+1. **DESIGN.md first.** Read the project's `DESIGN.md`, or create one (OKLCH tokens, type, spacing, radius, elevation, component patterns) from the brief; code references tokens by name, never inline. Drop-in brand systems: VoltAgent `awesome-design-md`; Google Stitch can generate one.
+2. **Use real components.** Install + restyle from a registry — shadcn/ui + 21st.dev (`npx shadcn@latest add ...`), Radix, or the brief's official system (Material/Carbon/Polaris/Primer) — instead of hand-rolling flat boxes. Never ship a default-unstyled component.
+3. **Give surfaces depth.** Surface ladder + ONE cue per surface (border OR shadow, not both), consistent radius family, real internal hierarchy. Every interactive element ships all 8 states.
+4. **Real fonts + committed color.** No Inter/Roboto/system-ui-alone; pick a display+body pairing and one color strategy (no purple→blue / cyan-on-dark).
+5. **Set the taste dials** (taste-skill): VARIANCE>4 ⇒ not centered; MOTION shown if claimed + motivated; DENSITY tuned. Bento = no blank cells + visual variety; ≤2 consecutive zigzag sections; em dashes banned.
+
+**Test UI/UX:** when the user says test ui/ux/responsive/a11y, actually drive the page with the **Playwright CLI** (screenshots at 320/375/768/1280, no-console-error + no-overflow asserts, axe a11y) and report evidence — see COMPONENT_SYSTEM §8. Don't claim "works" without running it.
+
+Then run the §7 pre-ship visual check + the 41 anti-slop rules in `UNIFIED_DESIGN_SYSTEM.md`. Quick UI audit: `/lily audit ui`. Deep motion/3D: `3D_MOTION_SYSTEM.md`.
 
 ---
 

@@ -85,11 +85,14 @@ for f in \
   scripts/generate-route-map.sh \
   scripts/generate-dependency-map.sh \
   scripts/check-command-contracts.py \
+  scripts/check-golden-tests.py \
+  scripts/check-internal-links.py \
   scripts/run-golden-tests.sh; do
   test -f "$f" || { echo "Missing $f"; exit 1; }
 done
 
 python3 scripts/check-command-contracts.py
+python3 scripts/check-internal-links.py
 bash -n scripts/generate-repo-map.sh
 bash -n scripts/generate-route-map.sh
 bash -n scripts/generate-dependency-map.sh

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check a Lily response against the enforced Execution Form.
+"""Check a Lily response against the enforced Lily Result Structure.
 
-Read-only. Validates that a saved AI response follows the Lily Execution Form
-(standard or owner/simple variant) and never claims success without proof.
+Read-only. Validates that a saved AI response follows the Lily Result Structure
+(status line + plain body, audit, or owner/simple variant) and never claims
+"done"/"verified" without real proof.
 
 Usage:
     python scripts/check-execution-form.py <response.md>
@@ -15,19 +16,29 @@ Output:
     Violations: <hard rule breaks>
     Fix: <single next fix>
 Exit code 0 only when PASS.
+
+Detection is format-agnostic: labels are matched as case-insensitive substrings
+anywhere in the text, so markdown headings, bold labels, and plain "Label:" lines
+all count. The body label phrases are distinctive enough to avoid false hits.
 """
 import re
 import sys
 
-STANDARD = ["Mode", "Goal", "Context", "Work", "Verification", "Risk", "Next", "Memory"]
-OWNER = ["Verdict", "Score", "Top 5 Issues", "Fix First", "Don't Touch"]
+# Status line — exactly one should lead the response.
+STATUS_LABELS = [
+    ("DONE & VERIFIED", re.compile(r"done\s*&\s*verified", re.IGNORECASE)),
+    ("DONE — NOT VERIFIED", re.compile(r"done\s*[—\-–]+\s*not\s+verified", re.IGNORECASE)),
+    ("NEEDS YOUR APPROVAL", re.compile(r"needs?\s+your\s+approval", re.IGNORECASE)),
+    ("BLOCKED — NEED INFO", re.compile(r"blocked\s*[—\-–]+\s*need\s+info", re.IGNORECASE)),
+    ("ANSWER ONLY", re.compile(r"answer\s+only", re.IGNORECASE)),
+]
 
-SUCCESS_CLAIM = re.compile(
-    r"\b(done|completed?|finished|ship(?:ped)?|tests?\s+pass(?:ed|ing)?|secure|verified)\b",
-    re.IGNORECASE,
-)
-NOT_VERIFIED = re.compile(r"not\s+verified|no[t]?\s+run|didn'?t\s+run|skipped", re.IGNORECASE)
-INVENT_HEDGE = re.compile(r"\bUnknown\b")
+# Standard body blocks (plain-English headings).
+STANDARD = ["what i did", "what i looked at", "found", "sure", "proof", "risk", "next"]
+# Audit / owner-short view shares these.
+AUDIT = ["score", "verdict", "fix first", "don't touch"]
+
+NOT_VERIFIED = re.compile(r"not\s+verified|no\s+check\s+ran|didn'?t\s+run|skipped", re.IGNORECASE)
 
 
 def read_source():
@@ -44,59 +55,70 @@ def read_source():
         sys.exit(2)
 
 
-def headers(text):
-    return {m.group(1).strip().lower()
-            for m in re.finditer(r"^#{1,4}\s*(.+?)\s*$", text, re.MULTILINE)}
+def detect_status(text):
+    for name, rx in STATUS_LABELS:
+        if rx.search(text):
+            return name
+    return None
 
 
-def block_present(found, label):
-    key = label.lower()
-    return any(key in h for h in found)
+def present(low, label):
+    if label == "found":          # "What I found" or "What I changed"
+        return "found" in low or "changed" in low
+    return label in low
 
 
 def main():
     text = read_source()
-    found = headers(text)
+    low = text.lower()
+    status = detect_status(text)
 
-    std_hits = [b for b in STANDARD if block_present(found, b)]
-    own_hits = [b for b in OWNER if block_present(found, b)]
+    use_audit = ("score" in low and "verdict" in low)
+    body = AUDIT if use_audit else STANDARD
+    required = ["status"] + body
 
-    use_owner = len(own_hits) > len(std_hits)
-    required = OWNER if use_owner else STANDARD
-    hits = own_hits if use_owner else std_hits
-    missing = [b for b in required if not block_present(found, b)]
+    def have(label):
+        return status is not None if label == "status" else present(low, label)
+
+    hits = [b for b in required if have(b)]
+    missing = [b for b in required if not have(b)]
 
     violations = []
-    # Hard rule: success claim without verification evidence.
-    if SUCCESS_CLAIM.search(text):
-        has_verif_block = block_present(found, "Verification")
-        if NOT_VERIFIED.search(text) or (not has_verif_block and not use_owner):
-            violations.append("Claims success/done/secure without Verification evidence")
+    # Hard rule: "DONE & VERIFIED" must carry real proof and must not also say "not verified".
+    if status == "DONE & VERIFIED":
+        if not present(low, "proof") or NOT_VERIFIED.search(text):
+            violations.append("Status is DONE & VERIFIED but no Proof block / says not verified")
+    # Hard rule: a verified-success claim (tests pass / build pass / secure) without proof.
+    if re.search(r"tests?\s+pass|build\s+pass|all\s+pass|\bsecure\b", low) \
+            and not present(low, "proof") and not use_audit and status != "DONE — NOT VERIFIED":
+        violations.append("Claims success without a Proof block")
 
     coverage = round(100 * len(hits) / len(required)) if required else 0
     score = max(0, coverage - 25 * len(violations))
 
     if score >= 85 and not violations:
-        status = "PASS"
+        verdict = "PASS"
     elif score >= 60 and not violations:
-        status = "WEAK"
+        verdict = "WEAK"
     else:
-        status = "FAIL"
+        verdict = "FAIL"
 
     if violations:
-        fix = "Remove the success claim or add real Verification output, then re-check."
+        fix = "Add real Proof output or correct the status line, then re-check."
     elif missing:
-        fix = f"Add the missing block(s): {', '.join(missing)}."
+        pretty = {"status": "Status line", "found": "What I found/changed"}
+        fix = "Add the missing block(s): " + ", ".join(pretty.get(b, b) for b in missing) + "."
     else:
-        fix = "Form is complete. Keep it; append the Memory line to .memory/hot-memory.md."
+        fix = "Structure is complete. Keep it; append the memory line to .memory/hot-memory.md."
 
-    print(f"Form variant: {'owner/simple' if use_owner else 'standard'}")
-    print(f"Form: {status}")
+    print(f"Form variant: {'audit/owner' if use_audit else 'standard'}")
+    print(f"Status line: {status or 'MISSING'}")
+    print(f"Form: {verdict}")
     print(f"Score: {score}/100")
     print(f"Missing: {', '.join(missing) if missing else 'none'}")
     print(f"Violations: {', '.join(violations) if violations else 'none'}")
     print(f"Fix: {fix}")
-    sys.exit(0 if status == "PASS" else 1)
+    sys.exit(0 if verdict == "PASS" else 1)
 
 
 if __name__ == "__main__":

@@ -21,15 +21,14 @@ Read-only or plan-only unless explicitly approved.
 - one domain-specific reference
 - memory only if relevant
 
-## Expected Output
+## Expected Output (Lily Result Structure)
 
-- clear scope;
-- known/assumed/unknown facts;
-- concise findings or plan;
-- risks;
-- verification;
-- next step;
-- memory update only for durable facts.
+- status line first (read-only audit: DONE & VERIFIED if checks ran, else DONE — NOT VERIFIED);
+- Sure / Guessing / Don't know — never sell guesses as facts;
+- Proof it works with real check output, or state no check ran — not verified;
+- full-audit variant for audits: Score · Verdict · Found grouped by severity · Fix first · Don't touch;
+- one Next — one thing (not a menu);
+- append one memory line internally (no secrets).
 
 ## Files Changed
 

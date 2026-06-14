@@ -13,48 +13,56 @@ Purpose: make Lily execute predictably. Every serious task must use a contract b
 | `apply-after-approval` | Yes, after user approval | Feature/fix execution |
 | `auto-fix-safe` | Yes, only trivial safe edits | Formatting, docs typo, non-risky cleanup |
 
-## Required output blocks
+## Required output structure (Lily Result Structure)
 
-Use this exact structure for audits, plans, bugs, builds, and handoffs:
+The owner reads the **status line** and knows the answer in five seconds; everything under it proves that line. Owner-facing text is plain English — no rule numbers, no internal jargon. Two hard limits: never write "done" without proof, and never pad or invent findings.
 
-```md
-## Mode
-## Scope
-## Goal
-## Known / Assumed / Unknown
-## Files Inspected
-## References Used
-## Memory Used
-## Findings or Plan
-## Risks
-## Verification
-## Next Step
-```
+**Status line — always first, pick ONE, no hedging:**
 
-For code changes add:
+- `DONE & VERIFIED` — change made, a check ran and passed.
+- `DONE — NOT VERIFIED` — change made, no check ran. Not safe to trust yet.
+- `NEEDS YOUR APPROVAL` — touches something risky (login, database, payments, deploy, secrets, installing packages). Nothing changed yet.
+- `BLOCKED — NEED INFO` — can't proceed without one specific thing. Say what.
+- `ANSWER ONLY` — a question was answered; nothing in the project changed.
+
+**Body — plain headings:**
 
 ```md
-## Proposed Change Set
-## Files to Change
-## Rollback Plan
-## Memory Update
+What I did            one sentence, plain words
+What I looked at      files + memory actually opened
+What I found/changed  findings, or the smallest diff
+Sure / Guessing / Don't know   facts · assumptions not yet confirmed · what's needed to be certain
+Proof it works        the exact check + result, or "No check ran — not verified"
+Risk & undo           Low / Medium / High + exactly how to undo
+Next — one thing       the single most important next action
 ```
 
-## Known / Assumed / Unknown standard
+Internal (owner does not read): append one line to `.memory/hot-memory.md` — decision · file touched · next task. No secrets.
 
-- **Known**: confirmed from user, repo files, tests, logs, docs, or memory.
-- **Assumed**: reasonable but not confirmed.
-- **Unknown**: required information not available.
+## Variants
 
-Never present assumptions as facts.
+- **Quick question** (no repo work): skip the structure — answer plus one `Next` line.
+- **Full audit** ("how's my repo/site"): tell ALL — `Score __/100` · `Verdict` · `Found: N` then every confirmed issue grouped by severity (Critical → Low), ranked inside each group as `<what> · <why it costs you> · <fix>`, ending with `Fix first:` + `Don't touch:`. Nothing capped, padded, or invented.
+- **Owner short view** (`--simple`): `Score` + `Verdict` + the few that matter most (worst first) + `Fix first` + `Don't touch`.
+- **Bug fix:** status · Symptom · Where it is · Sure/Guessing/Don't know · Smallest fix · Proof it works · Next.
 
-## Verification standard
+## Sure / Guessing / Don't know standard
 
-Do not say “done” unless at least one of these is true:
+- **Sure**: confirmed from user, repo files, tests, logs, docs, or memory.
+- **Guessing**: reasonable but not confirmed. If something was rewritten based on a guess, that is a mistake — admit it here, never hide it.
+- **Don't know**: required information not available.
 
-- tests/lint/build/security checks were actually run;
+Never present a guess as a fact.
+
+## Proof standard
+
+Do not say "done" / "verified" / "tests pass" / "secure" unless at least one is true:
+
+- tests/lint/build/security checks were actually run and the output is shown;
 - exact commands are provided for the user to run;
 - the task is explicitly document-only.
+
+If no check ran, the status line is `DONE — NOT VERIFIED` and Proof says "No check ran — not verified."
 
 ## Reference loading limit
 

@@ -73,7 +73,8 @@ grep -r "role\|permission\|authorize" src/ --include="*.ts"
 **When:** Before accepting any user input.
 **Check:**
 ```bash
-./scripts/check-injection-prevention.py
+python3 scripts/check-advanced-threats.py
+python3 scripts/check-security.py
 ```
 
 **Requirements:**
@@ -90,7 +91,7 @@ grep -r "role\|permission\|authorize" src/ --include="*.ts"
 **When:** Before API deployment.
 **Check:**
 ```bash
-./scripts/check-api-security.py
+python3 scripts/security-gate.py --dir . --strict
 ```
 
 **Requirements:**
@@ -108,7 +109,7 @@ grep -r "role\|permission\|authorize" src/ --include="*.ts"
 **When:** Before database setup.
 **Check:**
 ```bash
-./scripts/check-database-security.py
+python3 scripts/check-security.py
 ```
 
 **Requirements:**
@@ -242,14 +243,14 @@ All security scripts are in `./scripts/`:
 scripts/
 ├── check-secrets-patterns.py      # Detect hardcoded secrets
 ├── check-auth-security.py         # Auth implementation audit
-├── check-injection-prevention.py  # SQL/NoSQL/XSS checks
-├── check-api-security.py          # API security audit
-├── check-database-security.py     # DB security checks
+├── check-advanced-threats.py      # SSTI/ReDoS/NoSQL/clipboard/replay/LPDoS/env-leak
+├── check-security.py              # SQL/NoSQL/XSS and code-pattern checks
+├── security-gate.py               # All scanners + owner verdict (use this first)
 ├── check-dependencies-security.py # Dependency vulnerability scan
 ├── check-file-upload-security.py  # File upload security
 ├── check-ssrf-risk.py             # SSRF vulnerability scan
 ├── pre-commit-security-hook.sh    # Pre-commit security gate
-└── security-audit.sh              # Full security audit
+└── secure-edit-check.py           # Write-time per-file enforcement
 ```
 
 ## AI Agent Security Behavior

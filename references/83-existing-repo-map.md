@@ -57,19 +57,17 @@ Risky files require approval before editing:
 
 ## Existing repo audit output
 
-Use:
+Use the Lily Result Structure (full-audit variant for read-only repo audits):
 
 ```md
-## Repo Summary
-## Detected Stack
-## Current Stage
-## Known / Assumed / Unknown
-## Repo Map
-## Missing Docs
-## Structural Issues
-## Security/Test Risks
-## Priority Cleanup Plan
-## Files Lily Should Create First
+Status line
+Score, Verdict, Found (grouped by severity)
+What I looked at
+Sure / Guessing / Don't know
+Proof it works
+Fix first
+Don't touch
+Repo Summary · Detected Stack · Current Stage · Repo Map · Missing Docs · Structural Issues · Security/Test Risks · Priority Cleanup Plan · Files Lily Should Create First
 ```
 
 ## Reverse-engineering docs

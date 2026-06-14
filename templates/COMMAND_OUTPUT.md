@@ -1,41 +1,38 @@
-# Lily Command Output
+# Lily Command Output (Lily Result Structure)
 
-## Mode
+<!-- Status line — pick ONE, always first, no hedging:
+DONE & VERIFIED | DONE — NOT VERIFIED | NEEDS YOUR APPROVAL | BLOCKED — NEED INFO | ANSWER ONLY -->
 
-## Scope
+STATUS
 
-## Goal
+## What I did
 
-## Known / Assumed / Unknown
+one sentence, plain words
 
-### Known
+## What I looked at
 
-### Assumed
+the files + memory actually opened
 
-### Unknown
+## What I found / changed
 
-## Files Inspected
+the findings, or the exact change (for code, the smallest diff)
 
-## References Used
+## Sure / Guessing / Don't know
 
-## Memory Used
+- Sure:
+- Guessing:
+- Don't know:
 
-## Findings or Plan
+## Proof it works
 
-## Risks
+the exact check run + its result, or "No check ran — not verified"
 
-## Verification
+## Risk & undo
 
-## Next Step
+Low / Medium / High + exactly how to undo
 
-## Proposed Change Set
+## Next — one thing
 
-Only include this section for patch-proposal/apply-approved tasks.
+the single most important next action
 
-## Rollback Plan
-
-Only include this section for risky changes.
-
-## Memory Update
-
-Only include durable facts, decisions, bugs, or stage changes.
+<!-- Internal, owner does not read: append one line to .memory/hot-memory.md — decision · file touched · next task. No secrets. -->

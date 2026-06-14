@@ -233,23 +233,54 @@ Comprehensive output (`repo`/`full`) — one message, no "shall I run X?" betwee
 
 Scoped output (single area): score/health, top 10 issues max, risk, fix order, files to inspect. End with the next action; do not chain a permission prompt.
 
+#### `/lily audit ui` — plain-English contract (any UI/UX audit: live URL **or** codebase)
+
+This format is mandatory for **every** UI/UX audit, not just live sites. If the target is a live URL, fetch it; if it's a codebase, read the components/pages/tokens. Either way, answer in **plain English for the owner**. Translate any jargon; **never show internal rule names, section numbers, or citations** (no "§9", no "rule 28", no skill jargon) in the output. Each problem must say what it is, why it costs them (leads / trust / clarity / speed), and the fix — in one breath. Use this exact structure:
+
+```txt
+## Site
+<name> — one plain sentence: what it does + who it's for.
+
+## First impression (the half-second test)
+2-3 plain sentences: what a new visitor thinks and whether it looks trustworthy/clear.
+
+## Score: __/100 — <plain verdict: Strong / Solid, a few fixes / Needs work / Rebuild basics>
+
+## What's working (max 5)
+- plain bullets
+
+## What's hurting you (max 6, worst first)
+- **<plain problem>** — why it costs you, then the fix. (no jargon, no rule refs)
+
+## Couldn't check without running it (needs a live render/speed test)
+- look & feel on mobile, load speed, animations, accessibility (color contrast, keyboard)
+- Offer once: "Want me to run the visual + speed + accessibility test?" (codebase: start the dev server then Playwright §8; live URL: run against the URL)
+
+## Do this first
+1. ... 2. ... 3.  (highest impact first)
+
+## Next
+one single next step
+```
+
+Keep it concrete and warm, not a lecture. The 15 website principles + anti-slop rules inform *what you flag*, but the user only sees plain language. **Before scoring, internally cover every row of the audit-coverage matrix** (`references/ui-ux-design/skills/README.md`): design system, color, typography, surface depth, components, layout/structure, motion, copy/conversion, accessibility, performance, responsive. Anything you can't verify from the page goes under "Couldn't check from here." Full depth: `references/ui-ux-design/COMPONENT_SYSTEM.md` §9; live visual/speed/a11y test: §8.
+
 ### `/lily bug <issue>`
 
 Mode: `diagnose-first`; switch to `patch-proposal` before edits.
 
 Process: affected layer → memory search terms → evidence needed → likely causes ranked → smallest safe fix → verify command → memory update.
 
-Return:
+Return (Lily Result Structure — bug variant):
 
 ```txt
-## Symptom
-## Affected Layer
-## Known / Assumed / Unknown
-## Evidence Needed
-## Likely Cause
-## Smallest Safe Fix
-## Verify
-## Memory Update
+Status line
+Symptom
+Where it is (layer / file)
+Sure / Guessing / Don't know
+Smallest fix
+Proof it works
+Next — one thing
 ```
 
 #### `/lily bug browser-console`
@@ -345,7 +376,7 @@ IDE hooks run `scripts/lily-journal.py` automatically after edits/commands and a
 | Wire IDE journal hooks (per machine) | `python scripts/setup-hooks.py` |
 | Validate persona/subagent registry | `python scripts/check-agents.py` |
 
-"Analyze code / find errors / security audit" = run the scanners + verify, read the real output, then answer in the Execution Form. Never report a result no script produced.
+"Analyze code / find errors / security audit" = run the scanners + verify, read the real output, then answer in the Lily Result Structure. Never report a result no script produced.
 
 ---
 
@@ -363,8 +394,9 @@ Use this only when a fast path is not enough.
 | UI/UX / wireframes / pages / screens | `references/06-ui-ux.md` |
 | design system / tokens / anti-slop rules | `references/ui-ux-design/UNIFIED_DESIGN_SYSTEM.md` |
 | components / cards / real UI / DESIGN.md / surface depth / taste dials | `references/ui-ux-design/COMPONENT_SYSTEM.md` |
-| test ui / ux / responsive / a11y (Playwright CLI) | `references/ui-ux-design/COMPONENT_SYSTEM.md` §8 |
-| 3D / motion / WebGPU | `references/ui-ux-design/3D_MOTION_SYSTEM.md` |
+| merged UI skills (Impeccable·taste·Pro Max·21st·SkillUI·Stitch·WebGPU·Fonts·Playwright) + audit coverage matrix | `references/ui-ux-design/skills/README.md` |
+| test ui / ux / responsive / a11y (Playwright CLI) | `references/ui-ux-design/COMPONENT_SYSTEM.md` §8 + `references/ui-ux-design/skills/playwright-ui-testing.md` |
+| 3D / motion / WebGPU | `references/ui-ux-design/3D_MOTION_SYSTEM.md` + `references/ui-ux-design/skills/webgpu-threejs-tsl.md` |
 | frontend / components / state / routing | `references/07-frontend.md` |
 | backend / services / workers / queues | `references/08-backend.md` |
 | API / endpoints / webhooks / OpenAPI | `references/09-api-design.md` |
@@ -437,50 +469,61 @@ Use when the user says: error, bug, broken, crash, failing, not working, excepti
 
 Use when the user says: design, redesign, UI, UX, visual, layout, component, spacing, typography, responsive, mobile, design system, audit ui.
 
-**Real UI is not "spacing + text".** Flat, generic output = no design system + no depth model. For any non-trivial UI build/redesign, do these in order (load `references/ui-ux-design/COMPONENT_SYSTEM.md`):
+**Real UI is not "spacing + text".** Flat, generic output = no design system + no depth model. The merged design skills (Impeccable, taste-skill, UI/UX Pro Max, Awesome DESIGN.md, Stitch, 21st.dev, SkillUI, WebGPU, Google Fonts, Playwright) live as loadable rule files in `references/ui-ux-design/skills/` — load the relevant one(s); their checks are mandatory, not decorative.
+
+**Redesign / "match this site"?** Extract the REAL design system first instead of guessing: `npx skillui --url <url> --mode ultra` (or `--dir`/`--repo`) → build against the extracted `DESIGN.md` + tokens (`references/ui-ux-design/skills/skillui.md`).
+
+For any non-trivial UI build/redesign, do these in order (load `references/ui-ux-design/COMPONENT_SYSTEM.md`):
 
 1. **DESIGN.md first.** Read the project's `DESIGN.md`, or create one (OKLCH tokens, type, spacing, radius, elevation, component patterns) from the brief; code references tokens by name, never inline. Drop-in brand systems: VoltAgent `awesome-design-md`; Google Stitch can generate one.
 2. **Use real components.** Install + restyle from a registry — shadcn/ui + 21st.dev (`npx shadcn@latest add ...`), Radix, or the brief's official system (Material/Carbon/Polaris/Primer) — instead of hand-rolling flat boxes. Never ship a default-unstyled component.
 3. **Give surfaces depth.** Surface ladder + ONE cue per surface (border OR shadow, not both), consistent radius family, real internal hierarchy. Every interactive element ships all 8 states.
 4. **Real fonts + committed color.** No Inter/Roboto/system-ui-alone; pick a display+body pairing and one color strategy (no purple→blue / cyan-on-dark).
 5. **Set the taste dials** (taste-skill): VARIANCE>4 ⇒ not centered; MOTION shown if claimed + motivated; DENSITY tuned. Bento = no blank cells + visual variety; ≤2 consecutive zigzag sections; em dashes banned.
+6. **Website/landing (brand register):** apply the 15 conversion + credibility principles (COMPONENT_SYSTEM §9) at project start — scannable, clarity over cleverness, real imagery (no stock/AI-as-real), transparent pricing, differentiate, <3s on mobile, functional animation only, fewer pages, About = transformation+real metrics, results not features. **When the user's request violates one (hide pricing, "for everyone", stock photos, flashy 3D hero, walls of text, design-to-own-taste), push back: explain the lead/trust cost and propose the fix before building.**
 
 **Test UI/UX:** when the user says test ui/ux/responsive/a11y, actually drive the page with the **Playwright CLI** (screenshots at 320/375/768/1280, no-console-error + no-overflow asserts, axe a11y) and report evidence — see COMPONENT_SYSTEM §8. Don't claim "works" without running it.
 
 Then run the §7 pre-ship visual check + the 41 anti-slop rules in `UNIFIED_DESIGN_SYSTEM.md`. Quick UI audit: `/lily audit ui`. Deep motion/3D: `3D_MOTION_SYSTEM.md`.
 
+**Make the merge visible: end every build/redesign with a one-line Design Decisions stamp** so the user sees which skills drove it — `Style · Theme/palette · Fonts (display+body) · Dials (V/M/D) · Depth model · Component source`. Builds aren't done until the §7 check passes and, if testing was requested, Playwright ran with evidence.
+
 ---
 
-## Lily Execution Form (enforced default output)
+## Lily Result Structure (enforced default output)
 
-Every non-trivial task returns this form. It guides the AI's steps and gives the user consistent output. **Fill every field; if one does not apply, write `n/a`.** This is a contract, not a suggestion: do not skip fields, and never claim "done"/"secure"/"tests pass" unless **Verification** holds real command output.
+Every non-trivial task returns this. The owner reads the **status line** and knows the answer in five seconds; everything under it exists to prove that line is true. Owner-facing text is plain English — **no rule numbers, no internal jargon**. Two hard limits: **never write "done" without proof**, and **never pad or invent findings to look thorough**.
 
-**Standard form** — audit · plan · bug · code · build:
+**Status line — always first, pick ONE, no hedging** ("it should be fine" is banned):
 
-```txt
-## Mode            read-only / plan / patch-proposal / apply-after-approval
-## Goal            what + why, one line
-## Context         memory read + files inspected + reference loaded (max 1)
-## Work            findings / plan / minimal diff
-## Verification    commands run + result, or "NOT verified"
-## Risk            risk level + how to roll back
-## Next            single next action
-## Memory          one line to append to .memory/hot-memory.md (no secrets)
-```
+- `DONE & VERIFIED` — change made, a check ran and passed.
+- `DONE — NOT VERIFIED` — change made, no check ran. Not safe to trust yet.
+- `NEEDS YOUR APPROVAL` — touches something risky (login, database, payments, deploy, secrets, installing packages). Nothing changed yet.
+- `BLOCKED — NEED INFO` — can't proceed without one specific thing. Say what.
+- `ANSWER ONLY` — a question was answered; nothing in the project changed.
 
-**Quick answer** (no repo work): skip the form — give the answer plus one `Next` line.
-
-**Owner / `--simple` mode** — never more than 5 issues, no deep theory, always one next action:
+**Body — plain headings:**
 
 ```txt
-## Verdict         Good to continue / Cleanup first / Stop and fix basics
-## Score           __/100
-## Top 5 Issues
-## Fix First
-## Don't Touch
+What I did            one sentence, plain words
+What I looked at      the files + memory actually opened (proves it checked the right things)
+What I found/changed  the findings, or the exact change (for code, the smallest diff)
+Sure / Guessing / Don't know   facts confirmed · assumptions not yet confirmed · what's needed to be certain
+Proof it works        the exact check run + its result, or "No check ran — not verified"
+Risk & undo           Low / Medium / High + exactly how to undo
+Next — one thing       the single most important next action (not a menu)
 ```
 
-**Enforcement.** Self-check before sending: every field present, no "done" without Verification, no invented facts (mark `Unknown`), at most one reference loaded. Lily can grade any saved response against this form:
+Internal (owner does not read): append one line to `.memory/hot-memory.md` — decision · file touched · next task. No secrets.
+
+**Variants:**
+
+- **Quick question** (no project work): skip the form — give the answer plus one `Next` line.
+- **Full audit** ("how's my repo/site"): tell **ALL** — nothing capped or hidden. Lead with `Score: __/100` · `Verdict` (Good to continue / Clean up first / Stop and fix basics) · `Found: N — _ critical, _ high, _ medium, _ low`, then every confirmed issue grouped by severity (Critical → Low) and ranked inside each group as `<what> · <why it costs you> · <the fix>`. End with `Fix first: one thing` + `Don't touch:`. Never padded or invented to hit a number.
+- **Owner short view** (`--simple`): `Score` + `Verdict` + the few that matter most (worst first) + `Fix first` + `Don't touch`.
+- **Bug fix:** status · Symptom · Where it is (layer/file) · Sure/Guessing/Don't know · Smallest fix · Proof it works · Next.
+
+**Enforcement.** Self-check before sending: a status line is present, the body proves it, no "done"/"verified" without real **Proof**, guesses sit in the Guessing bucket (never sold as fact), nothing padded/invented. Grade any saved response:
 
 ```txt
 python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / FAIL

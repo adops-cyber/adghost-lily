@@ -753,7 +753,7 @@ For every design, emit:
 npx design-detect src/
 
 # Or integrated with quality gates
-./scripts/run-quality-gates.sh --design-check
+bash scripts/design-detect.sh src/
 ```
 
 ---

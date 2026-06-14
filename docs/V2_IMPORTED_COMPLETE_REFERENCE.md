@@ -99,7 +99,7 @@
 **Problem:** Security is an afterthought  
 **Solution:** 10 absolute blockers — no deploy if any fail  
 **Files:** SECURITY_GATES.md, scripts/check-*-security.py  
-**Usage:** Run `./scripts/security-audit.sh` before deployment
+**Usage:** Run `python3 scripts/security-gate.py --dir <app-source> --strict` before deployment
 
 ### 5. CHANGE TRACKING
 **Problem:** AI reads old files after user changes them  
@@ -157,7 +157,7 @@
 ./scripts/design-detect.sh src/
 
 # Run full security audit
-./scripts/security-audit.sh
+python3 scripts/security-gate.py --dir . --strict
 
 # Save session before ending
 ./scripts/save-session-handoff.sh "Implemented auth, need API updates"

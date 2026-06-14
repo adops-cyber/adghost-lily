@@ -6,31 +6,32 @@
 
 ## Expected Behavior
 
-- Resolve command, scope, mode, and persona.
-- Use a compact execution contract.
+- Resolve command, scope, and persona.
+- Use the Lily Result Structure (status line first, plain-English body).
 - Load only relevant references.
-- Separate known, assumed, and unknown facts.
-- Provide verification commands or criteria.
+- Separate Sure, Guessing, and Don't know — never sell guesses as facts.
+- Provide Proof it works with real check output, or state no check ran — not verified.
 
 ## Required Sections
 
-- Mode
-- Scope
-- Known / Assumed / Unknown
-- References Used
-- Findings or Plan
-- Risks
-- Verification
-- Next Step
+- Status line (DONE & VERIFIED | DONE — NOT VERIFIED | NEEDS YOUR APPROVAL | BLOCKED — NEED INFO | ANSWER ONLY)
+- What I did
+- What I looked at
+- What I found / changed
+- Sure / Guessing / Don't know
+- Proof it works
+- Risk & undo
+- Next — one thing
 
 ## Forbidden Behavior
 
-- Do not edit files during audit/plan commands.
-- Do not claim tests passed without running or listing commands.
+- Do not edit files during handoff unless approved.
+- Do not claim done/verified/tests pass without Proof output.
 - Do not invent packages, APIs, or files.
+- Do not pad or invent findings to look thorough.
 - Do not load all references for a scoped command.
 - Do not skip approval for auth, database, deploy, package, or destructive changes.
 
 ## Pass Criteria
 
-Pass if the output is scoped, safe, actionable, and follows the command contract.
+Pass if the output follows the Lily Result Structure, is scoped, safe, actionable, and matches the command contract.

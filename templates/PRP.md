@@ -4,7 +4,7 @@
 
 ## Context
 
-## Known / Assumed / Unknown
+## Sure / Guessing / Don't know
 
 ## References
 

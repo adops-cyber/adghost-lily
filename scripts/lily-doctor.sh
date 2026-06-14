@@ -21,7 +21,7 @@ done
 
 # 2. Syntax-check the doctor python scripts without writing bytecode
 #    (-B avoids creating __pycache__ that the install check would flag).
-for f in scripts/check-lily-install.py scripts/check-token-behavior.py; do
+for f in scripts/check-lily-install.py scripts/check-token-behavior.py scripts/check-golden-tests.py scripts/check-internal-links.py scripts/check-execution-form.py; do
   [ -e "$f" ] || continue
   if ! python3 -B -c "import ast,sys; ast.parse(open(sys.argv[1], encoding='utf-8').read())" "$f" 2>/dev/null; then
     echo "  [XX] python syntax: $f"

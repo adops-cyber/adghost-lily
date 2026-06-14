@@ -33,6 +33,7 @@ Minimum `DESIGN.md` (fill every value; tokens are referenced by name in code, ne
 - Register: brand (design IS the product) | product (design SERVES it)
 - Vibe (3 adjectives, an extreme tone): e.g. editorial · warm · precise
 - Theme + scene: light/dark chosen from a one-sentence physical scene, not a default
+- (brand register only) Audience + niche · ideal client · single primary action · the RESULT sold (leads/sales/authority) · proof/metrics that are REAL — applies §9 conversion principles
 
 ## Color (OKLCH; tint neutrals toward brand hue; never #000/#fff)
 - --bg / --surface-1 / --surface-2 / --surface-3 (layered, ascending lightness or elevation)
@@ -70,6 +71,8 @@ Don't pick colors/fonts ad hoc mid-build. **Before writing any UI code, derive t
 4. **Pick the landing/app macrostructure** (hero type, sections) and the **UX rules** that apply (loading/empty/error, touch targets, focus, contrast).
 
 Output of steps 1-4 IS the `DESIGN.md`. Only then build components (§2-§4).
+
+**If it's a website/landing (brand register), apply §9's 15 conversion principles here** — they shape structure (scannable, fewer pages, clear primary action), copy (results not features, ruthlessly cut), imagery (real not stock), and pricing (transparent). If the user's brief contradicts them (hide pricing, "for everyone", stock photos, a flashy 3D hero), push back and explain before building.
 
 ---
 
@@ -196,4 +199,32 @@ Core moves:
   - **Accessibility:** run axe — `expect((await new AxeBuilder({page}).analyze()).violations).toEqual([])`.
 - **Capture interactions:** `npx playwright codegen http://localhost:3000` to record a flow; `npx playwright test --ui` for the interactive runner; `--trace on` for a trace to inspect.
 
-Report back: attach/inspect the breakpoint screenshots, list any console errors, axe violations, and overflow failures, then fix and re-run. "Tested" means Playwright ran and you state the result — not an assertion without evidence (mirrors the Execution Form Verification rule).
+Report back: attach/inspect the breakpoint screenshots, list any console errors, axe violations, and overflow failures, then fix and re-run. "Tested" means Playwright ran and you state the result — not an assertion without evidence (mirrors the Lily Result Structure Proof rule).
+
+---
+
+## 9. Website / landing principles (brand register) — apply at project start, enforce, push back
+
+For any marketing site / landing page / portfolio (the **brand** register), these 15 conversion + credibility principles are reality, not opinion. Capture the relevant ones into `DESIGN.md` **at project start** (§1), build to them, and check them at handoff. **When the user asks for something that violates one, say so, explain the cost in leads/trust, and propose the fix before building** — don't silently comply.
+
+| # | Principle | Build to it | Flag + push back when… |
+|---|---|---|---|
+| 1 | **Design for scanners** | Short punchy paragraphs, bold key info, strong F/Z hierarchy; critical points impossible to miss | walls of text, no visual hierarchy |
+| 2 | **Halo effect / first impression** | Polished, current, intentional (opinion formed in <0.5s) | cheap/dated/templated look that taints perceived quality |
+| 3 | **No generic stock imagery** | Real team/office photos; authenticity is the trust signal in the AI era | stock boardroom shots or AI images passed off as real |
+| 4 | **Clarity over cleverness** | What you do + how to buy obvious in seconds | clever hero with no clear value prop or action |
+| 5 | **Ruthless copy editing** | Cut copy in half, then again; every sentence earns its place | essay-length copy, restated headings |
+| 6 | **Transparent pricing** | Show pricing; it filters wrong leads, attracts right ones | hidden "contact us" pricing with no real reason |
+| 7 | **Differentiate** | Show unique process, personality, POV | looks identical to competitors → commodity, price-only competition |
+| 8 | **Speed** | <3s load; optimize for mobile + poor connections; compress images, cut bloat | heavy/unoptimized assets, plugin bloat, desktop-only testing |
+| 9 | **Functional animation only** | Hover feedback, natural fade-in; motion must be motivated (ties to MOTION dial §6) | decorative 3D/parallax showmanship that distracts or slows load |
+| 10 | **Design for the customer, not yourself** | Let click/drop-off data guide choices; solve their problem | choices driven by owner taste / internal brand ego |
+| 11 | **Fewer, high-impact pages** | Consolidate; each page is a hurdle/decision | page sprawl (a dozen mediocre pages) |
+| 12 | **Transform the About page** | Credibility via metrics (revenue, clients served) + the transformation you deliver | resume/"founded in 1998" dry history |
+| 13 | **Repel to resonate** | Name the niche + ideal client; filter bad fits | "for everyone" positioning |
+| 14 | **Launch is the start** | Treat as living tool: data, A/B, CRO after go-live | one-and-done build mindset |
+| 15 | **Sell results, not features** | End-states: leads, sales, authority, time saved | feature lists with no outcome |
+
+These sit **on top of** the anti-slop rules (§6, `UNIFIED_DESIGN_SYSTEM.md`): no AI-purple gradients, no Inter/Roboto, no identical card grids, no invented metrics (principle 12's numbers must be real or honestly placeholdered). Principle 9 reconciles with WebGPU/3D (§6b): 3D is allowed only when it genuinely serves the message and stays within the perf budget — never "to show design prowess."
+
+**Brand-register pre-ship add (run with §7):** scanner hierarchy present · clear value prop + primary action above the fold · real imagery (no stock/AI-as-real) · pricing transparent or justified · copy ruthlessly cut · differentiated look · <3s on mobile · animation functional only · pages consolidated · About proves transformation · niche stated · results-led copy.

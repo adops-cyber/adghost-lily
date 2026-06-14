@@ -44,7 +44,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 8,000
-**References to Load:** `references/01-idea-validation.md`
+**References to Load:** `references/01-idea-discovery.md`
 **Gates:** None (discussion only)
 
 ---
@@ -68,7 +68,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 12,000
-**References to Load:** `references/02-prd-template.md`
+**References to Load:** `references/52-prd-template.md`
 **Gates:** PRD review gate (user approval required)
 
 ---
@@ -93,7 +93,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 10,000
-**References to Load:** `references/03-trd-template.md`
+**References to Load:** `references/53-trd-template.md`
 **Gates:** TRD review gate (user approval required)
 
 ---
@@ -117,7 +117,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 8,000
-**References to Load:** `references/04-flow-diagrams.md`
+**References to Load:** `references/04-flows.md`
 **Gates:** Flow completeness check
 
 ---
@@ -165,7 +165,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 10,000
-**References to Load:** `references/06-ui-ux-spec.md`
+**References to Load:** `references/06-ui-ux.md`
 **Gates:** Design review gate
 
 ---
@@ -190,7 +190,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 8,000
-**References to Load:** `references/07-repo-blueprint.md`
+**References to Load:** `references/30-repo-structure-blueprints.md`
 **Gates:** Structure review gate
 
 ---
@@ -214,7 +214,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 10,000
-**References to Load:** `references/08-backend-architecture.md`
+**References to Load:** `references/08-backend.md`
 **Gates:** Architecture review gate
 
 ---
@@ -264,7 +264,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 8,000
-**References to Load:** `references/10-database-schema.md`
+**References to Load:** `references/10-database.md`
 **Gates:** Schema review gate
 
 ---
@@ -318,7 +318,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 15,000
-**References to Load:** `references/12-frontend-implementation.md`
+**References to Load:** `references/07-frontend.md`
 **Gates:** Syntax, Lint, Type Safety, Test, A11y
 
 ---
@@ -344,7 +344,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 6,000
-**References to Load:** `references/13-seo-conversion.md`
+**References to Load:** `references/13-website-seo-conversion.md`
 **Gates:** Lighthouse score >= 90
 
 ---
@@ -370,7 +370,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 10,000
-**References to Load:** `references/14-testing.md`
+**References to Load:** `references/14-testing-launch.md`
 **Gates:** ALL 7 Quality Gates
 
 ---
@@ -396,7 +396,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 6,000
-**References to Load:** `references/15-performance-accessibility.md`
+**References to Load:** `references/16-scalability-performance.md`
 **Gates:** Lighthouse >= 90, axe-core zero violations
 
 ---
@@ -422,7 +422,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 6,000
-**References to Load:** `references/16-launch-deployment.md`
+**References to Load:** `references/14-testing-launch.md`
 **Gates:** Launch readiness review
 
 ---
@@ -447,7 +447,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 6,000
-**References to Load:** `references/17-maintenance.md`
+**References to Load:** `references/15-maintenance-observability.md`
 **Gates:** Monitoring verification
 
 ---
@@ -473,7 +473,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 8,000
-**References to Load:** `references/18-scaling.md`
+**References to Load:** `references/16-scalability-performance.md`
 **Gates:** Load test pass
 
 ---
@@ -499,7 +499,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 6,000
-**References to Load:** `references/19-incident-response.md`
+**References to Load:** `references/17-debugging-playbooks.md`
 **Gates:** Incident response drill
 
 ---
@@ -526,7 +526,7 @@ The AI detects the current stage by checking:
 ```
 
 **Token Budget:** 8,000
-**References to Load:** `references/20-final-audit.md`
+**References to Load:** `references/19-final-audit.md`
 **Gates:** ALL gates, user sign-off required
 
 ## Stage Transition Rules

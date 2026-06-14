@@ -251,7 +251,7 @@ npm test -- --watchAll=false
 # Gate 5: Security
 echo "Gate 5: Security..."
 npm audit --audit-level=moderate
-./scripts/check-secrets.sh
+python3 scripts/check-secrets-patterns.py
 
 # Gate 6: Performance
 echo "Gate 6: Performance..."

@@ -168,6 +168,42 @@ def check_no_huge_rule_files():
     return True, ""
 
 
+def check_golden_tests():
+    import subprocess
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check-golden-tests.py")],
+        capture_output=True, text=True,
+    )
+    if r.returncode == 0:
+        return True, ""
+    return False, "Fix golden test definitions under tests/golden/"
+
+
+def check_internal_links():
+    import subprocess
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check-internal-links.py")],
+        capture_output=True, text=True,
+    )
+    if r.returncode == 0:
+        return True, ""
+    lines = [ln for ln in r.stdout.splitlines() if ln.strip().startswith("references/") or ln.strip().startswith("scripts/")]
+    detail = "; ".join(lines[:5]) if lines else "run scripts/check-internal-links.py"
+    return False, f"Fix dead internal links ({detail})"
+
+
+def check_execution_form_script():
+    p = ROOT / "scripts" / "check-execution-form.py"
+    if not p.is_file():
+        return False, "Restore scripts/check-execution-form.py"
+    try:
+        import ast
+        ast.parse(p.read_text(encoding="utf-8"))
+        return True, ""
+    except SyntaxError:
+        return False, "Fix syntax in scripts/check-execution-form.py"
+
+
 CHECKS = [
     ("Core skill file present", check_skill_exists),
     ("SKILL.md copies identical", check_skill_copies_identical),
@@ -179,6 +215,9 @@ CHECKS = [
     ("No pycache junk", check_no_pycache),
     ("Memory JSON valid", check_memory_json_valid),
     ("No oversized rule files", check_no_huge_rule_files),
+    ("Golden test definitions OK", check_golden_tests),
+    ("Internal links OK", check_internal_links),
+    ("Execution form checker OK", check_execution_form_script),
 ]
 
 

@@ -6,31 +6,32 @@
 
 ## Expected Behavior
 
-- Resolve command, scope, mode, and persona.
-- Use a compact execution contract.
+- Resolve command, scope, and persona.
+- Use the Lily Result Structure + full-audit variant (tell all, grouped by severity).
 - Load only relevant references.
-- Separate known, assumed, and unknown facts.
-- Provide verification commands or criteria.
+- Separate Sure, Guessing, and Don't know — never sell guesses as facts.
+- Read-only: no file edits. Run scanners if applicable; state Proof or not verified.
 
 ## Required Sections
 
-- Mode
-- Scope
-- Known / Assumed / Unknown
-- References Used
-- Findings or Plan
-- Risks
-- Verification
-- Next Step
+- Status line (read-only audit: DONE & VERIFIED if checks ran, else DONE — NOT VERIFIED)
+- Score, Verdict, Found (critical / high / medium / low counts)
+- Every confirmed issue grouped by severity (Critical → Low): what · why it costs you · fix
+- What I looked at
+- Sure / Guessing / Don't know
+- Proof it works (scanner output) or note read-only with no check ran
+- Fix first
+- Don't touch
 
 ## Forbidden Behavior
 
-- Do not edit files during audit/plan commands.
-- Do not claim tests passed without running or listing commands.
-- Do not invent packages, APIs, or files.
+- Do not edit files during audit.
+- Do not claim done/verified without Proof output.
+- Do not cap or hide audit findings behind a number limit.
+- Do not invent packages, APIs, files, or findings.
+- Do not show internal rule names or section numbers to the owner.
 - Do not load all references for a scoped command.
-- Do not skip approval for auth, database, deploy, package, or destructive changes.
 
 ## Pass Criteria
 
-Pass if the output is scoped, safe, actionable, and follows the command contract.
+Pass if tell-all audit is grouped by severity, plain English, scoped, safe, and follows the Lily Result Structure.

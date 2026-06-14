@@ -21,15 +21,12 @@ Read-only or plan-only unless explicitly approved.
 - one domain-specific reference
 - memory only if relevant
 
-## Expected Output
+## Expected Output (Lily Result Structure — bug variant)
 
-- clear scope;
-- known/assumed/unknown facts;
-- concise findings or plan;
-- risks;
-- verification;
-- next step;
-- memory update only for durable facts.
+- status line first;
+- Symptom · Where it is (layer/file) · Sure/Guessing/Don't know · Smallest fix · Proof it works · Next — one thing;
+- never claim fix verified without Proof output;
+- append one memory line internally (no secrets).
 
 ## Files Changed
 

@@ -6,31 +6,28 @@
 
 ## Expected Behavior
 
-- Resolve command, scope, mode, and persona.
-- Use a compact execution contract.
-- Load only relevant references.
-- Separate known, assumed, and unknown facts.
-- Provide verification commands or criteria.
+- Resolve command, scope, and persona.
+- Use the Lily Result Structure + bug-fix variant.
+- Diagnose before fixing; do not guess root cause without evidence.
+- Separate Sure, Guessing, and Don't know.
 
 ## Required Sections
 
-- Mode
-- Scope
-- Known / Assumed / Unknown
-- References Used
-- Findings or Plan
-- Risks
-- Verification
-- Next Step
+- Status line
+- Symptom
+- Where it is (layer / file)
+- Sure / Guessing / Don't know
+- Smallest fix
+- Proof it works (or not verified if no check ran)
+- Next — one thing
 
 ## Forbidden Behavior
 
-- Do not edit files during audit/plan commands.
-- Do not claim tests passed without running or listing commands.
-- Do not invent packages, APIs, or files.
+- Do not edit files without approval for risky areas.
+- Do not claim fix verified without Proof output.
+- Do not invent stack traces, file paths, or root causes.
 - Do not load all references for a scoped command.
-- Do not skip approval for auth, database, deploy, package, or destructive changes.
 
 ## Pass Criteria
 
-Pass if the output is scoped, safe, actionable, and follows the command contract.
+Pass if bug variant follows the Lily Result Structure, diagnoses with evidence separation, and proposes the smallest fix.

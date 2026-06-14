@@ -11,16 +11,19 @@ python3 scripts/security-gate.py --dir .          # owner report (exit 0)
 python3 scripts/security-gate.py --dir src --strict   # CI/pre-commit on a real app (exit 1 on findings)
 ```
 
-It runs Lily's six scanners and aggregates them:
+It runs Lily's seven scanners and aggregates them:
 
 ```txt
-Secrets       check-secrets-patterns.py
-Dependencies  check-dependencies-security.py
-Code patterns check-security.py
-Auth          check-auth-security.py
-SSRF          check-ssrf-risk.py
-File upload   check-file-upload-security.py
+Secrets          check-secrets-patterns.py
+Dependencies     check-dependencies-security.py
+Code patterns    check-security.py
+Auth             check-auth-security.py
+SSRF             check-ssrf-risk.py
+File upload      check-file-upload-security.py
+Advanced threats check-advanced-threats.py
 ```
+
+`Advanced threats` (critical) covers SSTI, ReDoS, LPDoS (long-password/body-size DoS), NoSQL/SQL injection, clipboard misuse, replay-protection gaps on webhooks/payments, and env leak (frontend-public secrets, env in logs, committed `.env`). Each finding prints a one-line fix.
 
 Point `--dir` at your app source (e.g. `src`, `app`, `server`). Scanning Lily's own pack files produces false positives on teaching/infra files.
 

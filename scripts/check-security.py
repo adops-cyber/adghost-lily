@@ -17,9 +17,12 @@ EXT={'.js','.jsx','.ts','.tsx','.py','.go','.java','.rb','.php','.cs','.mjs','.c
 def main():
     base=Path(sys.argv[1] if len(sys.argv)>1 else '.')
     findings=[]
-    for f in base.rglob('*'):
-        if f.parent.name=='scripts' and f.name.startswith('check-'): continue
-        if not f.is_file() or f.suffix.lower() not in EXT or any(x in f.parts for x in EXC) or f.stat().st_size>2_000_000: continue
+    files=[base] if base.is_file() else base.rglob('*')
+    for f in files:
+        if base.is_dir():
+            if f.parent.name=='scripts' and f.name.startswith('check-'): continue
+            if not f.is_file() or f.suffix.lower() not in EXT or any(x in f.parts for x in EXC) or f.stat().st_size>2_000_000: continue
+        elif not f.is_file(): continue
         try: lines=f.read_text(errors='ignore').splitlines()
         except Exception: continue
         for i,line in enumerate(lines,1):

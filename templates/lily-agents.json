@@ -46,6 +46,13 @@
       "run": "python scripts/verify-changes.py",
       "returns": "lint/typecheck/test/build pass-fail"
     },
+    "enforce-secure-edit": {
+      "persona": "security-reviewer", "scope": "security", "mode": "read-only", "parallel_safe": true,
+      "run": "python scripts/secure-edit-check.py .",
+      "returns": "PASS / BLOCKED per file; HIGH vulnerabilities + secrets with one-line fix",
+      "gate": true,
+      "note": "Hard gate. Exit 1 blocks done. Also runs automatically per-edit (journal hook) and at commit (git pre-commit)."
+    },
     "apply-fix": {
       "persona": "backend-engineer", "scope": "any", "mode": "apply-after-approval", "parallel_safe": false,
       "run": null,
@@ -57,12 +64,22 @@
       "goal": "Comprehensive repo audit using parallel read-only persona subagents.",
       "fan_out": ["audit-security", "audit-frontend", "audit-backend", "audit-ui", "audit-docs"],
       "merge": "One report: overall health, per-area scores, ranked top-10 fixes, fix order, next actions.",
-      "rule": "All members are read-only and parallel_safe. Merge, then propose fixes serially via apply-fix with approval."
+      "rule": "All members are read-only and parallel_safe. Merge, then propose fixes serially via apply-fix with approval.",
+      "token_rules": "Each subagent loads memory + its OWN scope only, max 1 reference, returns a compact ranked list (top issues, file:line, severity). Parent merges once; no re-reading files another subagent already read."
     },
     "feature-build": {
-      "goal": "Plan then build a feature safely.",
-      "sequence": ["audit-backend", "apply-fix", "verify-changes", "audit-security"],
-      "rule": "Plan/analyze in parallel where read-only; writes (apply-fix) run one at a time; verify + security gate before done."
+      "goal": "Plan then build a feature so the result is correct (no errors) and non-vulnerable.",
+      "sequence": ["audit-backend", "apply-fix", "enforce-secure-edit", "verify-changes", "audit-security"],
+      "rule": "Plan/analyze in parallel where read-only; writes (apply-fix) run one at a time, never parallel.",
+      "gates": [
+        "python scripts/secure-edit-check.py <changed-path>   # no HIGH vuln/secret",
+        "python scripts/verify-changes.py                     # lint/typecheck/test/build pass",
+        "python scripts/security-gate.py --dir <src>          # security verdict for sensitive changes"
+      ],
+      "done_when": "ALL gates exit 0. If any gate fails, loop back to apply-fix (serial) and re-run only the failed gate. Never report done/secure without the gate output.",
+      "token_rules": "Plan once from memory + max 1 reference. Edit as minimal diffs (no full-file rewrites). Run each gate ONCE at the end, not after every edit; per-edit scanning is already harness-run via the journal hook (free of model tokens). Re-run only the gate that failed."
     }
-  }
+  },
+  "enforcement": "secure-edit-check + verify-changes are hard gates: a build is not done until both exit 0 (security-sensitive work also needs security-gate). Enforcement is also harness-run (per-edit journal hook) and git-run (pre-commit block), so it does not depend on the model choosing to comply.",
+  "token_rules": "Subagents are for genuinely separable scopes only (don't spawn agents for a 1-file change). Each: memory-first, own scope, <=1 reference, compact ranked return. Merge once. Gates run once at the end. Prefer the harness-run per-edit/pre-commit checks (0 model tokens) over re-scanning in-chat."
 }

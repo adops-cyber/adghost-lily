@@ -29,6 +29,7 @@ SCANNERS = [
     ("Auth", "check-auth-security.py", True),
     ("SSRF", "check-ssrf-risk.py", False),
     ("File upload", "check-file-upload-security.py", False),
+    ("Advanced threats", "check-advanced-threats.py", True),
 ]
 
 
@@ -118,6 +119,7 @@ def _script_for(label):
         "Auth": "auth-security.py",
         "SSRF": "ssrf-risk.py",
         "File upload": "file-upload-security.py",
+        "Advanced threats": "advanced-threats.py",
     }
     return mapping.get(label, "security.py")
 

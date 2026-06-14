@@ -3,7 +3,7 @@ name: adghost-lily
 description: "Use for any software work: planning, auditing, coding, debugging, UI/UX, PRD/TRD, repo structure, APIs, databases, auth/security, SEO, testing, scaling, launch, and existing repo recovery. Trigger on /lily, /al, Lily, AL, build, fix, audit, redesign, bug, PRP, handoff, or software project work. Token discipline: fast-path first, memory before references, zero-reference answers for common commands, then load only one reference when deep detail is required."
 ---
 
-# AdGhost Lily v2.5.0 — Memory, Hooks, Orchestration (Beast Mode)
+# AdGhost Lily v2.5.1 — Clean Release (Beast Mode)
 
 Aliases: `Lily` · `AL` · `AdGhost Lily`
 
@@ -40,6 +40,8 @@ This is the core that reduces errors and tokens. Run it top-to-bottom; stop at t
 4. **Edit as diffs.** Smallest safe change, one concern per edit, no full-file rewrites, no narration comments.
 5. **Verify once at the end.** `python3 scripts/verify-changes.py` (lint/typecheck/test/build). Security-touching change → also `python3 scripts/security-gate.py`. No "done" and no "tests pass" claim without the script output; if it didn't run, status is "NOT verified".
 6. **Record.** One-line handoff + memory note (decision, risky file, next task). Never store secrets.
+
+**Secure by default (apply while writing, not after):** validate input at the boundary, parameterize every query, encode output by context, check role **and** object ownership (default deny), keep secrets server-side, cap resources (body size, regex/query timeouts, password length), verify webhook signatures + dedupe, treat uploads/outbound URLs as hostile, use vetted crypto. Full ruleset + DO/DON'T per threat: `references/96-secure-coding-rules.md`. Security-touching code is not done until `/lily secure` passes.
 
 Waste/risk to avoid: re-reading seen files, re-running lint after every edit, speculative exploration, broad refactors without approval, and claiming success without evidence.
 
@@ -158,7 +160,7 @@ Trivial change (< 3 files) -> use `/lily fix-one` instead. Deep detail: `referen
 
 Mode: `read-only`, persona: Security Reviewer. Defensive only. One security verdict for the project.
 
-Run `python3 scripts/security-gate.py --dir <app-source>` (add `--strict` in CI/pre-commit). Aggregates the six scanners (secrets, dependencies, code patterns, auth, SSRF, file upload). Output:
+Run `python3 scripts/security-gate.py --dir <app-source>` (add `--strict` in CI/pre-commit). Aggregates the seven scanners (secrets, dependencies, code patterns, auth, SSRF, file upload, advanced threats: SSTI/ReDoS/NoSQL/clipboard/replay/LPDoS/env-leak). Output:
 
 ```txt
 Security score: __/100
@@ -194,7 +196,7 @@ Mode: `read-only`. Persona matches scope. No edits unless `--fix`.
 
 **`/lily audit repo` = `/lily audit full` = comprehensive.** It does NOT mean "structure only". It runs every area below in a single pass, then merges everything into ONE consolidated report. Run all of these without asking between them:
 
-- Security: `python3 scripts/security-gate.py --dir <app-source>` (all six scanners).
+- Security: `python3 scripts/security-gate.py --dir <app-source>` (all seven scanners).
 - Structure/health: naming, package files, scripts, env examples, generated junk, CI, memory.
 - Frontend: components, routing, state, API client, forms, loading/error states, a11y, bundle/perf.
 - Backend: routes, services, validation, error handling, logging, auth middleware, DB access, jobs/queues, integrations.
@@ -209,7 +211,7 @@ Scoped audits (`ui`/`frontend`/`backend`/`security`/`docs`) check only their own
 | ui | hierarchy, spacing, alignment, typography, contrast, mobile, CTA clarity, loading/empty/error states, form UX, accessibility, consistency, conversion friction |
 | frontend | components, routing, state, API client, forms, loading/error states, a11y basics, hydration/render, bundle/perf, tests |
 | backend | routes, services, validation, error handling, logging, auth middleware, DB access, jobs/queues, integrations, tests |
-| security | secrets, dependency risk, auth, authorization, API validation, rate limits, CORS, uploads, SSRF, env exposure, deploy risk (defensive output only; no offensive instructions) |
+| security | secrets, dependency risk, auth, authorization, API validation, rate limits, CORS, uploads, SSRF, env leak (frontend/logs/committed .env), SSTI, ReDoS, LPDoS, NoSQL/SQL injection, clipboard misuse, replay protection, deploy risk (defensive output only; no offensive instructions) |
 | docs | README accuracy, setup/run steps, env/config docs, API docs, changelog, stale or missing docs |
 
 Comprehensive output (`repo`/`full`) — one message, no "shall I run X?" between scans:
@@ -249,6 +251,30 @@ Return:
 ## Verify
 ## Memory Update
 ```
+
+#### `/lily bug browser-console`
+
+Persona: Bug Investigator. For JS console errors, runtime exceptions, warnings in the browser.
+
+- Evidence: exact console message + full stack, `file:line` (use sourcemaps), repro steps, browser/version, last deploy/commit.
+- Likely causes (ranked): undefined/null access, bad import/missing default export, stale bundle/cache, build-time env var missing, blocked third-party script, CSP violation.
+- Fix: map stack to source → reproduce → smallest guard/fix → confirm console is clean. Use the `/lily bug` Return contract.
+
+#### `/lily bug network`
+
+Persona: Bug Investigator. For failed/abnormal HTTP requests.
+
+- Evidence: request URL + method, status code, response body, request/response headers, exact CORS error text, timing, Network HAR.
+- Likely causes by class: `0`/CORS → CORS config or mixed content; `4xx` → wrong base URL/env, missing/expired auth, request-contract/validation; `5xx` → server error/timeout; throttling → rate limit.
+- Fix: classify by status first, inspect both the client call and the server route, fix one layer, verify the request succeeds. Use the `/lily bug` Return contract.
+
+#### `/lily bug hydration`
+
+Persona: Bug Investigator. For SSR/CSR mismatches (React/Next/Nuxt/SvelteKit).
+
+- Evidence: hydration warning text (e.g. "Hydration failed" / "Text content did not match"), the component, server-vs-client HTML diff, framework + version.
+- Likely causes (ranked): non-deterministic render (`Date`/`Math.random`/locale), browser-only API during render, invalid HTML nesting, `typeof window` branching, mismatched state/props, third-party DOM mutation.
+- Fix: isolate the component → make render deterministic or defer to client (`useEffect` / dynamic import `ssr:false`) → confirm the warning is gone. Use the `/lily bug` Return contract.
 
 ### `/lily prp <feature>`
 
@@ -304,11 +330,14 @@ If memory conflicts with repo files, the repo wins (mark stale memory stale). Ke
 
 IDE hooks run `scripts/lily-journal.py` automatically after edits/commands and append each action to `.memory/session-journal.md`. This is harness-run, so the model cannot skip it. Configs ship for: Cursor `.cursor/hooks.json`, Claude Code `.claude/settings.json`, Antigravity `.agents/hooks.json`. Run `python scripts/setup-hooks.py` once per machine to bake in the correct interpreter (`python`/`py` on Windows, `python3` on mac/Linux). The journal is the literal activity log; `hot-memory.md` is the decisions/why. On continuation, read both.
 
+**Security is enforced, not optional.** The same edit hook runs `scripts/secure-edit-check.py` on every edited code file, so vulnerabilities (SSTI, NoSQL/SQL injection, ReDoS, env leak, etc.) and secrets surface to the AI **while writing** (stderr warning + journal note). `setup-hooks.py` also installs a **git pre-commit hook** that blocks committing any file that fails the check (override only with `git commit --no-verify`). This is harness-/git-run enforcement: the model cannot ship vulnerable code by ignoring a rule.
+
 ### Developer Toolchain (scripts that actually run — no slop)
 
 | Need | Command |
 |---|---|
-| Security audit (6 scanners) | `python scripts/security-gate.py --dir <src>` |
+| Security audit (7 scanners) | `python scripts/security-gate.py --dir <src>` |
+| Enforce: scan one file/staged code (exit 1 on vuln) | `python scripts/secure-edit-check.py <path>` |
 | Verify "done" (lint/type/test/build) | `python scripts/verify-changes.py` |
 | Grade a response vs the form | `python scripts/check-execution-form.py <file>` |
 | Install / self-check | `python scripts/check-lily-install.py` |
@@ -358,6 +387,7 @@ Use this only when a fast path is not enough.
 | spec -> task gate | `references/93-spec-task-gate.md` |
 | enforced verification / done | `references/94-enforced-verification.md` |
 | security enforcement / scorecard | `references/95-security-enforcement.md` |
+| secure coding rules (write-time) | `references/96-secure-coding-rules.md` |
 | execution contracts | `references/81-execution-contracts.md` |
 | PRP feature execution | `references/82-prp-feature-execution.md` |
 | existing repo map | `references/83-existing-repo-map.md` |
@@ -373,7 +403,7 @@ Use this only when a fast path is not enough.
 
 Trigger: write, build, generate, create, scaffold, implement, add, code, refactor.
 
-Run the **Agentic Coding Loop** above. Identify the layer (frontend · backend · API · database · script · config), check memory/conventions first, and pass `/lily gate` before non-trivial features. Output contract:
+Run the **Agentic Coding Loop** above. Identify the layer (frontend · backend · API · database · script · config), check memory/conventions first, apply **secure-by-default rules** (`references/96-secure-coding-rules.md`), and pass `/lily gate` before non-trivial features. Output contract:
 
 ```txt
 ## File
@@ -452,12 +482,14 @@ python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / 
 
 **Personas** = specialist lens per task (a persona changes priorities, not truth). Registry: `templates/lily-agents.json`; deep table: `references/84-lily-personas.md`. Assign one by scope: security → Security Reviewer, frontend → Frontend Engineer, backend → Backend Engineer, ui → UI/UX Auditor, db → Database Engineer, bug → Bug Investigator, docs → Technical Writer, plan → Product/System Architect, tests → QA, ops → DevOps/SRE.
 
-**Subagent orchestration** — `/lily orchestrate <goal>` or `/lily audit repo --parallel`. Lily supplies the recipe + registry; the host IDE spawns the subagents (Cursor Task tool, Claude Code subagents, Antigravity subagents). Hard rules:
+**Subagent orchestration** — `/lily orchestrate <goal>` or `/lily audit repo --parallel`. Lily supplies the recipe + registry (`templates/lily-agents.json`); the host IDE spawns the subagents (Cursor Task tool, Claude Code subagents, Antigravity subagents). Hard rules:
 
 - **Read-only audits fan out in parallel** (security · frontend · backend · ui · docs), each with its persona, then merge into ONE report (overall + per-area scores + ranked fixes).
-- **Writes are serialized** — never run parallel edits on the same repo. Apply fixes one at a time, then `verify-changes` + `security-gate` before "done".
+- **Writes are serialized** — never run parallel edits on the same repo. Apply fixes one at a time.
+- **Done gate (enforced, not optional).** A build/fix orchestration is done only when ALL gates exit 0: `secure-edit-check.py` (no HIGH vuln/secret) + `verify-changes.py` (lint/type/test/build) + `security-gate.py` for security-sensitive work. If a gate fails, loop back to a serial `apply-fix` and re-run only the failed gate. Never report done/secure without gate output.
+- **Token-lean.** Spawn subagents only for genuinely separable scopes (not a 1-file change). Each subagent: memory-first, its own scope, ≤1 reference, returns a compact ranked list (issue · severity · file:line). Merge once; don't re-read files another subagent read. Gates run ONCE at the end — per-edit scanning is already harness-run by the journal hook (0 model tokens), and the git pre-commit is the final block.
 
-Flow: decompose goal → assign personas → run parallel read-only subagents → merge ranked findings → apply fixes serially with approval → verify. Validate the registry: `python scripts/check-agents.py`.
+Flow: decompose goal → assign personas → run parallel read-only subagents → merge ranked findings → apply fixes serially → pass the done gate → record. Validate the registry: `python scripts/check-agents.py`.
 
 ---
 
@@ -479,6 +511,7 @@ Flow: decompose goal → assign personas → run parallel read-only subagents �
 - Never claim tests/build pass without `scripts/verify-changes.py` output. If it did not run, status is "NOT verified", not "done".
 - No "done" while any check that ran is failing. State risks + rollback for risky changes.
 - Security-sensitive changes (auth, sessions, uploads, payments, public endpoints, secrets, DB access, external calls) are not "done" until `/lily secure` (`scripts/security-gate.py`) passes or every finding is reviewed and justified. Never claim "secure" without the security-gate output.
+- Code written while the hooks are installed is auto-scanned per edit by `scripts/secure-edit-check.py`; any HIGH vulnerability or secret must be fixed (it also blocks the commit via git pre-commit). Apply `references/96-secure-coding-rules.md` while writing so the check passes the first time.
 
 ---
 

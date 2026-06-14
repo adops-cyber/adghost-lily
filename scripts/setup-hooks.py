@@ -11,11 +11,62 @@ Run once per machine:
 """
 import json
 import os
+import stat
 import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+GIT_HOOK_MARK = "Lily security pre-commit"
+GIT_HOOK_TEMPLATE = """#!/bin/sh
+# {mark}: block commits that contain vulnerabilities or secrets.
+# Bypass (not recommended): git commit --no-verify
+FAILED=0
+FILES=$(git diff --cached --name-only --diff-filter=ACM)
+for f in $FILES; do
+  case "$f" in
+    *.js|*.jsx|*.ts|*.tsx|*.mjs|*.cjs|*.vue|*.svelte|*.py|*.go|*.java|*.rb|*.php|*.cs)
+      [ -f "$f" ] || continue
+      {interp} scripts/secure-edit-check.py --quiet "$f" || FAILED=1
+      ;;
+  esac
+done
+if [ "$FAILED" -ne 0 ]; then
+  echo ""
+  echo "Commit BLOCKED by Lily security check. Fix findings above"
+  echo "(see references/96-secure-coding-rules.md), then re-commit."
+  exit 1
+fi
+exit 0
+"""
+
+
+def install_git_hook(interp):
+    """Write .git/hooks/pre-commit to block vulnerable/secret commits.
+
+    Safe: only writes if there's no foreign pre-commit hook already. Returns a
+    status string for the report.
+    """
+    git_dir = ROOT / ".git"
+    if not git_dir.is_dir():
+        return "git pre-commit: skipped (not a git repo)"
+    hook = git_dir / "hooks" / "pre-commit"
+    if hook.exists():
+        try:
+            if GIT_HOOK_MARK not in hook.read_text(encoding="utf-8", errors="ignore"):
+                return ("git pre-commit: SKIPPED (a non-Lily pre-commit hook exists; "
+                        "merge manually or remove it, then re-run)")
+        except Exception:
+            return "git pre-commit: skipped (could not read existing hook)"
+    hook.parent.mkdir(parents=True, exist_ok=True)
+    hook.write_text(GIT_HOOK_TEMPLATE.format(mark=GIT_HOOK_MARK, interp=interp),
+                    encoding="utf-8", newline="\n")
+    try:
+        hook.chmod(hook.stat().st_mode | stat.S_IEXEC | stat.S_IXGRP | stat.S_IXOTH)
+    except Exception:
+        pass
+    return "git pre-commit: installed (.git/hooks/pre-commit)"
 
 
 def pick_interpreter():
@@ -85,10 +136,13 @@ def main():
         write(ROOT / ".claude" / "settings.json", claude, merge_key="hooks"),
         write(ROOT / ".agents" / "hooks.json", antigravity),
     ]
+    git_status = install_git_hook(interp)
     print(f"Interpreter detected: {interp}")
     for w in written:
         print(f"  wrote {w}")
+    print(f"  {git_status}")
     print("Hooks ready. Cursor reloads on save; restart Claude Code / Antigravity to load.")
+    print("Per-edit + pre-commit security enforcement is now active.")
     return 0
 
 

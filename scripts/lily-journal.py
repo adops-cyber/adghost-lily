@@ -18,12 +18,46 @@ mac/Linux: if `python` is Python 2 or missing, change the command to `python3`.
 """
 import sys
 import json
+import subprocess
 import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / ".memory" / "session-journal.md"
 MAX_LINES = 300  # keep the journal small; older lines are trimmed.
+SECURE_CHECK = ROOT / "scripts" / "secure-edit-check.py"
+CODE_SUFFIXES = {
+    ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte",
+    ".py", ".go", ".java", ".rb", ".php", ".cs",
+}
+
+
+def _secure_scan(target):
+    """Run the security enforcement check on an edited code file.
+
+    Returns a short journal note ('' if clean / not applicable). Also prints a
+    visible warning to stderr so the AI sees vulnerabilities WHILE writing.
+    Fail-open: any error returns '' and never blocks the agent.
+    """
+    try:
+        p = Path(target)
+        if not p.is_file() or p.suffix.lower() not in CODE_SUFFIXES:
+            return ""
+        if not SECURE_CHECK.is_file():
+            return ""
+        r = subprocess.run(
+            [sys.executable, str(SECURE_CHECK), "--quiet", str(p)],
+            capture_output=True, text=True, timeout=60,
+        )
+        if r.returncode != 0:
+            sys.stderr.write(
+                f"\n[Lily] SECURITY: vulnerability in {p.name} - fix before commit "
+                f"(references/96-secure-coding-rules.md):\n{r.stdout}\n"
+            )
+            return f"  !! SECURITY: {p.name} flagged by secure-edit-check (fix before commit)"
+    except Exception:
+        pass
+    return ""
 
 FILE_KEYS = ("file_path", "filePath", "path", "target_file", "file")
 CMD_KEYS = ("command", "cmd", "shell_command", "commandLine")
@@ -58,11 +92,21 @@ def main():
         event = sys.argv[1] if len(sys.argv) > 1 else "event"
         raw = ""
         try:
-            raw = sys.stdin.read()
+            # Read BYTES and decode utf-8-sig so the BOM is stripped regardless of
+            # the console encoding (Windows decodes the BOM as cp1252 'ï»¿' via
+            # sys.stdin.read(), which then breaks json.loads).
+            raw = sys.stdin.buffer.read().decode("utf-8-sig", errors="ignore")
         except Exception:
-            raw = ""
+            try:
+                raw = sys.stdin.read()
+            except Exception:
+                raw = ""
+        # IDE hooks (Cursor on Windows) deliver the JSON payload with a UTF-8 BOM
+        # prefix; json.loads() rejects it. Strip BOM + whitespace before parsing,
+        # else every payload fails and file/command detail is lost.
+        raw = raw.lstrip("\ufeff").strip()
         data = {}
-        if raw.strip():
+        if raw:
             try:
                 data = json.loads(raw)
             except Exception:
@@ -94,6 +138,11 @@ def main():
         if detail:
             line_bits.append(detail)
         line = " ".join(line_bits)
+
+        # While-writing enforcement: scan the just-edited code file for vulns.
+        sec_note = _secure_scan(target) if target else ""
+        if sec_note:
+            line = line + "\n" + sec_note
 
         JOURNAL.parent.mkdir(parents=True, exist_ok=True)
         existing = ""

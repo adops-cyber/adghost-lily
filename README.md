@@ -1,4 +1,4 @@
-# AdGhost Lily v2.5.0 — Memory, Hooks, Orchestration (Beast Mode)
+# AdGhost Lily v2.5.1 — Clean Release (Beast Mode)
 
 > Short prompt name: **Lily**. Ultra-short alias: **AL**. Package id: `adghost-lily`.
 
@@ -41,7 +41,7 @@ One clear security verdict so the app does not get hacked:
                -> Security score, verdict, risk, blockers, next action.
 ```
 
-- `scripts/security-gate.py --dir <app-source> [--strict]` aggregates the six scanners into one owner-friendly scorecard; `--strict` blocks deploy on findings (Secrets/Auth = Critical). `references/95-security-enforcement.md`.
+- `scripts/security-gate.py --dir <app-source> [--strict]` aggregates the seven scanners (incl. advanced threats: SSTI/ReDoS/LPDoS/NoSQL-SQL injection/clipboard/replay/env-leak) into one owner-friendly scorecard; `--strict` blocks deploy on findings (Secrets/Auth = Critical). `references/95-security-enforcement.md`.
 - Wired into the Definition of Done: security-sensitive changes are not "done" until `/lily secure` passes; never claim "secure" without proof.
 - Pre-commit now runs `verify-changes.py --quick`; set `LILY_APP_DIR` to enforce the full security gate on your app source.
 

@@ -10,6 +10,7 @@ alwaysApply: true
 - Never expose secrets in Git, frontend, logs, screenshots, examples, or localStorage.
 - Public endpoints require validation, rate limits, abuse controls, monitoring, and cost limits.
 - State verification commands and whether they passed/failed/not run.
+- **Lily replies:** status line first (`DONE & VERIFIED` | `DONE — NOT VERIFIED` | `NEEDS YOUR APPROVAL` | `BLOCKED — NEED INFO` | `ANSWER ONLY`), then plain body with Proof. See `.cursor/rules/04-lily-output-law.mdc`.
 - Keep answers compact. Do not paste full checklists unless asked.
 
 - For new non-trivial projects, create a repo blueprint before generating many files.

@@ -41,14 +41,28 @@ AUDIT = ["score", "verdict", "fix first", "don't touch"]
 NOT_VERIFIED = re.compile(r"not\s+verified|no\s+check\s+ran|didn'?t\s+run|skipped", re.IGNORECASE)
 
 
+FLAGS = {"--require-intake"}
+
+# A reply is a feature/PRP build when it carries the PRP contract shape or an
+# explicit PRP path. Conservative on purpose: ordinary bug/answer replies don't
+# match, so flag-free grading (and the golden tests) stay green.
+INTAKE_RE = re.compile(r"\[\s*intake\s*\]", re.IGNORECASE)
+FEATURE_BUILD_RE = re.compile(
+    r"implementation plan", re.IGNORECASE)
+FEATURE_FILES_RE = re.compile(r"files to (change|inspect)", re.IGNORECASE)
+PRP_PATH_RE = re.compile(r"path:\s*prp", re.IGNORECASE)
+
+
 def read_source():
-    if len(sys.argv) < 2:
-        print("Usage: check-execution-form.py <response.md|->")
+    args = [a for a in sys.argv[1:] if a not in FLAGS]
+    if not args:
+        print("Usage: check-execution-form.py [--require-intake] <response.md|->")
         sys.exit(2)
-    if sys.argv[1] == "-":
+    src = args[0]
+    if src == "-":
         return sys.stdin.read()
     try:
-        with open(sys.argv[1], encoding="utf-8") as f:
+        with open(src, encoding="utf-8") as f:
             return f.read()
     except OSError as e:
         print(f"Cannot read input: {e}")
@@ -84,6 +98,10 @@ def main():
     missing = [b for b in required if not have(b)]
 
     violations = []
+    # Hard rule: legacy ##-header form without status line.
+    if re.search(r"^#{1,4}\s*(Mode|Verification|Verified|Overall health)\b", text, re.MULTILINE | re.IGNORECASE):
+        if status is None:
+            violations.append("Uses legacy ## headers without a status line — use Output Law")
     # Hard rule: "DONE & VERIFIED" must carry real proof and must not also say "not verified".
     if status == "DONE & VERIFIED":
         if not present(low, "proof") or NOT_VERIFIED.search(text):
@@ -92,6 +110,13 @@ def main():
     if re.search(r"tests?\s+pass|build\s+pass|all\s+pass|\bsecure\b", low) \
             and not present(low, "proof") and not use_audit and status != "DONE — NOT VERIFIED":
         violations.append("Claims success without a Proof block")
+    # Hard rule (v3.2): a complex feature/PRP build must carry the [INTAKE] block.
+    # Forced with --require-intake, or auto-detected from the PRP contract shape.
+    require_intake = "--require-intake" in sys.argv
+    is_feature_build = bool(PRP_PATH_RE.search(text)) or (
+        bool(FEATURE_BUILD_RE.search(text)) and bool(FEATURE_FILES_RE.search(text)))
+    if (require_intake or is_feature_build) and not INTAKE_RE.search(text):
+        violations.append("Missing Sequential Intake")
 
     coverage = round(100 * len(hits) / len(required)) if required else 0
     score = max(0, coverage - 25 * len(violations))

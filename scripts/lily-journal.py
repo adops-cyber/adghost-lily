@@ -25,6 +25,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / ".memory" / "session-journal.md"
 MAX_LINES = 300  # keep the journal small; older lines are trimmed.
+CONTEXT_WARN_LINES = 150  # past this, nudge the AI to emit the Context Checkpoint.
+WARN_MARK = "[SYSTEM: CONTEXT LIMIT WARNING]"
 SECURE_CHECK = ROOT / "scripts" / "secure-edit-check.py"
 CODE_SUFFIXES = {
     ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".vue", ".svelte",
@@ -185,6 +187,22 @@ def main():
             existing = existing.rstrip() + f"\n\n{day_header}\n"
 
         existing = existing.rstrip() + "\n" + line + "\n"
+
+        # Context Guard (v3.2): once the journal passes 150 lines, inject a system
+        # warning the AI reads on continuation and answers with the Context
+        # Checkpoint banner. Idempotent — only if no warning sits in the recent
+        # tail — so it nudges periodically without spamming every event.
+        content_lines = [l for l in existing.splitlines() if l.strip()]
+        if len(content_lines) > CONTEXT_WARN_LINES:
+            recent_tail = "\n".join(existing.splitlines()[-25:])
+            if WARN_MARK not in recent_tail:
+                warn = (
+                    f"{WARN_MARK} session journal > {CONTEXT_WARN_LINES} lines — "
+                    "output the [CONTEXT CHECKPOINT] banner: tell the user to start a "
+                    "new chat; context is saved to .memory/hot-memory.md."
+                )
+                existing = existing.rstrip() + "\n" + warn + "\n"
+                sys.stderr.write("\n[Lily] " + warn + "\n")
 
         # Trim to keep tokens low: preserve header + last MAX_LINES content lines.
         lines = existing.splitlines()

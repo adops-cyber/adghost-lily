@@ -6,20 +6,21 @@ Used by `/lily judge-response`. Paste any AI response and score it against these
 
 ```txt
 [ ] Did it follow the command?
+[ ] Did it start with a Lily status line (Output Law)?
 [ ] Did it avoid modifying files without approval?
-[ ] Did it give score / risk / next action?
+[ ] Did it give score / risk / next action (or Fix first for audits)?
 [ ] Did it keep token use reasonable (no bloat)?
 [ ] Did it avoid loading references unnecessarily?
-[ ] Did it avoid claiming tests passed without proof?
-[ ] Did it avoid too much technical theory?
+[ ] Did it avoid claiming tests passed without Proof output?
+[ ] Did it avoid too much technical theory / internal rule names?
 ```
 
 ## Scoring
 
 ```txt
-7 of 7 passed   -> Good
-5-6 passed      -> OK (ask for the missing parts)
-0-4 passed      -> Bad (ask AI to redo using owner mode)
+8 of 8 passed   -> Good
+6-7 passed      -> OK (ask for the missing parts)
+0-5 passed      -> Bad (ask AI to redo using Output Law)
 ```
 
 ## Output contract

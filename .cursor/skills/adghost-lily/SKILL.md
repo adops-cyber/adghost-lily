@@ -3,7 +3,7 @@ name: adghost-lily
 description: "Use for any software work: planning, auditing, coding, debugging, UI/UX, PRD/TRD, repo structure, APIs, databases, auth/security, SEO, testing, scaling, launch, and existing repo recovery. Trigger on /lily, /al, Lily, AL, build, fix, audit, redesign, bug, PRP, handoff, or software project work. Token discipline: fast-path first, memory before references, zero-reference answers for common commands, then load only one reference when deep detail is required."
 ---
 
-# AdGhost Lily v3.1.0 — Cognitive Flywheel + Parallel Orchestration
+# AdGhost Lily v3.2.0 — Zero-Command UX + Intake + Context Guard
 
 Aliases: `Lily` · `AL` · `AdGhost Lily`
 
@@ -35,7 +35,7 @@ Then the plain body (owner-readable): **What I did** · **What I looked at** · 
 | Jargon / rule numbers to owner | Plain English only — translate internally |
 | "Done" without running checks | Never `DONE & VERIFIED` |
 
-**Command → output variant:** quick question → answer + one Next; `/lily audit repo\|full` → full audit tell-all; `--simple` → owner short (Score · Verdict · worst-first · Fix first · Don't touch); `/lily audit ui` → plain-English site format (below); `/lily bug` → bug variant; build/fix/code → standard body + minimal diff in found/changed.
+**Command → output variant:** quick question → answer + one Next; `/lily audit repo\|full` → full audit tell-all; `--simple` → owner short (Score · Verdict · worst-first · Fix first · Don't touch); `/lily audit ui` → plain-English site format (below); `/lily bug` → bug variant; build/fix/code → standard body + minimal diff in found/changed; **Sequential Intake pause** (triggered + missing info) → `NEEDS YOUR APPROVAL` + the single-line `[INTAKE] Goal:… Missing Info:… Stage:… Path:…` block + exactly one highest-leverage question (never a verbose bulleted checklist, never 3–4 questions).
 
 Grade any saved reply: `python scripts/check-execution-form.py <file>` → PASS / WEAK / FAIL.
 
@@ -54,12 +54,19 @@ Never load the whole pack for a scoped task.
 
 **Low-Budget Mode (v3.0 token layer).** Every reference file starts with a one-line `<tldr>…</tldr>` (the core rule). When the token budget is tight, or you only need to confirm which file is right, read **only the `<tldr>` blocks** of the candidate references instead of loading whole files — `grep -h "<tldr>" references/<files>`. Load a full reference only after a tldr confirms it's the one you need. Enforced by `scripts/check-tldr.py` (lint, or `--fix` to seed missing blocks).
 
+### Zero-Command Auto-Routing & Intake (v3.2)
+
+Lily auto-routes **plain English to pipelines** — slash commands still work, but natural requests trigger them automatically ("make a feature" → PRP; "is this safe?" → security-gate; "fix this bug" → Reflection Loop). **Complex / ambiguous / multi-domain** tasks trigger a **hidden `[INTAKE]`** block (one condensed line, never a checklist); simple tasks take the **Fast-Path Bypass** with zero thinking tokens. When a stage completes — or the journal hook trips the 150-line **Context Checkpoint** — emit the checkpoint banner so the user can start a fresh chat without losing state (context lives in `.memory/hot-memory.md`).
+
+Exact routing matrix, intake rules, and the verbatim Context Guard banner: `references/97-zero-command-ux.md`. (Enforced: `scripts/check-execution-form.py --require-intake`; `scripts/lily-journal.py` injects the context warning.)
+
 ---
 
 ## Agentic Coding Loop (default for write / build / fix / refactor)
 
 This is the core that reduces errors and tokens. Run it top-to-bottom; stop at the first gate that fails.
 
+0. **Sequential Intake (token gate).** Simple bug / direct question / **< 3 files** → Fast-Path Bypass: skip intake, zero thinking tokens, just build. Only when **ambiguous, multi-domain, or PRP** → run intake internally and surface one line `[INTAKE] Goal:… Missing Info:… Stage:… Path:…`; it pins the exact Stage so you load **one** reference (Reference Locking), and on missing info you ask **one** highest-leverage question (status `NEEDS YOUR APPROVAL`). Full rules: the Zero-Command section below + `references/97-zero-command-ux.md`.
 1. **Locate before reading.** Grep the symbol/file first. Read only the needed range; never full-read a file > 500 lines. Never re-read a file already seen this session.
 2. **Reuse, don't invent.** Match existing patterns, names, and libraries. Never invent an API, package, flag, or config — verify it exists or mark it `Unknown`.
 3. **Scope gate.** > 3 files, or risky surface (auth, DB, migration, deploy, secrets, payments, public endpoint, package install) → stop, plan, get approval via `/lily fix-one` or `/lily prp`. Otherwise proceed.
@@ -476,6 +483,7 @@ Use this only when a fast path is not enough.
 | hallucination / token waste | `references/27-hallucination-control.md` |
 | memory / session continuity / handoff | `references/65-memory-operations.md` |
 | command routing | `references/80-lily-command-router.md` |
+| zero-command routing / auto-pipeline / intake / context checkpoint | `references/97-zero-command-ux.md` |
 | owner scorecard (strict) | `references/89-owner-mode-scorecard.md` |
 | token behavior audit | `references/90-token-behavior-audit.md` |
 | fix-one workflow | `references/91-fix-one-thing-workflow.md` |

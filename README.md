@@ -1,4 +1,4 @@
-# AdGhost Lily v3.1.0 — Cognitive Flywheel + Parallel Orchestration
+# AdGhost Lily v3.2.0 — Zero-Command UX + Intake + Context Guard
 
 > Short prompt name: **Lily**. Ultra-short alias: **AL**. Package id: `adghost-lily`.
 

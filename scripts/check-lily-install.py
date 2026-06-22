@@ -204,6 +204,64 @@ def check_execution_form_script():
         return False, "Fix syntax in scripts/check-execution-form.py"
 
 
+def check_scripts_toolchain():
+    """Verify key scripts exist and parse cleanly."""
+    import ast
+    required = [
+        "verify-changes.py",
+        "security-gate.py",
+        "lily-journal.py",
+        "setup-hooks.py",
+        "secure-edit-check.py",
+    ]
+    scripts_dir = ROOT / "scripts"
+    if not scripts_dir.is_dir():
+        return False, "Run the installer to create the scripts/ directory"
+    missing = [s for s in required if not (scripts_dir / s).is_file()]
+    if missing:
+        return False, f"Restore missing scripts: {', '.join(missing)}"
+    broken = []
+    for s in required:
+        try:
+            ast.parse((scripts_dir / s).read_text(encoding="utf-8"))
+        except SyntaxError:
+            broken.append(s)
+    if broken:
+        return False, f"Fix syntax in: {', '.join(broken)}"
+    return True, ""
+
+
+def check_references_dir():
+    """Verify references/ exists with key docs."""
+    d = ROOT / "references"
+    if not d.is_dir():
+        return False, "Run the installer to create the references/ directory"
+    key_refs = ["80-lily-command-router.md"]
+    missing = [r for r in key_refs if not (d / r).is_file()]
+    if missing:
+        return False, f"Restore missing references: {', '.join(missing)}"
+    count = len(list(d.rglob("*.md")))
+    if count < 5:
+        return False, f"References incomplete (only {count} files, expected 20+)"
+    return True, ""
+
+
+def check_templates_dir():
+    """Verify templates/ exists."""
+    d = ROOT / "templates"
+    if not d.is_dir():
+        return False, "Run the installer to create the templates/ directory"
+    return True, ""
+
+
+def check_memory_initialized():
+    """Verify .memory/hot-memory.md exists."""
+    p = ROOT / ".memory" / "hot-memory.md"
+    if not p.is_file():
+        return False, "Initialize memory: create .memory/hot-memory.md from templates/memory/CLAUDE_MEMORY.md"
+    return True, ""
+
+
 CHECKS = [
     ("Core skill file present", check_skill_exists),
     ("SKILL.md copies identical", check_skill_copies_identical),
@@ -211,6 +269,10 @@ CHECKS = [
     ("Memory templates present", check_memory_templates),
     ("Fast-path rules present", check_fast_path_text),
     ("Command router present", check_command_router),
+    ("Scripts toolchain present", check_scripts_toolchain),
+    ("References directory OK", check_references_dir),
+    ("Templates directory OK", check_templates_dir),
+    ("Memory initialized", check_memory_initialized),
     ("Version text consistent", check_version_consistency),
     ("No pycache junk", check_no_pycache),
     ("Memory JSON valid", check_memory_json_valid),

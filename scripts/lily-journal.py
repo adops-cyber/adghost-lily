@@ -63,6 +63,12 @@ FILE_KEYS = ("file_path", "filePath", "path", "target_file", "file")
 CMD_KEYS = ("command", "cmd", "shell_command", "commandLine")
 NAME_KEYS = ("tool_name", "toolName", "name", "tool")
 
+# Stage-transition marker (v3.1 semantic memory). The hook only RECORDS the
+# marker; the model compresses the entries above it into a 5-bullet summary in
+# hot-memory.md. Triggered by the model: `lily-journal.py stage-transition "<note>"`.
+STAGE_EVENTS = {"stage-transition", "stagetransition", "stage-change", "transition"}
+NOTE_KEYS = ("note", "summary", "to_stage", "to", "stage", "detail", "message")
+
 
 def _dig(obj, keys):
     """Find the first matching key anywhere in a nested dict/list."""
@@ -87,20 +93,36 @@ def _short(s, n=120):
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def _stage_marker(note, day, stamp):
+    """A greppable, ASCII-safe stage boundary. Everything above it (since the
+    previous marker) is what the model summarizes into hot-memory.md."""
+    label = note or "new stage"
+    return (
+        f"\n=== STAGE-TRANSITION === {day} {stamp} - {label}\n"
+        f"> Compress entries above this marker into 5 bullets in "
+        f".memory/hot-memory.md (Decisions), then the raw journal above may be trimmed.\n"
+    )
+
+
 def main():
     try:
         event = sys.argv[1] if len(sys.argv) > 1 else "event"
+        is_stage = event.lower().replace("_", "-") in STAGE_EVENTS
         raw = ""
-        try:
-            # Read BYTES and decode utf-8-sig so the BOM is stripped regardless of
-            # the console encoding (Windows decodes the BOM as cp1252 'ï»¿' via
-            # sys.stdin.read(), which then breaks json.loads).
-            raw = sys.stdin.buffer.read().decode("utf-8-sig", errors="ignore")
-        except Exception:
+        # Only block on stdin for hook events (IDE hooks pipe JSON + close stdin).
+        # The model-invoked stage-transition path takes its note from argv, so it
+        # must NOT read an open stdin or it would hang forever.
+        if not is_stage:
             try:
-                raw = sys.stdin.read()
+                # Read BYTES and decode utf-8-sig so the BOM is stripped regardless of
+                # the console encoding (Windows decodes the BOM as cp1252 'ï»¿' via
+                # sys.stdin.read(), which then breaks json.loads).
+                raw = sys.stdin.buffer.read().decode("utf-8-sig", errors="ignore")
             except Exception:
-                raw = ""
+                try:
+                    raw = sys.stdin.read()
+                except Exception:
+                    raw = ""
         # IDE hooks (Cursor on Windows) deliver the JSON payload with a UTF-8 BOM
         # prefix; json.loads() rejects it. Strip BOM + whitespace before parsing,
         # else every payload fails and file/command detail is lost.
@@ -132,17 +154,23 @@ def main():
         stamp = now.strftime("%H:%M:%S")
         day = now.strftime("%Y-%m-%d")
 
-        line_bits = [f"- {stamp} [{event}]"]
-        if tool:
-            line_bits.append(f"tool={tool}")
-        if detail:
-            line_bits.append(detail)
-        line = " ".join(line_bits)
+        if is_stage:
+            # Model-triggered boundary: record the marker only. No secure scan
+            # (no edited file), and the summarization is the model's job.
+            note = _dig(data, NOTE_KEYS) or (sys.argv[2] if len(sys.argv) > 2 else "")
+            line = _stage_marker(_short(note, 100), day, stamp)
+        else:
+            line_bits = [f"- {stamp} [{event}]"]
+            if tool:
+                line_bits.append(f"tool={tool}")
+            if detail:
+                line_bits.append(detail)
+            line = " ".join(line_bits)
 
-        # While-writing enforcement: scan the just-edited code file for vulns.
-        sec_note = _secure_scan(target) if target else ""
-        if sec_note:
-            line = line + "\n" + sec_note
+            # While-writing enforcement: scan the just-edited code file for vulns.
+            sec_note = _secure_scan(target) if target else ""
+            if sec_note:
+                line = line + "\n" + sec_note
 
         JOURNAL.parent.mkdir(parents=True, exist_ok=True)
         existing = ""

@@ -403,19 +403,22 @@ Memory is what makes Lily feel like it remembers. It is file-based and agent-dri
 
 **On task start:**
 
-1. **Memory-first:** read `.memory/hot-memory.md` before loading any reference. If `.memory/` is missing, create it — `pwsh scripts/init-memory.ps1` (Windows) or `bash scripts/setup-project.sh` (mac/Linux); if neither can run, create `.memory/hot-memory.md` directly from `templates/memory/CLAUDE_MEMORY.md`.
+1. **Memory-first, semantic before linear (v3.1):** derive 3–5 keywords from the task (stage + domain + symbol/filename), then **grep memory for them first** — `grep -rin "<kw>" .memory/` across `hot-memory.md` and `session-journal.md` — and read only the matching paragraphs, not whole files. Then read `hot-memory.md`'s **Decisions** + **Next 3 Tasks** headers (small, always). This targets the relevant prior context at low token cost instead of linearly re-reading everything. If `.memory/` is missing, create it — `pwsh scripts/init-memory.ps1` (Windows) or `bash scripts/setup-project.sh` (mac/Linux); else copy `templates/memory/CLAUDE_MEMORY.md`.
 2. Recover from memory: stack, conventions, current stage, prior bugs, risky files, decisions, next tasks.
 3. **Load exactly one expert reference for the task domain** (Stage Router below). Never answer a design / bug / backend / API / app-flow task generically — open the matching reference first.
 
 **On task end (always):**
 
 4. Append to `.memory/hot-memory.md`: one line each for the decision made, files touched, and the next task; keep "Decisions" and "Next 3 Tasks" current. Never store secrets, keys, tokens, or full logs.
+5. **On a stage transition or session end — compress (v3.1, claude-mem style):** record a boundary — `python scripts/lily-journal.py stage-transition "<from> -> <to>"` — then compress the journal entries since the previous marker into a **5-bullet executive summary** and append it under **Decisions** in `hot-memory.md`. The hook only writes the marker (it has no model); the summarization is yours. Once summarized, the raw journal above the marker may be trimmed. Never store secrets.
 
 If memory conflicts with repo files, the repo wins (mark stale memory stale). Keep `hot-memory.md` under ~150 lines; archive old entries.
 
 ### Auto-journal (IDE hooks — all editors)
 
 IDE hooks run `scripts/lily-journal.py` automatically after edits/commands and append each action to `.memory/session-journal.md`. This is harness-run, so the model cannot skip it. Configs ship for: Cursor `.cursor/hooks.json`, Claude Code `.claude/settings.json`, Antigravity `.agents/hooks.json`. Run `python scripts/setup-hooks.py` once per machine to bake in the correct interpreter (`python`/`py` on Windows, `python3` on mac/Linux). The journal is the literal activity log; `hot-memory.md` is the decisions/why. On continuation, read both.
+
+The same script also records **stage-transition markers** on demand — `python scripts/lily-journal.py stage-transition "<note>"` writes a greppable `=== STAGE-TRANSITION ===` boundary. The Python only records the boundary; you compress the entries above it into the 5-bullet summary (task-end step 5). This keeps the journal bounded and the decisions retrievable.
 
 **Security is enforced, not optional.** The same edit hook runs `scripts/secure-edit-check.py` on every edited code file, so vulnerabilities (SSTI, NoSQL/SQL injection, ReDoS, env leak, etc.) and secrets surface to the AI **while writing** (stderr warning + journal note). `setup-hooks.py` also installs a **git pre-commit hook** that blocks committing any file that fails the check (override only with `git commit --no-verify`). This is harness-/git-run enforcement: the model cannot ship vulnerable code by ignoring a rule.
 
@@ -430,6 +433,7 @@ IDE hooks run `scripts/lily-journal.py` automatically after edits/commands and a
 | Install / self-check | `python scripts/check-lily-install.py` |
 | Init memory (Windows) | `pwsh scripts/init-memory.ps1` |
 | Wire IDE journal hooks (per machine) | `python scripts/setup-hooks.py` |
+| Mark a stage transition (then summarize) | `python scripts/lily-journal.py stage-transition "<note>"` |
 | Validate persona/subagent registry | `python scripts/check-agents.py` |
 
 "Analyze code / find errors / security audit" = run the scanners + verify, read the real output, then answer in the Lily Result Structure. Never report a result no script produced.

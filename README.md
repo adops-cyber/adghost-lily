@@ -1,4 +1,4 @@
-# AdGhost Lily v2.5.1 — Clean Release (Beast Mode)
+# AdGhost Lily v3.1.0 — Cognitive Flywheel + Parallel Orchestration
 
 > Short prompt name: **Lily**. Ultra-short alias: **AL**. Package id: `adghost-lily`.
 

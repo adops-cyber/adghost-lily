@@ -3,7 +3,7 @@ name: adghost-lily
 description: "Use for any software work: planning, auditing, coding, debugging, UI/UX, PRD/TRD, repo structure, APIs, databases, auth/security, SEO, testing, scaling, launch, and existing repo recovery. Trigger on /lily, /al, Lily, AL, build, fix, audit, redesign, bug, PRP, handoff, or software project work. Token discipline: fast-path first, memory before references, zero-reference answers for common commands, then load only one reference when deep detail is required."
 ---
 
-# AdGhost Lily v2.5.1 — Clean Release (Beast Mode)
+# AdGhost Lily v3.1.0 — Cognitive Flywheel + Parallel Orchestration
 
 Aliases: `Lily` · `AL` · `AdGhost Lily`
 

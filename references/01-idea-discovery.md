@@ -1,5 +1,7 @@
 # 01 — Idea Discovery Checklist
 
+<tldr>Turn a vague idea into a clear project definition before wasting time on design or code.</tldr>
+
 ## Goal
 
 Turn a vague idea into a clear project definition before wasting time on design or code.

@@ -1,5 +1,7 @@
 # Database Security
 
+<tldr>- [ ] DB not public</tldr>
+
 ## Checklist
 
 - [ ] DB not public

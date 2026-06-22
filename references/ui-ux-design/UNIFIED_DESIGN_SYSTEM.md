@@ -1,5 +1,7 @@
 # 🎨 Unified UI/UX Design System v2.0
 
+<tldr>These are ABSOLUTE BANS. AI must never emit these patterns.</tldr>
+
 > **A comprehensive design engineering skill that merges Emil Kowalski's animation craft, Hallmark's anti-slop structural discipline, and Impeccable's 41 deterministic detector rules into one unified system.**
 
 ## Sources Merged

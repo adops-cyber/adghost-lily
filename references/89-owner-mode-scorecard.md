@@ -1,5 +1,7 @@
 # Owner Mode Scorecard (strict)
 
+<tldr>Load this only for /lily owner audit when the fast path needs the exact strict contract, or when the user asks --deep.</tldr>
+
 Load this only for `/lily owner audit` when the fast path needs the exact strict contract, or when the user asks `--deep`. For most owner audits, the `SKILL.md` fast path is enough.
 
 Purpose: give a non-technical owner a clear verdict without technical depth, unless they ask for it.

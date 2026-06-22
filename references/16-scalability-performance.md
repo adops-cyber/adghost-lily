@@ -1,5 +1,7 @@
 # 16 — Scalability, Performance, and Cost Checklist
 
+<tldr>Do not scale imaginary traffic.</tldr>
+
 ## Reality Rule
 
 Do not scale imaginary traffic. Measure first.

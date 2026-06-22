@@ -1,5 +1,7 @@
 # Memory Schema Guide
 
+<tldr>txt</tldr>
+
 ## Directory Structure
 
 ```txt

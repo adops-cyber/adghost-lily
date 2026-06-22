@@ -1,5 +1,7 @@
 # Command Permission Policy
 
+<tldr>Purpose: define what Lily commands may do by default.</tldr>
+
 Purpose: define what Lily commands may do by default.
 
 ## Permission modes

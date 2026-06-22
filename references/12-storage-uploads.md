@@ -1,5 +1,7 @@
 # 12 — Storage and File Upload Security
 
+<tldr>Treat every uploaded file as hostile.</tldr>
+
 ## Goal
 
 Treat every uploaded file as hostile.

@@ -1,5 +1,7 @@
 # AI Quality Checks and CI Gates
 
+<tldr>Purpose: turn Lily guidance into repeatable checks.</tldr>
+
 Purpose: turn Lily guidance into repeatable checks.
 
 ## Gate levels

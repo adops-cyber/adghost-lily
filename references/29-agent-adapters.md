@@ -1,5 +1,7 @@
 # 29 — Tool Adapter Map
 
+<tldr>Use this when installing the skill into a specific AI coding tool.</tldr>
+
 Use this when installing the skill into a specific AI coding tool.
 
 ## File Mapping

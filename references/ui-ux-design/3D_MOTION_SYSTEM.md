@@ -1,5 +1,7 @@
 # 🎬 3D Animation & Motion System v2.0
 
+<tldr>Use real 3D/WebGL only when spatial depth is the actual goal; default to lightweight CSS/Framer motion otherwise.</tldr>
+
 > **When the user wants 3D websites — not just flat UI animations, but spatial depth, perspective, WebGL scenes, and immersive experiences.**
 
 ## The 3D Decision Tree

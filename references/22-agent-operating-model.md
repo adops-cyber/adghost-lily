@@ -1,5 +1,7 @@
 # Agent Operating Model
 
+<tldr>Use this when improving or installing the skill/rules pack.</tldr>
+
 Use this when improving or installing the skill/rules pack.
 
 ## Token Strategy

@@ -1,5 +1,7 @@
 # 25 — Agent Permissions, Sandbox, and Safety
 
+<tldr>Use this before letting any AI agent run commands, edit many files, browse, use browser automation, access terminals, or work across multiple repos.</tldr>
+
 Use this before letting any AI agent run commands, edit many files, browse, use browser automation, access terminals, or work across multiple repos.
 
 ## Permission Principle

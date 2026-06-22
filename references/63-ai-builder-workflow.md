@@ -1,5 +1,7 @@
 # AI Builder Workflow
 
+<tldr>This reference tells AI builders how to use the skill without wasting tokens or skipping engineering gates.</tldr>
+
 ## Purpose
 
 This reference tells AI builders how to use the skill without wasting tokens or skipping engineering gates.

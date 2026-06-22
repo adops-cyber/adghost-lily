@@ -1,5 +1,7 @@
 # File Upload Security
 
+<tldr>- [ ] allowed extensions and MIME types defined</tldr>
+
 ## Checklist
 
 - [ ] allowed extensions and MIME types defined

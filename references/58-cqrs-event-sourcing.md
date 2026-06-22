@@ -1,5 +1,7 @@
 # 58 — CQRS, Events, Sagas, and Advanced Backend Patterns
 
+<tldr>Use advanced patterns only when they solve a real problem.</tldr>
+
 ## Purpose
 
 Use advanced patterns only when they solve a real problem. Do not add CQRS/event sourcing/microservices because they sound professional.

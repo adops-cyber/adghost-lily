@@ -1,5 +1,7 @@
 # 23 — Agent Tool Benchmark and Failure Modes
 
+<tldr>Use this when selecting or configuring AI coding tools such as Codex, Claude Code, Cursor, GitHub Copilot, Cline, Roo Code, Windsurf, Gemini CLI, Antigravity, Aider, Continue, or similar agents.</tldr>
+
 Use this when selecting or configuring AI coding tools such as Codex, Claude Code, Cursor, GitHub Copilot, Cline, Roo Code, Windsurf, Gemini CLI, Antigravity, Aider, Continue, or similar agents.
 
 ## Reality Check

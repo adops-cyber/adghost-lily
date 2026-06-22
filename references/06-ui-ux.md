@@ -1,5 +1,7 @@
 # 06 — UI/UX Checklist
 
+<tldr>Design pages/screens that explain the product clearly and move the user toward action.</tldr>
+
 ## Goal
 
 Design pages/screens that explain the product clearly and move the user toward action.

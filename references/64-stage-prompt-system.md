@@ -1,5 +1,7 @@
 # Stage Prompt System
 
+<tldr>Use prompts/stage-prompts.md as the human-facing prompt library.</tldr>
+
 Use `prompts/stage-prompts.md` as the human-facing prompt library. Use this reference as the agent rule.
 
 ## Rules

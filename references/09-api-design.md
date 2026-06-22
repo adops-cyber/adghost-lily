@@ -1,5 +1,7 @@
 # 09 — API Design Checklist
 
+<tldr>Create APIs that are predictable, secure, rate-limited, testable, and easy to debug.</tldr>
+
 ## Goal
 
 Create APIs that are predictable, secure, rate-limited, testable, and easy to debug.

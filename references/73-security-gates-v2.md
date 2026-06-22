@@ -2,6 +2,8 @@
 
 # 🛡️ Security Gates System v2.0
 
+<tldr>Security is not an afterthought.</tldr>
+
 ## Security-First Principle
 
 **Security is not an afterthought. It is a continuous gate.**

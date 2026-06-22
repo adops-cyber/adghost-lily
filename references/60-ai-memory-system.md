@@ -1,5 +1,7 @@
 # AI Memory System
 
+<tldr>This reference defines how an AI coding agent should preserve project context without bloating the context window.</tldr>
+
 ## Purpose
 
 This reference defines how an AI coding agent should preserve project context without bloating the context window.

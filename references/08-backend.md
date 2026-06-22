@@ -1,5 +1,7 @@
 # 08 — Backend Architecture Checklist
 
+<tldr>Put sensitive logic, validation, authorization, integrations, and durable workflows in the backend.</tldr>
+
 ## Goal
 
 Put sensitive logic, validation, authorization, integrations, and durable workflows in the backend.

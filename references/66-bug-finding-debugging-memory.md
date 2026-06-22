@@ -1,5 +1,7 @@
 # Bug Finding with Docs and Memory
 
+<tldr>Find bugs faster without hallucinating fixes.</tldr>
+
 ## Goal
 
 Find bugs faster without hallucinating fixes.

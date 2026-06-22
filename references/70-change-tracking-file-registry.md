@@ -2,6 +2,8 @@
 
 # 📝 Change Tracking & File Versioning System v2.0
 
+<tldr>Track every file change via a registry, shadow index, and impact analysis so edits stay safe, reviewable, and reversible.</tldr>
+
 ## THE PROBLEM
 
 ```

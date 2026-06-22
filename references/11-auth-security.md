@@ -1,5 +1,7 @@
 # 11 — Auth, RBAC, and Security Checklist
 
+<tldr>Prevent the common mistake: login exists, but authorization is broken.</tldr>
+
 ## Goal
 
 Prevent the common mistake: login exists, but authorization is broken.

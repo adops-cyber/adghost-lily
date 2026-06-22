@@ -1,5 +1,7 @@
 # Defensive Security Hardening Guide
 
+<tldr>This guide is for defensive software engineering.</tldr>
+
 This guide is for defensive software engineering. It converts attacker-minded thinking into safe controls, tests, monitoring, and no-deploy rules. Do not use this file to provide offensive exploitation instructions.
 
 ## Core Security Domains

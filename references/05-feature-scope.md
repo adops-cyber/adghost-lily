@@ -1,5 +1,7 @@
 # 05 — Feature Scope and MVP Boundary
 
+<tldr>Prevent feature creep.</tldr>
+
 ## Goal
 
 Prevent feature creep.

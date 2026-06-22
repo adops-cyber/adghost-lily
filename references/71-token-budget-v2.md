@@ -2,6 +2,8 @@
 
 # 💰 Token Budget System v2.0
 
+<tldr>AI agents waste tokens by:</tldr>
+
 ## Why Token Budgets Matter
 
 AI agents waste tokens by:

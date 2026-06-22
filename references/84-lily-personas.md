@@ -1,5 +1,7 @@
 # Lily Personas
 
+<tldr>Purpose: make each command use the correct specialist lens without loading all docs.</tldr>
+
 Purpose: make each command use the correct specialist lens without loading all docs.
 
 ## Persona routing

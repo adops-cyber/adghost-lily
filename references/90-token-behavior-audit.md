@@ -1,5 +1,7 @@
 # Token Behavior Audit
 
+<tldr>Command: /lily token audit</tldr>
+
 Command: `/lily token audit`
 
 Purpose: tell whether Lily or the AI is wasting context (tokens). This protects the owner from slow, expensive, bloated answers.

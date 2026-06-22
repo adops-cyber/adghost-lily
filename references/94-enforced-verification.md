@@ -1,5 +1,7 @@
 # Enforced Verification & Definition of Done
 
+<tldr>Command: /lily verify</tldr>
+
 Command: `/lily verify`
 
 Purpose: make "error-free" provable, not claimed. The AI may not say a change is done until the project's own checks have run and the output is shown.

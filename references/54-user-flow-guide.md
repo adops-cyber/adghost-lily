@@ -1,5 +1,7 @@
 # 54 — User Flow, Screen Flow, API Flow, Error Flow, State Machine
 
+<tldr>Flows prevent vague builds. They map the user journey, screens, backend actions, database changes, errors, and notifications before implementation starts.</tldr>
+
 ## Purpose
 
 Flows prevent vague builds. They map the user journey, screens, backend actions, database changes, errors, and notifications before implementation starts.

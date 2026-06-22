@@ -1,6 +1,10 @@
 # Reference Index
 
+<tldr>Use these files as progressive disclosure.</tldr>
+
 Use these files as progressive disclosure. Load only the file needed for the user’s current stage.
+
+> **`<tldr>` convention (v3.0 token layer).** Every reference begins (right after its H1) with a one-line `<tldr>…</tldr>` holding the core rule. In **low-budget mode**, read only the `<tldr>` blocks (`grep -h "<tldr>" references/*.md`) to pick the right file, then load that file in full. Lint with `python scripts/check-tldr.py`; seed missing blocks with `--fix`.
 
 | Stage | File |
 |---|---|

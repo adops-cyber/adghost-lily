@@ -1,5 +1,7 @@
 # AI Agent Security
 
+<tldr>- [ ] read-only by default</tldr>
+
 ## Checklist
 
 - [ ] read-only by default

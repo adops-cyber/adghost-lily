@@ -1,5 +1,7 @@
 # 20 — Tech Stack Matrix
 
+<tldr>Pick the boring stack you can operate.</tldr>
+
 ## Frontend
 
 | Stack | Best For | Watch Out |

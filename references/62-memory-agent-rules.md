@@ -1,5 +1,7 @@
 # Memory Agent Rules
 
+<tldr>Before using memory, the agent must classify it:</tldr>
+
 ## Required Behavior
 
 Before using memory, the agent must classify it:

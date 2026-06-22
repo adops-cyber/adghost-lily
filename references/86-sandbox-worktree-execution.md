@@ -1,5 +1,7 @@
 # Sandbox and Worktree Execution
 
+<tldr>Purpose: prevent AI builders from damaging a working repo.</tldr>
+
 Purpose: prevent AI builders from damaging a working repo.
 
 ## When to use a branch/worktree

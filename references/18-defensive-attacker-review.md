@@ -1,5 +1,7 @@
 # 18 — Defensive Attacker-Minded Review
 
+<tldr>Find abuse cases before real users or bots do.</tldr>
+
 ## Goal
 
 Find abuse cases before real users or bots do. This is defensive only.

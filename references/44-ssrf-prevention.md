@@ -1,5 +1,7 @@
 # SSRF Prevention
 
+<tldr>- [ ] allowlists preferred</tldr>
+
 ## Checklist
 
 - [ ] allowlists preferred

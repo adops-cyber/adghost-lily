@@ -1,5 +1,7 @@
 # PRP Feature Execution
 
+<tldr>Purpose: bridge the gap between project-level PRD/TRD and reliable feature-level AI coding.</tldr>
+
 Purpose: bridge the gap between project-level PRD/TRD and reliable feature-level AI coding.
 
 PRP means **Product Requirement Plan**: a compact executable feature spec with context, files, steps, tests, and rollback.

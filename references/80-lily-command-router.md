@@ -1,5 +1,7 @@
 # AdGhost Lily Command Router
 
+<tldr>Purpose: resolve short commands such as /lily audit ui or /al bug login 500 into predictable low-token workflows.</tldr>
+
 Purpose: resolve short commands such as `/lily audit ui` or `/al bug login 500` into predictable low-token workflows.
 
 This file is **deep routing help**. For common commands, `SKILL.md` fast paths are enough and this file should not be loaded.

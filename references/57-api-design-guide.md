@@ -1,5 +1,7 @@
 # 57 — API Design Guide
 
+<tldr>Design APIs that are predictable, secure, debuggable, rate-limited, documented, and aligned with frontend/backend flows.</tldr>
+
 ## Purpose
 
 Design APIs that are predictable, secure, debuggable, rate-limited, documented, and aligned with frontend/backend flows.

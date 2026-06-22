@@ -1,5 +1,7 @@
 # Fix-One-Thing Workflow
 
+<tldr>Command: /lily fix-one</tldr>
+
 Command: `/lily fix-one`
 
 Purpose: fix only the highest-priority approved issue. This stops the AI from breaking a repo by changing 20 things at once.

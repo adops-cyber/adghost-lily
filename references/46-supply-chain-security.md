@@ -1,5 +1,7 @@
 # Supply Chain Security
 
+<tldr>- [ ] lock files committed</tldr>
+
 ## Checklist
 
 - [ ] lock files committed

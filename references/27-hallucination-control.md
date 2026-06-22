@@ -1,5 +1,7 @@
 # 27 — Hallucination Control for Software Agents
 
+<tldr>Use this when agents invent APIs, packages, files, routes, commands, configs, policies, prices, cloud limits, or fake test success.</tldr>
+
 Use this when agents invent APIs, packages, files, routes, commands, configs, policies, prices, cloud limits, or fake test success.
 
 ## Core Rule

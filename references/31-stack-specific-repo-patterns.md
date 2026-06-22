@@ -1,5 +1,7 @@
 # Stack-Specific Repo Patterns
 
+<tldr>Use this when the user names a stack or asks where files should go.</tldr>
+
 Use this when the user names a stack or asks where files should go. Do not force one stack’s structure onto another. Match conventions, then add security and maintainability boundaries.
 
 ## Frontend Stacks

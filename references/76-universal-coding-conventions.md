@@ -2,6 +2,8 @@
 
 # 📋 Universal Coding Conventions v2.0
 
+<tldr>Code is read 10x more than it's written.</tldr>
+
 ## Philosophy
 
 **Code is read 10x more than it's written. Write for humans first, machines second.**

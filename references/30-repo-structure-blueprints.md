@@ -1,5 +1,7 @@
 # Repo Structure Blueprints
 
+<tldr>Use this before writing code or scaffolding files.</tldr>
+
 Use this before writing code or scaffolding files. A clean repo is not decoration; it is how future debugging, security review, onboarding, scaling, and agent work stay sane.
 
 ## Goal

@@ -1,5 +1,7 @@
 # 28 — Agent Debugging Protocol
 
+<tldr>Use this when an app fails to build, tests fail, APIs return errors, frontend breaks, deployment fails, or logs are confusing.</tldr>
+
 Use this when an app fails to build, tests fail, APIs return errors, frontend breaks, deployment fails, or logs are confusing.
 
 ## Debugging Order

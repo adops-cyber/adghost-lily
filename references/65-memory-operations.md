@@ -1,5 +1,7 @@
 # Memory Operations
 
+<tldr>Memory exists to reduce repeated explanation and token waste.</tldr>
+
 ## Purpose
 
 Memory exists to reduce repeated explanation and token waste. It must not become a second messy codebase.

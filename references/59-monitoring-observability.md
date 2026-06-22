@@ -1,5 +1,7 @@
 # 59 — Monitoring, Observability, Deployment, and Recovery
 
+<tldr>Production software must be observable, recoverable, and deployable without guessing.</tldr>
+
 ## Purpose
 
 Production software must be observable, recoverable, and deployable without guessing.

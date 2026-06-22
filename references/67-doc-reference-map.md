@@ -1,5 +1,7 @@
 # Document Reference Map
 
+<tldr>Use this map so PRD/TRD/build/debug answers reference the correct docs instead of guessing.</tldr>
+
 Use this map so PRD/TRD/build/debug answers reference the correct docs instead of guessing.
 
 ## Planning

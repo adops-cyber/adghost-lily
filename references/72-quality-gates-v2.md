@@ -2,6 +2,8 @@
 
 # 🚦 Quality Gates System v2.0
 
+<tldr>No code moves forward without passing ALL gates.</tldr>
+
 ## Gate Philosophy
 
 **No code moves forward without passing ALL gates.**

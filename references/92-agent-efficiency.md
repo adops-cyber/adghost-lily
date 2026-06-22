@@ -1,5 +1,7 @@
 # Agent Efficiency (Low-Token Execution)
 
+<tldr>Adapted from proven low-token agent rules (Minimize-Cursor-Cost method).</tldr>
+
 Adapted from proven low-token agent rules (Minimize-Cursor-Cost method). These cut token waste during agent/coding work by 50-70% without losing quality. They apply to every build/fix/code task.
 
 ## Response-side rules

@@ -1,5 +1,7 @@
 # 02 — PRD Checklist
 
+<tldr>Define what the product must do and why.</tldr>
+
 ## Goal
 
 Define what the product must do and why.

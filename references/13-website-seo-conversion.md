@@ -1,5 +1,7 @@
 # 13 — Website SEO, AEO, GEO, and Conversion Checklist
 
+<tldr>Build websites that are clear to users, crawlable by search engines, useful for answer engines, and credible for generative search.</tldr>
+
 ## Goal
 
 Build websites that are clear to users, crawlable by search engines, useful for answer engines, and credible for generative search.

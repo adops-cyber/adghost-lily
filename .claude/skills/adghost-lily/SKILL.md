@@ -52,6 +52,8 @@ Cross-domain task → max 2 references unless user asks --deep
 
 Never load the whole pack for a scoped task.
 
+**Low-Budget Mode (v3.0 token layer).** Every reference file starts with a one-line `<tldr>…</tldr>` (the core rule). When the token budget is tight, or you only need to confirm which file is right, read **only the `<tldr>` blocks** of the candidate references instead of loading whole files — `grep -h "<tldr>" references/<files>`. Load a full reference only after a tldr confirms it's the one you need. Enforced by `scripts/check-tldr.py` (lint, or `--fix` to seed missing blocks).
+
 ---
 
 ## Agentic Coding Loop (default for write / build / fix / refactor)

@@ -1,5 +1,7 @@
 # Execution Contracts
 
+<tldr>Purpose: make Lily execute predictably.</tldr>
+
 Purpose: make Lily execute predictably. Every serious task must use a contract before acting.
 
 ## Modes

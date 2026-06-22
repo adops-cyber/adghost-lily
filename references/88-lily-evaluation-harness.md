@@ -1,5 +1,7 @@
 # Lily Evaluation Harness
 
+<tldr>Purpose: test whether Lily behaves correctly across AI builders.</tldr>
+
 Purpose: test whether Lily behaves correctly across AI builders.
 
 ## Golden tests

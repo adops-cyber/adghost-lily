@@ -2,6 +2,8 @@
 
 # 🎯 Stage Router v2.0
 
+<tldr>The Stage Router is the brain of the system.</tldr>
+
 ## How the Stage Router Works
 
 The Stage Router is the brain of the system. It tells the AI:

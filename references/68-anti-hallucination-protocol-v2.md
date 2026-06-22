@@ -2,6 +2,8 @@
 
 # 🔒 Anti-Hallucination Protocol v2.0
 
+<tldr>AI agents hallucinate:</tldr>
+
 ## The Problem
 
 AI agents hallucinate:

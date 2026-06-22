@@ -1,5 +1,7 @@
 # 19 — Final Project Audit
 
+<tldr>- Ready to launch</tldr>
+
 ## Verdict Levels
 
 - Ready to launch

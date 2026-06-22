@@ -1,5 +1,7 @@
 # 52 — PRD Template and Quality Gate
 
+<tldr>A PRD is a decision document. It defines what will be built, why it matters, who it serves, and how success is measured.</tldr>
+
 ## Purpose
 
 A PRD is a decision document. It defines **what** will be built, **why** it matters, **who** it serves, and **how success is measured**. It must not become a random feature wishlist.

@@ -1,5 +1,7 @@
 # Component & Visual System — make real, non-flat UI (not just spacing/text)
 
+<tldr>This is the missing layer between "good spacing/typography" (already in UNIFIEDDESIGNSYSTEM.md) and actual visual components — cards with depth, real buttons/inputs/tables/modals, surface layering,...</tldr>
+
 This is the missing layer between "good spacing/typography" (already in `UNIFIED_DESIGN_SYSTEM.md`) and **actual visual components** — cards with depth, real buttons/inputs/tables/modals, surface layering, and where to get production components instead of hand-rolling flat boxes.
 
 Read this for any real UI build/redesign. Pair it with `UNIFIED_DESIGN_SYSTEM.md` (41 anti-slop rules + motion) and `3D_MOTION_SYSTEM.md` (motion/3D).

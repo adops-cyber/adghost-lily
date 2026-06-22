@@ -1,5 +1,7 @@
 # 03 — TRD Checklist
 
+<tldr>Define how the product will be technically built.</tldr>
+
 ## Goal
 
 Define how the product will be technically built.

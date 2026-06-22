@@ -1,5 +1,7 @@
 # 04 — User Flow, App Flow, and System Flow
 
+<tldr>Make the workflow understandable before screens and code.</tldr>
+
 ## Goal
 
 Make the workflow understandable before screens and code.

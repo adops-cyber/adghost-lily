@@ -2,6 +2,8 @@
 
 # 🐛 AI Debugging Protocol v2.0
 
+<tldr>AI agents must follow this EXACT decision tree when debugging.</tldr>
+
 ## The Debugging Decision Tree
 
 AI agents must follow this EXACT decision tree when debugging. No guessing.

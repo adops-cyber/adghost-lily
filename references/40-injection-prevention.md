@@ -1,5 +1,7 @@
 # Injection Prevention
 
+<tldr>- [ ] schema validation at API boundary</tldr>
+
 ## Checklist
 
 - [ ] schema validation at API boundary

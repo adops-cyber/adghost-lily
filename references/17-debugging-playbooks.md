@@ -1,5 +1,7 @@
 # 17 — Debugging Playbooks
 
+<tldr>1. State the exact error.</tldr>
+
 ## Universal Debugging Method
 
 1. State the exact error.

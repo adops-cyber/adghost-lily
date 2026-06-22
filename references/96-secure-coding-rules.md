@@ -1,5 +1,7 @@
 # Secure Coding Rules (write-time) — AI must apply while generating code
 
+<tldr>Defensive only. These are the rules the AI follows as it writes code so the output is secure by default, not patched afterward.</tldr>
+
 Defensive only. These are the rules the AI follows **as it writes code** so the output is secure by default, not patched afterward. The scanners (`scripts/security-gate.py`) are the safety net; this file is the prevention.
 
 How to use: pick the rows that touch what you're writing, apply the DO, avoid the DON'T. Anything you can't verify (a package behavior, an API) → mark `Unknown`, don't guess. After writing security-sensitive code, run `/lily secure`.

@@ -1,5 +1,7 @@
 # Spec -> Task Gate (Enforced)
 
+<tldr>Command: /lily gate</tldr>
+
 Command: `/lily gate`
 
 Purpose: stop the AI from writing code before intent is clear. This is the structural defense against hallucination and rework. Code is not allowed until the gate passes.

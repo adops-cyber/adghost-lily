@@ -1,5 +1,7 @@
 # 07 — Frontend Engineering Checklist
 
+<tldr>Build a frontend that is clear, secure, maintainable, and observable.</tldr>
+
 ## Goal
 
 Build a frontend that is clear, secure, maintainable, and observable.

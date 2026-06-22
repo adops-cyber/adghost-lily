@@ -1,5 +1,7 @@
 # Security Gate Model
 
+<tldr>Security is not a final checklist.</tldr>
+
 Security is not a final checklist. It is a gate at every software stage.
 
 ## Required Gates

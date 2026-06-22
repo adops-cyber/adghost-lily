@@ -1,5 +1,7 @@
 # Security Enforcement (Don't Get Hacked)
 
+<tldr>Command: /lily secure</tldr>
+
 Command: `/lily secure`
 
 Purpose: give one clear security verdict for a project, and block deploy on real risk. Defensive only - detect and fix risks, never exploit.

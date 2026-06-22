@@ -1,5 +1,7 @@
 # 10 — Database Design Checklist
 
+<tldr>Design the database around real workflows, not random screens.</tldr>
+
 ## Goal
 
 Design the database around real workflows, not random screens.

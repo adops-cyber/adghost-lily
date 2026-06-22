@@ -1,5 +1,7 @@
 # 53 — TRD Template and Architecture Decision Gate
 
+<tldr>A TRD translates the PRD into technical decisions: architecture, stack, data model, APIs, auth, security, deployment, observability, and scaling path.</tldr>
+
 ## Purpose
 
 A TRD translates the PRD into technical decisions: architecture, stack, data model, APIs, auth, security, deployment, observability, and scaling path.

@@ -1,5 +1,7 @@
 # CSRF and Clickjacking Prevention
 
+<tldr>- [ ] GET does not mutate state</tldr>
+
 ## Checklist
 
 - [ ] GET does not mutate state

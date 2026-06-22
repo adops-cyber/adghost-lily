@@ -1,5 +1,7 @@
 # Existing Repo Map System
 
+<tldr>Purpose: make Lily understand an existing repo before it edits anything.</tldr>
+
 Purpose: make Lily understand an existing repo before it edits anything.
 
 ## First rule

@@ -1,5 +1,7 @@
 # Session Management
 
+<tldr>- [ ] session regeneration after login</tldr>
+
 ## Checklist
 
 - [ ] session regeneration after login

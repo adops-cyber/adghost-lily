@@ -1,5 +1,7 @@
 # 56 — Database Schema Design Guide
 
+<tldr>Design a schema that matches real workflows, protects data integrity, supports query patterns, and can be maintained over time.</tldr>
+
 ## Purpose
 
 Design a schema that matches real workflows, protects data integrity, supports query patterns, and can be maintained over time.

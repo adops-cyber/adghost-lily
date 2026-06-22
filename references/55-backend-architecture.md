@@ -1,5 +1,7 @@
 # 55 — Backend Architecture Guide
 
+<tldr>Define backend boundaries, modules/services, data ownership, background jobs, reliability patterns, and deployment shape.</tldr>
+
 ## Purpose
 
 Define backend boundaries, modules/services, data ownership, background jobs, reliability patterns, and deployment shape.

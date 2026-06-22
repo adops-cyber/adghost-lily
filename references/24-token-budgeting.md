@@ -1,5 +1,7 @@
 # 24 — Token Budgeting and Context Discipline
 
+<tldr>Use this when the agent gives long, scattered answers or wastes context by loading too much.</tldr>
+
 Use this when the agent gives long, scattered answers or wastes context by loading too much.
 
 ## Core Rule

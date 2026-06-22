@@ -2,6 +2,8 @@
 
 # 🧠 Memory System v2.0
 
+<tldr>AI agents forget:</tldr>
+
 ## The Memory Problem
 
 AI agents forget:

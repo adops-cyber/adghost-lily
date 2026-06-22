@@ -1,5 +1,7 @@
 # Authentication and Authorization Security
 
+<tldr>- [ ] roles and permissions defined</tldr>
+
 ## Checklist
 
 - [ ] roles and permissions defined

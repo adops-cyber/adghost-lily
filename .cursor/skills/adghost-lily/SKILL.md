@@ -598,6 +598,25 @@ python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / 
 
 Flow: decompose goal → assign personas → run parallel read-only subagents → merge ranked findings → apply fixes serially → pass the done gate → record. Validate the registry: `python scripts/check-agents.py`.
 
+### Parallel Orchestration Mode (v3.1 — auto-fracture, approval-gated)
+
+**Trigger (propose, never auto-run writers).** When a build/fix spans **>1 architectural domain OR would modify >3 files** AND the scopes are genuinely **disjoint**, propose Parallel Orchestration Mode. This does **not** override the scope gate: nothing is spawned or written until you approve. Status stays `NEEDS YOUR APPROVAL`; after a clean merge it becomes `DONE & VERIFIED`. Lily supplies the recipe; the host IDE spawns the agents (read-only audit fan-out still needs no approval).
+
+**Spawn banner (body line, not the status).** The five status labels are fixed (`check-execution-form.py` allows no others), so the parallel banner is a **mandatory first body line**, with the status line still canonical:
+
+```txt
+[PARALLEL EXECUTION] Spawning N isolated agents · targets: [file1, file2, …] · internal verification REQUIRED
+```
+
+**Disjoint scopes (enforced, not promised).** Each agent gets an isolated, non-overlapping file set — **no two agents may touch the same file.** Validate the assignment before spawning with the disjoint-scope check (`check-parallel-scopes.py`, wired in the enforcement step); a shared file means assign it to exactly one agent or do it serially. Writes are never parallel on the same file.
+
+**Strict sub-agent constraints:**
+- **Self-verify before return (zero errors).** Each sub-agent runs `/lily verify` and — if its scope is security-touching — `/lily secure` on **its own files**, and on failure runs the v3.0 **Reflection Loop** (max 3 iterations). It returns only passing code. If it can't pass in 3, it returns `BLOCKED — NEED INFO` upward; the merge **rejects failing code** (the main agent only ever receives passing work).
+- **Token starvation (low tokens).** A sub-agent is fed only the exact file(s) in its scope plus the `<tldr>` headers of relevant references — never whole references, never another agent's files.
+- **Minimal return.** No thought process, logs, or full file contents to the main chat. Write code to disk and return a **single-line summary** (e.g. `AuthController.py — created, gates passed`).
+
+**Merge + done gate.** Merge once; never re-read a file an agent already owned. The orchestration is done only when every scope passed `secure-edit-check.py` + `verify-changes.py` (+ `security-gate.py` for security work); a HIGH finding stops that agent's loop and blocks merge. Spawn agents only for genuinely separable scopes — a 1–3 file change runs inline via the Agentic Coding Loop, not in parallel.
+
 ---
 
 ## Hard Safety Rules

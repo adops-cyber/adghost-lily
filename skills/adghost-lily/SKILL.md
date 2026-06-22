@@ -445,6 +445,7 @@ Use this only when a fast path is not enough.
 | idea / validate / discover | `references/01-idea-discovery.md` |
 | PRD / product spec | `references/02-prd.md` or `references/52-prd-template.md` |
 | TRD / architecture / stack choice | `references/03-trd.md` or `references/53-trd-template.md` |
+| architecture diagram / data flow / state machine / sequence / ER / component tree / visual PRD-TRD | `skills/excalidraw/SKILL.md` |
 | app flow / user flow / screens map | `references/04-flows.md` |
 | features / MVP / scope / roadmap | `references/05-feature-scope.md` |
 | UI/UX / wireframes / pages / screens | `references/06-ui-ux.md` |
@@ -492,6 +493,8 @@ Use this only when a fast path is not enough.
 ## Code Fast-Path
 
 Trigger: write, build, generate, create, scaffold, implement, add, code, refactor.
+
+**Diagram-first (v3.0):** before backend or complex frontend code with real structure (multi-hop data flow, a state machine, a non-trivial component tree), emit an Excalidraw diagram first (`skills/excalidraw/SKILL.md`) and build against it. Skip for 1–2 file or obvious changes.
 
 Run the **Agentic Coding Loop** above. Identify the layer (frontend · backend · API · database · script · config), check memory/conventions first, apply **secure-by-default rules** (`references/96-secure-coding-rules.md`), and pass `/lily gate` before non-trivial features.
 

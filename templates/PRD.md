@@ -20,6 +20,7 @@ Define what the product must do and why.
 - Version 1 scope
 - Future scope
 - Risks and constraints
+- Visual model (optional) — link an Excalidraw diagram of the core workflow / data flow (see `skills/excalidraw/SKILL.md`)
 
 ## Quality Bar
 
@@ -43,6 +44,7 @@ A PRD is not a feature wishlist. It is a decision document. If everything is inc
 ## 11. Version 1 Scope
 ## 12. Future Scope
 ## 13. Risks
+## 14. Visual Model   <!-- optional: link docs/diagrams/<name>.excalidraw + 3-5 line flow description -->
 ```
 
 ## Prompt

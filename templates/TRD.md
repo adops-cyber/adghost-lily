@@ -23,6 +23,7 @@ Define how the product will be technically built.
 - Security controls
 - Scaling path
 - Cost risks
+- Visual model — an Excalidraw architecture / data-flow diagram drawn before implementation (see `skills/excalidraw/SKILL.md`); link `docs/diagrams/<name>.excalidraw` and describe the flow in 3-5 lines
 
 ## Engineering Reality
 

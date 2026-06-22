@@ -434,6 +434,7 @@ The same script also records **stage-transition markers** on demand — `python 
 | Init memory (Windows) | `pwsh scripts/init-memory.ps1` |
 | Wire IDE journal hooks (per machine) | `python scripts/setup-hooks.py` |
 | Mark a stage transition (then summarize) | `python scripts/lily-journal.py stage-transition "<note>"` |
+| Check parallel scopes are disjoint (before spawn) | `python scripts/check-parallel-scopes.py <assignment.json>` |
 | Validate persona/subagent registry | `python scripts/check-agents.py` |
 
 "Analyze code / find errors / security audit" = run the scanners + verify, read the real output, then answer in the Lily Result Structure. Never report a result no script produced.
@@ -608,7 +609,7 @@ Flow: decompose goal → assign personas → run parallel read-only subagents �
 [PARALLEL EXECUTION] Spawning N isolated agents · targets: [file1, file2, …] · internal verification REQUIRED
 ```
 
-**Disjoint scopes (enforced, not promised).** Each agent gets an isolated, non-overlapping file set — **no two agents may touch the same file.** Validate the assignment before spawning with the disjoint-scope check (`check-parallel-scopes.py`, wired in the enforcement step); a shared file means assign it to exactly one agent or do it serially. Writes are never parallel on the same file.
+**Disjoint scopes (enforced, not promised).** Each agent gets an isolated, non-overlapping file set — **no two agents may touch the same file.** Validate the assignment before spawning: `python scripts/check-parallel-scopes.py <assignment.json>` (exit 1 on any shared file, incl. case-only collisions). A shared file means assign it to exactly one agent or do it serially. Writes are never parallel on the same file.
 
 **Strict sub-agent constraints:**
 - **Self-verify before return (zero errors).** Each sub-agent runs `/lily verify` and — if its scope is security-touching — `/lily secure` on **its own files**, and on failure runs the v3.0 **Reflection Loop** (max 3 iterations). It returns only passing code. If it can't pass in 3, it returns `BLOCKED — NEED INFO` upward; the merge **rejects failing code** (the main agent only ever receives passing work).

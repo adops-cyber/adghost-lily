@@ -57,6 +57,17 @@
       "persona": "backend-engineer", "scope": "any", "mode": "apply-after-approval", "parallel_safe": false,
       "run": null,
       "returns": "minimal diff, verification, rollback"
+    },
+    "build-isolated-scope": {
+      "persona": "backend-engineer", "scope": "assigned-files-only", "mode": "apply-after-approval", "parallel_safe": false,
+      "run": null,
+      "returns": "one-line summary (file - created/changed, gates passed); code written to disk, not chat",
+      "note": "v3.1 auto-fracture writer. parallel_safe is false because its safety comes from DISJOINT scope (enforced by check-parallel-scopes.py), not from being read-only. Two instances run concurrently only on non-overlapping files; same-file writes are never parallel.",
+      "constraints": {
+        "self_verify": "run verify-changes (+ security-gate if security-touching); on fail use the Reflection Loop (max 3); return only passing code, else BLOCKED upward",
+        "isolation": "fed only its assigned file(s) + <tldr> headers of relevant references; never another agent's files or whole references",
+        "minimal_return": "no thought process/logs/full file contents to the main chat"
+      }
     }
   },
   "orchestrations": {
@@ -78,7 +89,29 @@
       ],
       "done_when": "ALL gates exit 0. If any gate fails, loop back to apply-fix (serial) and re-run only the failed gate. Never report done/secure without the gate output.",
       "token_rules": "Plan once from memory + max 1 reference. Edit as minimal diffs (no full-file rewrites). Run each gate ONCE at the end, not after every edit; per-edit scanning is already harness-run via the journal hook (free of model tokens). Re-run only the gate that failed."
+    },
+    "parallel-fractured-build": {
+      "goal": "Build a large, separable task as isolated parallel agents with disjoint file scopes (v3.1 auto-fracture).",
+      "sequence": ["build-isolated-scope", "enforce-secure-edit", "verify-changes", "audit-security"],
+      "approval": "REQUIRED before any spawn/write. Auto-fracture only PROPOSES parallel mode under NEEDS YOUR APPROVAL; the scope gate is not bypassed.",
+      "isolation": "Each fractured agent is an instance of build-isolated-scope with a DISJOINT file set. Validate disjointness before spawning: python scripts/check-parallel-scopes.py <assignment.json>. Two agents never share a file; a shared file is assigned to one agent or done serially.",
+      "execution": "Isolated scopes may run concurrently; writes to the SAME file are never parallel. Each agent self-verifies before returning; the merge rejects failing code.",
+      "gates": [
+        "python scripts/check-parallel-scopes.py <assignment.json>   # disjoint scopes before spawn",
+        "python scripts/secure-edit-check.py <changed-path>          # no HIGH vuln/secret",
+        "python scripts/verify-changes.py                            # lint/typecheck/test/build pass"
+      ],
+      "done_when": "Every scope passes its gates. A scope that cannot pass in 3 Reflection-Loop iterations returns BLOCKED upward and is NOT merged.",
+      "token_rules": "Each agent: its assigned file(s) + <tldr> headers only, max 1 reference, 1-line return. Merge once; never re-read a file another agent owned."
     }
+  },
+  "parallel_constraints": {
+    "trigger": ">1 architectural domain OR >3 files AND disjoint scopes; PROPOSE under NEEDS YOUR APPROVAL (never auto-write).",
+    "disjoint_scopes": "no two agents touch the same file; enforce with scripts/check-parallel-scopes.py before spawning.",
+    "self_verify": "each sub-agent runs verify (+secure) and the Reflection Loop (max 3) before returning passing code.",
+    "token_starvation": "sub-agent fed only its file(s) + <tldr> headers of relevant references.",
+    "minimal_return": "1-line summary; code written to disk, not chat.",
+    "banner": "[PARALLEL EXECUTION] Spawning N isolated agents - targets: [...] - internal verification REQUIRED  (body line; status stays one of the 5 canonical labels)."
   },
   "enforcement": "secure-edit-check + verify-changes are hard gates: a build is not done until both exit 0 (security-sensitive work also needs security-gate). Enforcement is also harness-run (per-edit journal hook) and git-run (pre-commit block), so it does not depend on the model choosing to comply.",
   "token_rules": "Subagents are for genuinely separable scopes only (don't spawn agents for a 1-file change). Each: memory-first, own scope, <=1 reference, compact ranked return. Merge once. Gates run once at the end. Prefer the harness-run per-edit/pre-commit checks (0 model tokens) over re-scanning in-chat."

@@ -1,4 +1,4 @@
-# Validation Report — AdGhost Lily v2.3.2 Zero-Reference Fast Paths
+# Validation Report — Lily v2.3.2 Zero-Reference Fast Paths
 
 ## Purpose
 

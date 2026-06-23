@@ -1,4 +1,4 @@
-# Start Here — AdGhost Lily
+# Start Here — Lily
 
 
 ## Token-saving default
@@ -31,7 +31,7 @@ If you do not write code, read `docs/FOR_NON_TECHNICAL_OWNERS.md` and use:
 No-Overwhelm rule: with `--simple` or owner mode, Lily shows at most 5 issues, skips deep theory, and always gives one next action.
 
 
-AdGhost Lily is a low-token AI software-building workflow. It helps AI builders plan, audit, build, debug, secure, test, and hand off projects without randomly loading everything.
+Lily is a low-token AI software-building workflow. It helps AI builders plan, audit, build, debug, secure, test, and hand off projects without randomly loading everything.
 
 ## Use these commands first
 

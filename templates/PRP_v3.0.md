@@ -1,4 +1,4 @@
-# PRP — AdGhost Lily v3.0 "Cognitive Flywheel" (corrected, phased)
+# PRP — Lily v3.0 "Cognitive Flywheel" (corrected, phased)
 
 > Status: plan-of-record. Phase 1 = reflection loop + `<tldr>` token layer. Phase 2 = Excalidraw. Phase 3 = semantic memory (optional).
 

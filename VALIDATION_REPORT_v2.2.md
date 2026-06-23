@@ -1,15 +1,15 @@
-# AdGhost Lily v2.2 Validation Report
+# Lily v2.2 Validation Report
 
 ## Branding decision
 
-- Human-facing name: **AdGhost Lily**
+- Human-facing name: **Lily**
 - Short prompt name: **Lily**
 - Ultra-short alias: **AL**
 - Package id: `adghost-lily`
 
 ## What changed
 
-- Renamed the package from the long generic name to AdGhost Lily.
+- Renamed the package from the long generic name to Lily.
 - Renamed skill directories to `adghost-lily`.
 - Renamed Cursor/Ruler rule files to `adghost-lily`.
 - Updated prompts so users can say `Use Lily` or `AL`.

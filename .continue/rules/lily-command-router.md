@@ -1,6 +1,6 @@
 # Lily Command Router
 
-When the user writes `/lily`, `/al`, Lily, or AL, route through AdGhost Lily.
+When the user writes `/lily`, `/al`, Lily, or AL, route through Lily.
 
 Low-token rules:
 - Fast-path first from `skills/adghost-lily/SKILL.md`.

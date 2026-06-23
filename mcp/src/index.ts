@@ -38,7 +38,7 @@ server.setRequestHandler(ListResourcesRequestSchema, async () => ({
   resources: [
     {
       uri: "project-lifecycle://skill/SKILL.md",
-      name: "AdGhost Lily",
+      name: "Lily",
       description: "Main skill instructions",
       mimeType: "text/markdown"
     },

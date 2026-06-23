@@ -1,4 +1,4 @@
-# AdGhost Lily Examples
+# Lily Examples
 
 ## Existing repo audit
 

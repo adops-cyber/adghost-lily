@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lily Doctor install check.
 
-Verifies that AdGhost Lily is installed correctly in this repo and prints an
+Verifies that Lily is installed correctly in this repo and prints an
 owner-friendly score. Read-only: this script never modifies files.
 
 Output:

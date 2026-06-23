@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Cross-platform (Windows/PowerShell) bootstrap for AdGhost Lily working memory.
+  Cross-platform (Windows/PowerShell) bootstrap for Lily working memory.
   Parity with scripts/setup-project.sh init_memory(); safe to re-run (never overwrites).
 .EXAMPLE
   pwsh scripts/init-memory.ps1
@@ -63,5 +63,5 @@ if ($giText -notmatch '\.memory/session-handoff\.json') {
   Add-Content -Path $gi -Value "`n# AI session memory local runtime`n.memory/session-handoff.json`n.memory/hot-memory.json`n.memory/session-journal.md`n"
 }
 
-Write-Host "AdGhost Lily memory initialized at $mem"
+Write-Host "Lily memory initialized at $mem"
 Write-Host "Next: read .memory/hot-memory.md, then run /lily audit repo or /lily next."

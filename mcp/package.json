@@ -16,5 +16,5 @@
     "tsx": "^4.19.0",
     "typescript": "^5.5.0"
   },
-  "description": "MCP starter for AdGhost Lily AI builder workflow."
+  "description": "MCP starter for Lily (built by AdGhost) AI builder workflow."
 }

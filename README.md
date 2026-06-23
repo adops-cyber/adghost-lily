@@ -1,6 +1,7 @@
-# AdGhost Lily v3.3.0 — Self-Improving Engine + Specialized Results + Ingestion
+# Lily — Built by AdGhost · v3.3.0
 
-> Short prompt name: **Lily**. Ultra-short alias: **AL**. Package id: `adghost-lily`.
+> Self-Improving Engine + Specialized Results + Ingestion.
+> Short prompt name: **Lily**. Ultra-short alias: **AL**. Legacy name: **AdGhost Lily**. Package id: `adghost-lily`.
 
 A portable AI builder operating system for Claude Code, Cursor, Codex/AGENTS, Copilot, Antigravity-style agents, Windsurf, Cline, Roo, Continue, and chat LLMs.
 
@@ -92,7 +93,7 @@ Recommended first commands:
 
 ## v2.3 Execution Router
 
-AdGhost Lily now includes execution contracts, PRP feature execution, existing repo maps, permission policies, personas, CI quality checks, golden tests, example runs, and the `/lily` / `/al` command layer.
+Lily now includes execution contracts, PRP feature execution, existing repo maps, permission policies, personas, CI quality checks, golden tests, example runs, and the `/lily` / `/al` command layer.
 
 Start with:
 

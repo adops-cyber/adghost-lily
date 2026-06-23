@@ -1,4 +1,4 @@
-# AGENTS.md — AdGhost Lily Rules
+# AGENTS.md — Lily Rules
 
 Use these rules when working in this repository or any project that installs this file.
 

@@ -43,7 +43,7 @@ fi
 # Wire IDE hooks
 [ -f "$TARGET/scripts/setup-hooks.py" ] && python3 "$TARGET/scripts/setup-hooks.py" 2>/dev/null || true
 
-echo "Installed AdGhost Lily into: $TARGET"
+echo "Installed Lily into: $TARGET"
 echo "  Skills:     .claude/skills, .cursor/skills, .codex/skills"
 echo "  Scripts:    scripts/"
 echo "  References: references/"

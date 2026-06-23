@@ -1,4 +1,4 @@
-# AdGhost Lily v2.3 Validation Report
+# Lily v2.3 Validation Report
 
 Release: `2.3.0-execution-router`
 

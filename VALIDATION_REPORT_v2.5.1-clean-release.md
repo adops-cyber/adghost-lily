@@ -1,4 +1,4 @@
-# AdGhost Lily v2.5.1 Clean Release — Validation Report
+# Lily v2.5.1 Clean Release — Validation Report
 
 ## Purpose
 This build cleans the uploaded `adghost-lily.zip` package for practical use.
@@ -8,7 +8,7 @@ This build cleans the uploaded `adghost-lily.zip` package for practical use.
 - Removed `mcp/node_modules/` from release archive.
 - Removed Python bytecode/cache files if present.
 - Removed UTF-8 BOM from `.memory/*.json` files so strict JSON parsers pass.
-- Preserved core AdGhost Lily v2.5.0 Beast Mode content.
+- Preserved core Lily v2.5.0 Beast Mode content.
 - Preserved zero-reference fast paths, memory-first rule, owner mode, doctor, token audit, judge-response, fix-one, verification, security enforcement, and command routing.
 
 ## Why These Fixes Matter

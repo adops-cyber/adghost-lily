@@ -1,4 +1,4 @@
-# Validation Report — AdGhost Lily v2.4.0 Enforced Quality (Beast Mode)
+# Validation Report — Lily v2.4.0 Enforced Quality (Beast Mode)
 
 ## Purpose
 

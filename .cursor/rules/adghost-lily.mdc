@@ -3,7 +3,7 @@ description: Project lifecycle engineering rules for apps, websites, SaaS, dashb
 alwaysApply: false
 ---
 
-# AdGhost Lily
+# Lily
 
 Use this rule when planning, building, debugging, securing, maintaining, scaling, or auditing software.
 

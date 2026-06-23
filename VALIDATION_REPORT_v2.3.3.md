@@ -1,4 +1,4 @@
-# Validation Report — AdGhost Lily v2.3.3 Owner & Doctor Upgrade
+# Validation Report — Lily v2.3.3 Owner & Doctor Upgrade
 
 ## Purpose
 

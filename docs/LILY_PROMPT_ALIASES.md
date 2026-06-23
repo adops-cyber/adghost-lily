@@ -1,14 +1,15 @@
-# AdGhost Lily Prompt Aliases
+# Lily Prompt Aliases — Built by AdGhost
 
-AdGhost Lily is the branded name of this AI software-building skill. Use the short name in prompts to reduce token waste.
+Lily is the AI software-building skill, built by AdGhost. Use the short name in prompts to reduce token waste.
 
 ## Preferred names
 
 | Use case | Name | Example prompt |
 |---|---|---|
-| Human-facing brand | AdGhost Lily | Use AdGhost Lily for this project. |
-| Short daily prompt | Lily | Use Lily. Start Stage 1. |
+| Primary brand | Lily | Use Lily for this project. |
 | Ultra-short alias | AL | AL: continue from memory and show the next stage. |
+| Developer credit | Built by AdGhost | — |
+| Legacy alias | AdGhost Lily | (still recognized; prefer Lily) |
 | Package / folder id | adghost-lily | Install the `adghost-lily` skill. |
 
 ## Recommended prompts

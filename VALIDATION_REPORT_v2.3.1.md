@@ -1,4 +1,4 @@
-# AdGhost Lily v2.3.1 Corrected Validation Report
+# Lily v2.3.1 Corrected Validation Report
 
 Status: Passed local structural validation.
 

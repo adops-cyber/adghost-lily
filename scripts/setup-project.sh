@@ -27,6 +27,6 @@ if [ -n "$PROJECT_NAME" ]; then
   cd "$PROJECT_NAME"
 fi
 init_memory; update_gitignore
-echo "AdGhost Lily initialized. Stack: $STACK"
+echo "Lily initialized. Stack: $STACK"
 echo "Next: ./scripts/ai-session-startup.sh, then start Stage 1."
 echo "Start with /lily audit repo for existing repos."

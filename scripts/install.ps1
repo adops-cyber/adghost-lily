@@ -63,7 +63,7 @@ if (Test-Path $setupHooks) {
   try { python $setupHooks 2>$null } catch {}
 }
 
-Write-Host "Installed AdGhost Lily into: $Target"
+Write-Host "Installed Lily into: $Target"
 Write-Host "  Skills:     .claude/skills, .cursor/skills, .codex/skills"
 Write-Host "  Scripts:    scripts/ ($(( Get-ChildItem "$Target/scripts" -File -ErrorAction SilentlyContinue | Measure-Object).Count) files)"
 Write-Host "  References: references/"

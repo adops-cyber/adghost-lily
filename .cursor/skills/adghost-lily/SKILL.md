@@ -3,9 +3,11 @@ name: adghost-lily
 description: "Use for any software work: planning, auditing, coding, debugging, UI/UX, PRD/TRD, repo structure, APIs, databases, auth/security, SEO, testing, scaling, launch, and existing repo recovery. Trigger on /lily, /al, Lily, AL, build, fix, audit, redesign, bug, PRP, handoff, or software project work. Token discipline: fast-path first, memory before references, zero-reference answers for common commands, then load only one reference when deep detail is required."
 ---
 
-# AdGhost Lily v3.3.0 — Self-Improving Engine + Specialized Results + Ingestion
+# Lily — Built by AdGhost · v3.3.0
 
-Aliases: `Lily` · `AL` · `AdGhost Lily`
+> Self-improving + specialized results.
+
+Aliases: `Lily` · `AL` · `AdGhost Lily` (legacy)
 
 ## Core Protocol: Fast-Path First
 
@@ -677,7 +679,7 @@ Always strip noise: stale logs, generated files, full stack traces, commented-ou
 
 ## How Lily compares (honest)
 
-| Capability | **AdGhost Lily** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (~60k★) |
+| Capability | **Lily** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (~60k★) |
 |---|---|---|
 | **Output contract** | Status line + Proof + `check-execution-form.py` grader + always-on rule | Per-skill workflows; verify in prose |
 | **Security** | 7 Python scanners + write-time hook + pre-commit block | `security-and-hardening` skill (prompt-led) |

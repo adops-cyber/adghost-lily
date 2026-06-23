@@ -1,4 +1,4 @@
-# AdGhost Lily Command Router
+# Lily Command Router
 
 <tldr>Purpose: resolve short commands such as /lily audit ui or /al bug login 500 into predictable low-token workflows.</tldr>
 

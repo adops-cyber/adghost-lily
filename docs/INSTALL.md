@@ -1,4 +1,4 @@
-# Install AdGhost Lily
+# Install Lily
 
 ## In a new repo
 

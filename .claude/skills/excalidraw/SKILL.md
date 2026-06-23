@@ -1,6 +1,6 @@
 ---
 name: excalidraw
-description: "Diagram-first architecture. Generate valid Excalidraw (.excalidraw JSON) diagrams to map data flows, state machines, sequence/request paths, ER models, and component trees BEFORE writing backend or complex frontend code. Trigger on diagram, excalidraw, data flow, state machine, architecture diagram, sequence diagram, ER diagram, component tree, visual PRD/TRD, or /lily diagram. Used by AdGhost Lily's planning and UI/architecture stages."
+description: "Diagram-first architecture. Generate valid Excalidraw (.excalidraw JSON) diagrams to map data flows, state machines, sequence/request paths, ER models, and component trees BEFORE writing backend or complex frontend code. Trigger on diagram, excalidraw, data flow, state machine, architecture diagram, sequence diagram, ER diagram, component tree, visual PRD/TRD, or /lily diagram. Used by Lily's planning and UI/architecture stages."
 ---
 
 # Excalidraw — Diagram-First Architecture (v3.0)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Advanced defensive threat scanner for AdGhost Lily.
+"""Advanced defensive threat scanner for Lily.
 
 Detects risk patterns the base scanners miss:
 SSTI, ReDoS, NoSQL injection, LPDoS (resource/long-password DoS),

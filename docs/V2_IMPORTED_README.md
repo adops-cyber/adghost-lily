@@ -1,6 +1,6 @@
 <!-- Imported and integrated from uploaded v2.0 file: README.md. Use as scoped reference, not always-loaded context. -->
 
-# 🏗️ AdGhost Lily v2.0
+# 🏗️ Lily v2.0
 
 > **A portable, stage-gated AI skill pack for building production-grade software with any AI agent — zero hallucination, minimal tokens, maximum quality.**
 

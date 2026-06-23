@@ -1,4 +1,4 @@
-﻿# Working Memory: AdGhost Lily (skill pack)
+﻿# Working Memory: Lily (skill pack, built by AdGhost)
 
 > Primary AI memory. Read this FIRST every session. Append after every task. No secrets.
 

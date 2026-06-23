@@ -41,7 +41,7 @@ For continuation work, read `.skill/stage-router.md` and load only the relevant 
 
 ## v2.3 Execution Router
 
-AdGhost Lily now includes execution contracts, PRP feature execution, existing repo maps, permission policies, personas, CI quality checks, golden tests, example runs, and the `/lily` / `/al` command layer.
+Lily now includes execution contracts, PRP feature execution, existing repo maps, permission policies, personas, CI quality checks, golden tests, example runs, and the `/lily` / `/al` command layer.
 
 Start with:
 

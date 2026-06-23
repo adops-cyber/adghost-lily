@@ -1,4 +1,4 @@
-# Validation Report — AdGhost Lily v2.4.1 Security Enforcement
+# Validation Report — Lily v2.4.1 Security Enforcement
 
 ## Purpose
 

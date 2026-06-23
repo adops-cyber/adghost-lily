@@ -12,5 +12,18 @@
         ]
       }
     ]
+  },
+  "lily-instincts": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python scripts/lily-instincts.py Stop",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }

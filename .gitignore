@@ -9,4 +9,9 @@ dist/
 .memory/session-handoff.json
 .memory/hot-memory.json
 .memory/session-journal.md
+.memory/instincts.md
+
+# Python
+__pycache__/
+*.pyc
 

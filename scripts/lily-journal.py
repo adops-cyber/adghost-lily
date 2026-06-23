@@ -17,6 +17,7 @@ Usage (from a hook config):
 mac/Linux: if `python` is Python 2 or missing, change the command to `python3`.
 """
 import sys
+import re
 import json
 import subprocess
 import datetime
@@ -25,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 JOURNAL = ROOT / ".memory" / "session-journal.md"
 MAX_LINES = 300  # keep the journal small; older lines are trimmed.
+PRUNE_DAYS = 14  # strategic compaction (ECC ref 99): drop day-sections older than this.
 CONTEXT_WARN_LINES = 150  # past this, nudge the AI to emit the Context Checkpoint.
 WARN_MARK = "[SYSTEM: CONTEXT LIMIT WARNING]"
 SECURE_CHECK = ROOT / "scripts" / "secure-edit-check.py"
@@ -71,6 +73,12 @@ NAME_KEYS = ("tool_name", "toolName", "name", "tool")
 STAGE_EVENTS = {"stage-transition", "stagetransition", "stage-change", "transition"}
 NOTE_KEYS = ("note", "summary", "to_stage", "to", "stage", "detail", "message")
 
+# Logical-breakpoint checkpoint (v3.3, ECC strategic-compaction Concept 2). The
+# model invokes this at a logical breakpoint (PRP shipped, audit delivered,
+# feature verified) to record a save-state-then-fresh-chat reminder. Like the
+# stage marker it is argv-driven (no stdin).
+CHECKPOINT_EVENTS = {"checkpoint", "breakpoint", "compact"}
+
 
 def _dig(obj, keys):
     """Find the first matching key anywhere in a nested dict/list."""
@@ -106,15 +114,47 @@ def _stage_marker(note, day, stamp):
     )
 
 
+def _checkpoint_marker(note, day, stamp):
+    """A logical-breakpoint checkpoint (ECC strategic compaction). Reminds the
+    model to save survivable state to hot-memory.md before suggesting a fresh
+    chat — compaction keeps memory files + git + disk, but loses reasoning."""
+    label = note or "logical breakpoint"
+    return (
+        f"\n=== CHECKPOINT === {day} {stamp} - {label}\n"
+        f"> Save state (decision + files + next) to .memory/hot-memory.md, then emit the "
+        f"[CONTEXT CHECKPOINT] banner so the user can start a fresh chat without losing context.\n"
+    )
+
+
+def _prune_old_days(text, cutoff):
+    """Strategic compaction: drop ## YYYY-MM-DD sections older than `cutoff`.
+    The leading header block (before the first day header) is always kept."""
+    out = []
+    keep = True
+    for l in text.splitlines():
+        m = re.match(r"^##\s+(\d{4}-\d{2}-\d{2})\b", l)
+        if m:
+            try:
+                keep = datetime.date.fromisoformat(m.group(1)) >= cutoff
+            except Exception:
+                keep = True
+        if keep:
+            out.append(l)
+    return "\n".join(out)
+
+
 def main():
     try:
         event = sys.argv[1] if len(sys.argv) > 1 else "event"
-        is_stage = event.lower().replace("_", "-") in STAGE_EVENTS
+        norm = event.lower().replace("_", "-")
+        is_stage = norm in STAGE_EVENTS
+        is_checkpoint = norm in CHECKPOINT_EVENTS
+        is_marker = is_stage or is_checkpoint
         raw = ""
         # Only block on stdin for hook events (IDE hooks pipe JSON + close stdin).
-        # The model-invoked stage-transition path takes its note from argv, so it
-        # must NOT read an open stdin or it would hang forever.
-        if not is_stage:
+        # The model-invoked marker paths take their note from argv, so they must
+        # NOT read an open stdin or they would hang forever.
+        if not is_marker:
             try:
                 # Read BYTES and decode utf-8-sig so the BOM is stripped regardless of
                 # the console encoding (Windows decodes the BOM as cp1252 'ï»¿' via
@@ -156,11 +196,14 @@ def main():
         stamp = now.strftime("%H:%M:%S")
         day = now.strftime("%Y-%m-%d")
 
-        if is_stage:
+        if is_marker:
             # Model-triggered boundary: record the marker only. No secure scan
             # (no edited file), and the summarization is the model's job.
             note = _dig(data, NOTE_KEYS) or (sys.argv[2] if len(sys.argv) > 2 else "")
-            line = _stage_marker(_short(note, 100), day, stamp)
+            if is_checkpoint:
+                line = _checkpoint_marker(_short(note, 100), day, stamp)
+            else:
+                line = _stage_marker(_short(note, 100), day, stamp)
         else:
             line_bits = [f"- {stamp} [{event}]"]
             if tool:
@@ -203,6 +246,11 @@ def main():
                 )
                 existing = existing.rstrip() + "\n" + warn + "\n"
                 sys.stderr.write("\n[Lily] " + warn + "\n")
+
+        # Strategic compaction (ECC ref 99): drop day-sections older than 14 days
+        # before the line-cap trim, so stale sessions don't linger in context.
+        cutoff = datetime.date.today() - datetime.timedelta(days=PRUNE_DAYS)
+        existing = _prune_old_days(existing, cutoff)
 
         # Trim to keep tokens low: preserve header + last MAX_LINES content lines.
         lines = existing.splitlines()

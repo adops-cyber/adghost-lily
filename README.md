@@ -1,4 +1,4 @@
-# AdGhost Lily v3.2.0 — Zero-Command UX + Intake + Context Guard
+# AdGhost Lily v3.3.0 — Self-Improving Engine + Specialized Results + Ingestion
 
 > Short prompt name: **Lily**. Ultra-short alias: **AL**. Package id: `adghost-lily`.
 

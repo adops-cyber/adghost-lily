@@ -18,6 +18,7 @@ Slash commands still work exactly as before. In addition, **plain natural-langua
 | "make it look good", "the UI is off", "redesign" | UI/UX pipeline (plain-English audit format) | `/lily audit ui` |
 | "what's next?", "where were we?" | Memory-first continuation | `/lily next` / `/lily handoff` |
 | "just fix the worst thing" | Single highest-priority fix, approval-gated | `/lily fix-one` |
+| "improve yourself", "optimize your rules", "what did you learn" | Evolution Loop: audit own performance → propose one approval-gated self-rewrite + token impact | `/lily evolve` |
 
 Rules:
 - **Routing is silent.** Do not announce "I am routing you to `/lily prp`." Just run the pipeline and answer in the Output Law form.

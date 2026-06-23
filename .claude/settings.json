@@ -17,6 +17,10 @@
           {
             "type": "command",
             "command": "python scripts/lily-journal.py Stop"
+          },
+          {
+            "type": "command",
+            "command": "python scripts/lily-instincts.py Stop"
           }
         ]
       }

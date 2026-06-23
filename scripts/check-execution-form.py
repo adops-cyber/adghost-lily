@@ -8,6 +8,14 @@ Read-only. Validates that a saved AI response follows the Lily Result Structure
 Usage:
     python scripts/check-execution-form.py <response.md>
     python scripts/check-execution-form.py -        # read from stdin
+    python scripts/check-execution-form.py --variant=bug <response.md>
+
+Specialized Result Variants (references/102-enhanced-result-structures.md):
+    --variant=bug       FAIL if the "Root Cause" header is missing.
+    --variant=refactor  FAIL if "Before" or "After" is missing.
+    --variant=plan      FAIL if "Data Flow" is missing.
+    --variant=audit     FAIL if "Score"/"Verdict" are missing (shares audit checks).
+Without --variant, grading falls back to the generic Output Law (unchanged).
 
 Output:
     Form: PASS / WEAK / FAIL
@@ -42,6 +50,26 @@ NOT_VERIFIED = re.compile(r"not\s+verified|no\s+check\s+ran|didn'?t\s+run|skippe
 
 
 FLAGS = {"--require-intake"}
+VARIANT_RE = re.compile(r"^--variant=(\w+)$")
+
+# Specialized Result Variant -> required headers (matched as substrings, like the
+# body labels). audit reuses the Score/Verdict path already in main().
+VARIANT_REQ = {
+    "bug": [("Root Cause", re.compile(r"root\s+cause", re.IGNORECASE))],
+    "refactor": [("Before", re.compile(r"\bbefore\b", re.IGNORECASE)),
+                 ("After", re.compile(r"\bafter\b", re.IGNORECASE))],
+    "plan": [("Data Flow", re.compile(r"data\s+flow", re.IGNORECASE))],
+    "audit": [("Score", re.compile(r"\bscore\b", re.IGNORECASE)),
+              ("Verdict", re.compile(r"\bverdict\b", re.IGNORECASE))],
+}
+
+
+def parse_variant():
+    for a in sys.argv[1:]:
+        m = VARIANT_RE.match(a)
+        if m:
+            return m.group(1).lower()
+    return None
 
 # A reply is a feature/PRP build when it carries the PRP contract shape or an
 # explicit PRP path. Conservative on purpose: ordinary bug/answer replies don't
@@ -54,7 +82,7 @@ PRP_PATH_RE = re.compile(r"path:\s*prp", re.IGNORECASE)
 
 
 def read_source():
-    args = [a for a in sys.argv[1:] if a not in FLAGS]
+    args = [a for a in sys.argv[1:] if a not in FLAGS and not VARIANT_RE.match(a)]
     if not args:
         print("Usage: check-execution-form.py [--require-intake] <response.md|->")
         sys.exit(2)
@@ -117,6 +145,12 @@ def main():
         bool(FEATURE_BUILD_RE.search(text)) and bool(FEATURE_FILES_RE.search(text)))
     if (require_intake or is_feature_build) and not INTAKE_RE.search(text):
         violations.append("Missing Sequential Intake")
+    # Hard rule (v3.3): a Specialized Result Variant must carry its key headers.
+    variant = parse_variant()
+    if variant in VARIANT_REQ:
+        missing_v = [name for name, rx in VARIANT_REQ[variant] if not rx.search(text)]
+        if missing_v:
+            violations.append(f"{variant} variant missing: {', '.join(missing_v)}")
 
     coverage = round(100 * len(hits) / len(required)) if required else 0
     score = max(0, coverage - 25 * len(violations))
@@ -136,7 +170,7 @@ def main():
     else:
         fix = "Structure is complete. Keep it; append the memory line to .memory/hot-memory.md."
 
-    print(f"Form variant: {'audit/owner' if use_audit else 'standard'}")
+    print(f"Form variant: {variant or ('audit/owner' if use_audit else 'standard')}")
     print(f"Status line: {status or 'MISSING'}")
     print(f"Form: {verdict}")
     print(f"Score: {score}/100")

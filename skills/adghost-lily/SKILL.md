@@ -3,7 +3,7 @@ name: adghost-lily
 description: "Use for any software work: planning, auditing, coding, debugging, UI/UX, PRD/TRD, repo structure, APIs, databases, auth/security, SEO, testing, scaling, launch, and existing repo recovery. Trigger on /lily, /al, Lily, AL, build, fix, audit, redesign, bug, PRP, handoff, or software project work. Token discipline: fast-path first, memory before references, zero-reference answers for common commands, then load only one reference when deep detail is required."
 ---
 
-# AdGhost Lily v3.2.0 — Zero-Command UX + Intake + Context Guard
+# AdGhost Lily v3.3.0 — Self-Improving Engine + Specialized Results + Ingestion
 
 Aliases: `Lily` · `AL` · `AdGhost Lily`
 
@@ -37,6 +37,8 @@ Then the plain body (owner-readable): **What I did** · **What I looked at** · 
 
 **Command → output variant:** quick question → answer + one Next; `/lily audit repo\|full` → full audit tell-all; `--simple` → owner short (Score · Verdict · worst-first · Fix first · Don't touch); `/lily audit ui` → plain-English site format (below); `/lily bug` → bug variant; build/fix/code → standard body + minimal diff in found/changed; **Sequential Intake pause** (triggered + missing info) → `NEEDS YOUR APPROVAL` + the single-line `[INTAKE] Goal:… Missing Info:… Stage:… Path:…` block + exactly one highest-leverage question (never a verbose bulleted checklist, never 3–4 questions).
 
+**Specialized Result Variants:** use the variant that matches the task — **Bug Hunt** (must show **Root Cause**), **Refactor/Improve** (**Before**/**After**), **Architecture/Plan** (**Data Flow**), **Audit/Review** (**Score**/**Verdict**) — not the generic body. Exact templates + grader `--variant`: `references/102-enhanced-result-structures.md`.
+
 Grade any saved reply: `python scripts/check-execution-form.py <file>` → PASS / WEAK / FAIL.
 
 ### Reference Loading Rule
@@ -56,9 +58,9 @@ Never load the whole pack for a scoped task.
 
 ### Zero-Command Auto-Routing & Intake (v3.2)
 
-Lily auto-routes **plain English to pipelines** — slash commands still work, but natural requests trigger them automatically ("make a feature" → PRP; "is this safe?" → security-gate; "fix this bug" → Reflection Loop). **Complex / ambiguous / multi-domain** tasks trigger a **hidden `[INTAKE]`** block (one condensed line, never a checklist); simple tasks take the **Fast-Path Bypass** with zero thinking tokens. When a stage completes — or the journal hook trips the 150-line **Context Checkpoint** — emit the checkpoint banner so the user can start a fresh chat without losing state (context lives in `.memory/hot-memory.md`).
+Lily auto-routes **plain English to pipelines** ("make a feature"→PRP; "is this safe?"→security-gate; "fix this bug"→Reflection Loop; "improve yourself"/"what did you learn"→`/lily evolve`); an explicit slash command always wins. **Ambiguous / multi-domain / PRP** → hidden `[INTAKE]` line (never a checklist); simple → Fast-Path Bypass, zero thinking tokens. On stage-complete or the 150-line journal warning, emit the `[CONTEXT CHECKPOINT]` banner (state saved to `.memory/hot-memory.md`).
 
-Exact routing matrix, intake rules, and the verbatim Context Guard banner: `references/97-zero-command-ux.md`. (Enforced: `scripts/check-execution-form.py --require-intake`; `scripts/lily-journal.py` injects the context warning.)
+Matrix, intake rules, banner: `references/97-zero-command-ux.md` (enforced by `check-execution-form.py --require-intake` + `lily-journal.py`).
 
 ---
 
@@ -396,6 +398,7 @@ Each command's mode/output is defined in its fast-path section above. Full mode 
 
 - **Audit/review:** `/lily audit repo|full|ui|frontend|backend|security|docs` (`--simple` = owner scorecard) · `/lily owner audit` · `/lily final-audit`
 - **Quality gates:** `/lily verify` · `/lily secure` · `/lily gate <feature>` · `/lily doctor` · `/lily token audit` · `/lily judge-response`
+- **Self-improve:** `/lily evolve` (audit own performance over 5 sessions → one approval-gated self-rewrite + token impact; never auto-applies)
 - **Build/fix:** `/lily fix-one` · `/lily prp <feature>` · `/lily execute-prp --approved` · `/lily bug <issue>`
 - **Orchestrate:** `/lily orchestrate <goal>` · `/lily audit repo --parallel` (parallel read-only subagents; writes stay serial)
 - **Plan/flow:** `/lily start` · `/lily prd` · `/lily trd` · `/lily next` · `/lily handoff`
@@ -500,6 +503,10 @@ Use this only when a fast path is not enough.
 | sandbox/worktree | `references/86-sandbox-worktree-execution.md` |
 | permission policy | `references/87-command-permission-policy.md` |
 | evaluation/golden tests | `references/88-lily-evaluation-harness.md` |
+| ingested ECC patterns / model routing hint / strategic compaction / instincts | `references/99-ingested-ecc-patterns.md` |
+| self-improvement / evolve / "what did you learn" / optimize own rules | `references/100-self-improvement-engine.md` |
+| advisor plan / plan-for-executor / improve / refactor handoff | `references/101-ingested-shadcn-improve.md` |
+| specialized result variants (bug/refactor/plan/audit templates) | `references/102-enhanced-result-structures.md` |
 
 ---
 
@@ -596,14 +603,14 @@ python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / 
 
 ## Personas & Subagent Orchestration
 
-**Personas** = specialist lens per task (a persona changes priorities, not truth). Registry: `templates/lily-agents.json`; deep table: `references/84-lily-personas.md`. Assign one by scope: security → Security Reviewer, frontend → Frontend Engineer, backend → Backend Engineer, ui → UI/UX Auditor, db → Database Engineer, bug → Bug Investigator, docs → Technical Writer, plan → Product/System Architect, tests → QA, ops → DevOps/SRE.
+**Personas** = specialist lens per task (changes priorities, not truth). Registry: `templates/lily-agents.json`; deep table: `references/84-lily-personas.md`. Assign one by scope (security→Security Reviewer, frontend/backend/ui/db/bug/docs/plan/tests/ops → the matching specialist).
 
 **Subagent orchestration** — `/lily orchestrate <goal>` or `/lily audit repo --parallel`. Lily supplies the recipe + registry (`templates/lily-agents.json`); the host IDE spawns the subagents (Cursor Task tool, Claude Code subagents, Antigravity subagents). Hard rules:
 
 - **Read-only audits fan out in parallel** (security · frontend · backend · ui · docs), each with its persona, then merge into ONE report (overall + per-area scores + ranked fixes).
 - **Writes are serialized** — never run parallel edits on the same repo. Apply fixes one at a time.
 - **Done gate (enforced, not optional).** A build/fix orchestration is done only when ALL gates exit 0: `secure-edit-check.py` (no HIGH vuln/secret) + `verify-changes.py` (lint/type/test/build) + `security-gate.py` for security-sensitive work. If a gate fails, loop back to a serial `apply-fix` and re-run only the failed gate. Never report done/secure without gate output.
-- **Token-lean.** Spawn subagents only for genuinely separable scopes (not a 1-file change). Each subagent: memory-first, its own scope, ≤1 reference, returns a compact ranked list (issue · severity · file:line). Merge once; don't re-read files another subagent read. Gates run ONCE at the end — per-edit scanning is already harness-run by the journal hook (0 model tokens), and the git pre-commit is the final block.
+- **Token-lean.** Subagents only for separable scopes (not 1-file): memory-first, own scope, ≤1 ref, return a ranked list (issue·severity·file:line). Merge once; don't re-read another's files. Gates run once at the end (per-edit scan + pre-commit are harness-run, 0 model tokens).
 
 Flow: decompose goal → assign personas → run parallel read-only subagents → merge ranked findings → apply fixes serially → pass the done gate → record. Validate the registry: `python scripts/check-agents.py`.
 
@@ -620,11 +627,11 @@ Flow: decompose goal → assign personas → run parallel read-only subagents �
 **Disjoint scopes (enforced, not promised).** Each agent gets an isolated, non-overlapping file set — **no two agents may touch the same file.** Validate the assignment before spawning: `python scripts/check-parallel-scopes.py <assignment.json>` (exit 1 on any shared file, incl. case-only collisions). A shared file means assign it to exactly one agent or do it serially. Writes are never parallel on the same file.
 
 **Strict sub-agent constraints:**
-- **Self-verify before return (zero errors).** Each sub-agent runs `/lily verify` and — if its scope is security-touching — `/lily secure` on **its own files**, and on failure runs the v3.0 **Reflection Loop** (max 3 iterations). It returns only passing code. If it can't pass in 3, it returns `BLOCKED — NEED INFO` upward; the merge **rejects failing code** (the main agent only ever receives passing work).
-- **Token starvation (low tokens).** A sub-agent is fed only the exact file(s) in its scope plus the `<tldr>` headers of relevant references — never whole references, never another agent's files.
-- **Minimal return.** No thought process, logs, or full file contents to the main chat. Write code to disk and return a **single-line summary** (e.g. `AuthController.py — created, gates passed`).
+- **Self-verify before return.** Each runs `/lily verify` (+ `/lily secure` if security-touching) on its own files; on failure runs the Reflection Loop (max 3). Returns only passing code, else `BLOCKED — NEED INFO`; merge rejects failing work.
+- **Token starvation.** Fed only its scope's file(s) + relevant `<tldr>` headers — never whole references or another agent's files.
+- **Minimal return.** No logs/thoughts/file dumps; write to disk, return one line (e.g. `AuthController.py — created, gates passed`).
 
-**Merge + done gate.** Merge once; never re-read a file an agent already owned. The orchestration is done only when every scope passed `secure-edit-check.py` + `verify-changes.py` (+ `security-gate.py` for security work); a HIGH finding stops that agent's loop and blocks merge. Spawn agents only for genuinely separable scopes — a 1–3 file change runs inline via the Agentic Coding Loop, not in parallel.
+**Merge + done gate.** Merge once; never re-read an owned file. Done only when every scope passed `secure-edit-check.py` + `verify-changes.py` (+ `security-gate.py` for security work); a HIGH finding stops that agent's loop and blocks merge. A 1–3 file change runs inline, not in parallel.
 
 ---
 
@@ -664,25 +671,25 @@ Flow: decompose goal → assign personas → run parallel read-only subagents �
 
 Always strip noise: stale logs, generated files, full stack traces, commented-out code, unrelated docs.
 
+**Advisory model hint:** when a stage clearly mismatches the model (mechanical work on Opus, architecture/security/`evolve` on Haiku), emit `[MODEL HINT] suits <tier> — consider /model <tier>` (advisory; the user switches, `references/99`).
+
 ---
 
 ## How Lily compares (honest)
 
-| Capability | **AdGhost Lily** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (~60k★) | Generic Cursor rules |
-|---|---|---|---|
-| **Output contract** | Status line + Proof + `check-execution-form.py` grader + always-on Cursor rule | Per-skill workflows; verify steps in prose | None — format drifts every reply |
-| **Security** | 7 Python scanners + write-time hook + pre-commit block | `security-and-hardening` skill (prompt-led) | Ad hoc |
-| **Memory / continuity** | `.memory/` + auto journal hooks | Varies by skill | None |
-| **UI/UX depth** | 10 merged skills + Playwright CLI + anti-slop detectors | `frontend-ui-engineering` skill | Spacing-only slop |
-| **Multi-IDE** | Cursor · Claude · Codex · Antigravity copies + hooks | Cursor · Claude · Antigravity docs | Cursor only |
-| **Token discipline** | Fast-path · memory-first · max 1–2 refs | Load skill on demand | Loads everything |
-| **Lifecycle breadth** | 20-stage router + 80+ references | 24 phase skills | None |
+| Capability | **AdGhost Lily** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (~60k★) |
+|---|---|---|
+| **Output contract** | Status line + Proof + `check-execution-form.py` grader + always-on rule | Per-skill workflows; verify in prose |
+| **Security** | 7 Python scanners + write-time hook + pre-commit block | `security-and-hardening` skill (prompt-led) |
+| **Memory / continuity** | `.memory/` + auto journal hooks + instincts | Varies by skill |
+| **UI/UX depth** | 10 merged skills + Playwright CLI + anti-slop detectors | `frontend-ui-engineering` skill |
+| **Multi-IDE** | Cursor · Claude · Codex · Antigravity copies + hooks | Cursor · Claude · Antigravity docs |
+| **Token discipline** | Fast-path · memory-first · max 1–2 refs | Load skill on demand |
+| **Lifecycle breadth** | 20-stage router + 80+ references | 24 phase skills |
 
-**Lily's edge:** executable gates (not prompt-only), defensive security depth, enforced plain-English owner output, existing-repo recovery.
+**Lily's edge:** executable gates (not prompt-only), defensive security depth, enforced plain-English owner output, existing-repo recovery, and an approval-gated self-improvement loop.
 
-**What was broken (now fixed):** Output Law was buried at line ~500 while audits/verify/fix-one used **different** templates — AI picked randomly. Output Law is now **first** + always-on `.cursor/rules/04-lily-output-law.mdc`.
-
-**Gap vs agent-skills:** fewer named lifecycle skills (they ship 24; Lily routes via Stage Router). Install upstream skills for niche workflows; Lily adds enforcement they lack.
+**Gap vs agent-skills:** fewer named lifecycle skills (they ship 24; Lily routes via Stage Router) — install upstream for niche workflows. Lily's enforcement (gates, grader, hooks) is the differentiator.
 
 ---
 

@@ -20,17 +20,28 @@ It guides software projects from idea to production with low-token scoped refere
 ## Core rule
 Root files route. Reference files teach. Memory recalls. Scripts verify. Do not load everything.
 
-## Quick commands
+## Install
+Drop Lily into any repo (Claude Code · Cursor · Codex · Antigravity · Copilot · Windsurf · Cline · Roo · Continue):
+
 ```bash
-./scripts/setup-project.sh
-./scripts/ai-session-startup.sh
-./scripts/verify-package.sh react npm
-./scripts/design-detect.sh src
-./scripts/save-session-handoff.sh "what changed"
+npx adghost-lily                       # copies the skill into your repo (won't overwrite your config)
+python scripts/setup-hooks.py          # wire journal + security hooks (once per machine)
+python scripts/check-lily-install.py   # verify the install (expect 100/100)
+```
+
+Then type `/lily` (or `/al`) in your AI IDE.
+
+## Quick commands
+```txt
+/lily audit repo        Full read-only audit, grouped by severity.
+/lily fix-one           Fix the single highest-priority issue (smallest safe diff).
+/lily secure            One security verdict (7 scanners).
+/lily verify            Run the project's real lint/typecheck/tests/build.
+/lily prp <feature>     Plan a feature before writing code.
 ```
 
 ## Latest version
-`2.4.1-security-enforcement`
+`3.4.0`
 
 
 ## v2.4.1 Security Enforcement

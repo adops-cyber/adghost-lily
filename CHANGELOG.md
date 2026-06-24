@@ -1,6 +1,43 @@
 # Changelog
 
 
+## v3.4.0 — Minimal-Diff Discipline + Anti-Slop UI
+
+- Ingested Ponytail's "lazy senior dev" minimal-diff discipline as a core, enforced layer: `references/103-ingested-ponytail-patterns.md` (decision ladder — needs to exist? → reuse → stdlib/native → installed dep → one-liner → only then new code — plus the "lazy, not negligent" safety floor) and `scripts/check-minimal-diff.py` (overbuild blocker: a bug fix that adds >50 lines or a new utils/helpers file FAILs; features/refactors exempt). Wired into `verify-changes.py` and `secure-edit-check.py`; new "Minimal-Diff Discipline" step in the Agentic Coding Loop (`SKILL.md` ×4).
+- Anti-slop UI enforcement: `scripts/check-ui-slop.py` blocks emojis-as-icons, pure #000/#FFF backgrounds, blur-less shadows, Inter/Roboto/Arial, `transition:all`, `scale(0)`, `<hr>`/`border-b` dividers, stock images, and nested same-radius corners. Rules in `references/ui-ux-design/PRO_UI_STANDARDS.md` (14-category cheat sheet). Wired into the verify + per-edit/commit gates.
+
+
+## v3.3.0 — Self-Improvement Engine + Specialized Results + Ingestion
+
+- Ingested ECC context-engineering patterns (advisory model routing, strategic compaction, continuous-learning instincts) and shadcn/improve advisor→executor planning: `references/99`–`102`, `scripts/lily-instincts.py`, and `scripts/lily-evolve.py` (read-only, approval-gated self-rewrite proposals).
+- Specialized result variants (Bug → Root Cause, Refactor → Before/After, Plan → Data Flow, Audit → Score/Verdict), enforced via `check-execution-form.py --variant`.
+
+
+## v3.2.0 — Zero-Command UX + Intake + Context Guard
+
+- Plain-English auto-routing to pipelines, a Sequential Intake token gate (one highest-leverage question, never a checklist), and a context-checkpoint banner. `references/97-zero-command-ux.md`.
+
+
+## v3.1.0 — Parallel Orchestration + Semantic Memory
+
+- Approval-gated Parallel Orchestration Mode with disjoint-scope enforcement (`scripts/check-parallel-scopes.py`); semantic memory retrieval + stage-transition compression.
+
+
+## v3.0.0 — Reflection Loop + Token Layer + Diagram-First
+
+- Self-correcting Reflection Loop on gate failure, a `<tldr>` token layer across references (`scripts/check-tldr.py`), and the diagram-first Excalidraw skill.
+
+
+## v2.5.1 — Security Hardening
+
+- Enforced per-edit and pre-commit security checks (`scripts/secure-edit-check.py` + git pre-commit hook).
+
+
+## v2.5.0 — Memory, Hooks, Orchestration
+
+- File-based `.memory/`, IDE journal hooks, and the subagent orchestration registry.
+
+
 ## v2.4.1 — Security Enforcement
 
 - Fixed file-upload scanner false positives: `raw_upload_saved` no longer flags a write whose path variable merely contains "file" (e.g. `fs.writeFileSync(file, JSON.stringify(...))`); it now requires a real upload signal (`req.file/files/body`, `upload`, `multipart`, `.buffer`, `multer`, `formidable`). The scanner also skips its own source and Lily's teaching/tooling dirs. Verified real dangerous writes still flag HIGH. Result: `security-gate.py --strict` is 100/100 clean on the pack.

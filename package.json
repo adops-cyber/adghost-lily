@@ -43,13 +43,13 @@
     "security",
     "ai-coding"
   ],
-  "homepage": "https://github.com/adghost/adghost-lily#readme",
+  "homepage": "https://github.com/adops-cyber/adghost-lily#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adghost/adghost-lily.git"
+    "url": "git+https://github.com/adops-cyber/adghost-lily.git"
   },
   "bugs": {
-    "url": "https://github.com/adghost/adghost-lily/issues"
+    "url": "https://github.com/adops-cyber/adghost-lily/issues"
   },
   "license": "MIT",
   "author": "AdGhost",

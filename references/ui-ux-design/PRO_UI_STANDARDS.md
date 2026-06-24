@@ -21,10 +21,10 @@
 - DO follow the 60-30-10 split.
 - DON'T use pure black (#000) or pure white (#FFF).
 - DON'T color icons (status colors only).
-- DO design dark mode intentionally — never an inverted light theme.
+- DO design dark mode intentionally (lighter cards, desaturated logos) — never just an inverted light theme.
 
 ## 4. States / Shadows
-- DO build all 4 button states (default, hover, active, disabled).
+- DO build all 4 button states: default, hover (lighter), active (darker), disabled (desaturated).
 - DON'T use harsh shadows — drop opacity, raise blur.
 - DO match icon size to the font's line-height.
 
@@ -42,8 +42,8 @@
 - DO make the 404 page quirky.
 
 ## 7. Cheat Codes
-- DO apply negative kerning (-4%) on text > 70px.
-- DO fix nested corners: inner radius = outer radius - gap.
+- DO apply negative kerning (-2% to -4%) on text > 70px.
+- DO fix nested corners: inner_radius = outer_radius - padding.
 - DO use iOS-style corner smoothing.
 - DON'T use <hr> for list separation.
 
@@ -57,10 +57,35 @@
 ## 9. Color Engineering
 - DO build HSB palettes: saturation +20, brightness -10 per step.
 - DO map to Tailwind values (light: 50/500, dark: 300/950).
-- DO create dark-mode depth: brightness +4-6 per layer.
+- DO create dark-mode depth: brightness +4-6, saturation -10-20 per layer.
 
 ## 10. SaaS Layouts
 - DO use clickable multisections (tabbed features).
 - DO use "Simple Bento" grids.
 - DO keep straight-line grids.
 - DO add subtle background gradients to heroes.
+
+## 11. Genius UX
+- DO start from user intent before building UI.
+- DO design for worst-case content: truncate long names, contrast circle behind icons.
+- DO use progressive disclosure ("Load More" over infinite scroll).
+- DON'T use scroll-jacking.
+
+## 12. 10x Visuals
+- DO pick an "Anchor Font" for headlines first (sets brand personality).
+- DO pick a "Star of the Show" visual tied to the brand seed.
+- DO use "Visual Rhyming": repeat brand shapes (e.g. triangles) in buttons/masks.
+- DO use opacity for hierarchy: 100% headers, 70% subheaders.
+
+## 13. Brutally Honest
+- DO nail the 4 pillars: layout, color, type, images.
+- DO nail the hero — 85% never scroll past it.
+- DO write good copy; words close deals.
+- DO justify each design decision (prevents arbitrary changes).
+- DON'T force originality — borrow and spin.
+
+## 14. Design Styles (classify in DESIGN.md)
+- DO tag the project vibe as exactly one anchor:
+- Steve Jobs — skinny sans, organized. | Jensen Huang — precise, calculated, tech.
+- Drew Barrymore — warm, candid. | Zendaya — ultra-minimal, trendsetting.
+- Virgil Abloh — unignorable, distinct. | Christopher Nolan — cinematic, immersive.

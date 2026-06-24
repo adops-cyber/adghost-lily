@@ -1,6 +1,6 @@
 # 102 — Enhanced Result Structures (Specialized Variants)
 
-<tldr>The generic Output Law body (What I did / looked at / found / proof / next) is the floor. For bugs, refactors, plans, and audits, Lily must use the SPECIALIZED variant whose headers force the useful information for that task type. Status line is always one of the 5 canonical labels; only the body headers specialize. Grade with `python scripts/check-execution-form.py --variant=<bug|refactor|plan|audit> <file>`.</tldr>
+<tldr>The lean generic Output Law body (Summary & Changes / Proof if a check ran / Next, plus Risk & Rollback only for dangerous-surface changes) is the floor. For bugs, refactors, plans, and audits, Lily must use the SPECIALIZED variant whose headers force the useful information for that task type. Status line is always one of the 5 canonical labels; only the body headers specialize. Grade with `python scripts/check-execution-form.py --variant=<bug|refactor|plan|audit> <file>`.</tldr>
 
 ## Rule
 The first line is always exactly one canonical status label (`DONE & VERIFIED` | `DONE — NOT VERIFIED` | `NEEDS YOUR APPROVAL` | `BLOCKED — NEED INFO` | `ANSWER ONLY`). Then pick the body variant that matches the task. If none matches, use the generic Output Law body. Never mix variants. Owner-facing text stays plain English — no rule numbers.

@@ -15,7 +15,9 @@ Specialized Result Variants (references/102-enhanced-result-structures.md):
     --variant=refactor  FAIL if "Before" or "After" is missing.
     --variant=plan      FAIL if "Data Flow" is missing.
     --variant=audit     FAIL if "Score"/"Verdict" are missing (shares audit checks).
-Without --variant, grading falls back to the generic Output Law (unchanged).
+Without --variant, grading uses the lean Output Law: Status + Summary & Changes
++ Next; Proof only when the status claims verification; Risk & Rollback only for
+dangerous-surface changes (DB/auth/migration/deploy/payments/install).
 
 Output:
     Form: PASS / WEAK / FAIL
@@ -41,10 +43,26 @@ STATUS_LABELS = [
     ("ANSWER ONLY", re.compile(r"answer\s+only", re.IGNORECASE)),
 ]
 
-# Standard body blocks (plain-English headings).
-STANDARD = ["what i did", "what i looked at", "found", "sure", "proof", "risk", "next"]
+# Standard body blocks (v3.4 lean form): Summary & Changes + Next are always
+# required. Proof is required only when the status claims verification (hard rule
+# below); Risk & Rollback only for dangerous-surface changes (hard rule below).
+STANDARD = ["summary", "next"]
 # Audit / owner-short view shares these.
 AUDIT = ["score", "verdict", "fix first", "don't touch"]
+
+# "Summary & Changes" — also accept the legacy "What I did/found/changed" phrasing.
+SUMMARY_RE = re.compile(r"summary|\bchanges\b|what i did|what i (found|changed)", re.IGNORECASE)
+# Risk & Rollback / Risk & undo block.
+RISK_RE = re.compile(r"risk\s*&\s*(rollback|undo)|\brollback\b", re.IGNORECASE)
+# Dangerous surfaces that REQUIRE a Risk & Rollback block when changed.
+DANGER_RE = re.compile(
+    r"\b(migration|migrations|alter\s+table|drop\s+(table|column)|schema\s+(change|migration)|"
+    r"backfill|deploy(ment|ed|ing)?|payment|stripe|billing|"
+    r"jwt|oauth|rbac|session\s+token|password\s+hash|auth\s+(middleware|flow|guard)|"
+    r"npm\s+install|pnpm\s+add|yarn\s+add|pip\s+install|"
+    r"install(ed|ing)?\s+(the\s+)?(new\s+)?(package|dependency|dependencies)|new\s+dependency)\b",
+    re.IGNORECASE,
+)
 
 NOT_VERIFIED = re.compile(r"not\s+verified|no\s+check\s+ran|didn'?t\s+run|skipped", re.IGNORECASE)
 
@@ -105,8 +123,8 @@ def detect_status(text):
 
 
 def present(low, label):
-    if label == "found":          # "What I found" or "What I changed"
-        return "found" in low or "changed" in low
+    if label == "summary":        # "Summary & Changes" or legacy "What I did/found/changed"
+        return bool(SUMMARY_RE.search(low))
     return label in low
 
 
@@ -151,6 +169,11 @@ def main():
         missing_v = [name for name, rx in VARIANT_REQ[variant] if not rx.search(text)]
         if missing_v:
             violations.append(f"{variant} variant missing: {', '.join(missing_v)}")
+    # Hard rule (v3.4): a change touching a dangerous surface must carry Risk & Rollback.
+    # Conversely a UI tweak / standard bug fix must NOT be failed for omitting it.
+    changed = status in ("DONE & VERIFIED", "DONE — NOT VERIFIED", "NEEDS YOUR APPROVAL")
+    if changed and not use_audit and DANGER_RE.search(text) and not RISK_RE.search(text):
+        violations.append("Dangerous surface (DB/auth/migration/deploy/payments/install) but no Risk & Rollback block")
 
     coverage = round(100 * len(hits) / len(required)) if required else 0
     score = max(0, coverage - 25 * len(violations))
@@ -165,7 +188,7 @@ def main():
     if violations:
         fix = "Add real Proof output or correct the status line, then re-check."
     elif missing:
-        pretty = {"status": "Status line", "found": "What I found/changed"}
+        pretty = {"status": "Status line", "summary": "Summary & Changes"}
         fix = "Add the missing block(s): " + ", ".join(pretty.get(b, b) for b in missing) + "."
     else:
         fix = "Structure is complete. Keep it; append the memory line to .memory/hot-memory.md."

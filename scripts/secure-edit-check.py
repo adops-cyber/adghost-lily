@@ -34,6 +34,9 @@ CODE_EXT = {
     ".py", ".go", ".java", ".rb", ".php", ".cs", ".env",
 }
 
+# Frontend files also get the UI-slop scan (triggers the Reflection Loop).
+FRONTEND_EXT = {".tsx", ".jsx", ".vue", ".css", ".html"}
+
 
 def run(script: str, target: Path):
     path = ROOT / "scripts" / script
@@ -49,15 +52,48 @@ def run(script: str, target: Path):
         return 0, f"(scanner {script} could not run: {e})"
 
 
+def run_args(script: str, *extra):
+    """Run a scanner that takes its own args (not a target path)."""
+    path = ROOT / "scripts" / script
+    if not path.is_file():
+        return 0, ""
+    try:
+        p = subprocess.run(
+            [sys.executable, str(path), *extra],
+            capture_output=True, text=True, timeout=120,
+        )
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except Exception as e:
+        return 0, f"(scanner {script} could not run: {e})"
+
+
+def has_staged_changes():
+    """True only in a commit context (something is staged). Keeps the overbuild
+    gate dormant during normal per-edit scanning."""
+    try:
+        p = subprocess.run(
+            ["git", "diff", "--cached", "--quiet"],
+            cwd=str(ROOT), capture_output=True, timeout=20,
+        )
+        return p.returncode == 1  # 1 = staged differences exist
+    except Exception:
+        return False
+
+
 def main():
     args = [a for a in sys.argv[1:] if a != "--quiet"]
     quiet = "--quiet" in sys.argv
     target = Path(args[0] if args else ".")
 
-    # Skip non-code single files quietly (configs, docs, images) — nothing to enforce.
-    if target.is_file() and target.suffix.lower() not in CODE_EXT and target.name != ".env":
+    is_dir = target.is_dir()
+    suffix = target.suffix.lower()
+    is_code = is_dir or suffix in CODE_EXT or target.name == ".env"
+    is_frontend = is_dir or suffix in FRONTEND_EXT
+
+    # Skip single files that are neither code nor frontend (docs, images, configs).
+    if target.is_file() and not is_code and not is_frontend:
         if not quiet:
-            print(f"secure-edit-check: {target.name} is not a code file; skipped.")
+            print(f"secure-edit-check: {target.name} is not a code/frontend file; skipped.")
         return 0
 
     # Skip Lily's own scanner files: they contain detection-pattern STRINGS
@@ -72,11 +108,26 @@ def main():
 
     blocked = False
     blocks = []
-    for label, script in SCANNERS:
-        code, out = run(script, target)
+    if is_code:
+        for label, script in SCANNERS:
+            code, out = run(script, target)
+            if code != 0:
+                blocked = True
+                blocks.append((label, out.strip()))
+    if is_frontend:
+        code, out = run("check-ui-slop.py", target)
         if code != 0:
             blocked = True
-            blocks.append((label, out.strip()))
+            blocks.append(("UI Slop", out.strip()))
+
+    # Minimal-diff (overbuild) gate - only when something is staged (commit
+    # context), so it blocks an overbuilt bug-fix commit but never fires during
+    # normal per-edit scanning. Reads the staged diff, not this single file.
+    if has_staged_changes():
+        code, out = run_args("check-minimal-diff.py", "--quiet")
+        if code != 0:
+            blocked = True
+            blocks.append(("Minimal-Diff (overbuild)", out.strip()))
 
     if not blocked:
         if not quiet:

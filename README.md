@@ -1,4 +1,4 @@
-# Lily — Built by AdGhost · v3.3.0
+# Lily — Built by AdGhost · v3.4.0
 
 > Self-Improving Engine + Specialized Results + Ingestion.
 > Short prompt name: **Lily**. Ultra-short alias: **AL**. Legacy name: **AdGhost Lily**. Package id: `adghost-lily`.

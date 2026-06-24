@@ -125,6 +125,19 @@ def main():
         stack.append("Python")
         checks += collect_python_checks(root, args.quick)
 
+    # UI slop gate: scan modified frontend files (no-op if none changed).
+    slop = Path(__file__).resolve().parent / "check-ui-slop.py"
+    if slop.is_file():
+        stack.append("Frontend (ui-slop)")
+        checks.append(("ui-slop", [sys.executable, str(slop), "--quiet"]))
+
+    # Minimal-diff gate (Ponytail): block overbuilt bug fixes. No-op unless the
+    # current diff is a classified bug fix that overbuilds (see check-minimal-diff.py).
+    mindiff = Path(__file__).resolve().parent / "check-minimal-diff.py"
+    if mindiff.is_file():
+        stack.append("Minimal-diff")
+        checks.append(("minimal-diff", [sys.executable, str(mindiff), "--quiet"]))
+
     print(f"Verify changes in: {root}")
     if not checks:
         print("Stack: none detected (no package.json scripts / Python project markers)")

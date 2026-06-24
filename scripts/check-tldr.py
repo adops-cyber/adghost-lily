@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check-tldr.py - enforce a <tldr> block at the top of every reference file.
 
-v3.0 token layer. Every file in references/ (top level) plus the three main
+v3.0 token layer. Every file in references/ (top level) plus the four main
 references/ui-ux-design/*.md design files must start (right after its H1) with a
 <tldr>...</tldr> block of <= 3 lines holding the core rule. In low-budget mode
 the agent reads only these blocks instead of whole files.
@@ -28,7 +28,7 @@ MAX_TLDR_CHARS = 200
 
 def target_files():
     files = sorted(p for p in REF_DIR.glob("*.md"))
-    for name in ("UNIFIED_DESIGN_SYSTEM.md", "COMPONENT_SYSTEM.md", "3D_MOTION_SYSTEM.md"):
+    for name in ("UNIFIED_DESIGN_SYSTEM.md", "COMPONENT_SYSTEM.md", "3D_MOTION_SYSTEM.md", "PRO_UI_STANDARDS.md"):
         p = UIUX / name
         if p.exists():
             files.append(p)

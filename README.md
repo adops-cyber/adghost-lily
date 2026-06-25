@@ -1,120 +1,113 @@
-# Lily — Built by AdGhost · v3.4.0
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/lily-hero.png">
+    <img src="assets/lily-hero.png" width="220" alt="AdGhost Lily Mascot">
+  </picture>
+</p>
 
-> Self-Improving Engine + Specialized Results + Ingestion.
-> Short prompt name: **Lily**. Ultra-short alias: **AL**. Legacy name: **AdGhost Lily**. Package id: `adghost-lily`.
+<h1 align="center">AdGhost Lily</h1>
 
-A portable AI builder operating system for Claude Code, Cursor, Codex/AGENTS, Copilot, Antigravity-style agents, Windsurf, Cline, Roo, Continue, and chat LLMs.
+<p align="center">
+  <em>Verify, don't claim. Smallest safe change. Low tokens. Plain truth to the owner.</em>
+</p>
 
-## What it does
-It guides software projects from idea to production with low-token scoped references, persistent memory, clean repo structure, PRD/TRD discipline, UI/UX design rules, security gates, testing, debugging, launch, maintenance, scaling, and final audit.
+<p align="center">
+  <img src="https://img.shields.io/github/stars/adops-cyber/adghost-lily?style=flat-square&color=111111&label=stars" alt="Stars">
+  <img src="https://img.shields.io/github/v/release/adops-cyber/adghost-lily?style=flat-square&color=111111&label=release" alt="Release">
+  <img src="https://img.shields.io/npm/v/adghost-lily?style=flat-square&color=111111&label=npm" alt="npm">
+  <img src="https://img.shields.io/badge/works%20with-9%2B%20agents-111111?style=flat-square" alt="Works with 9+ agents">
+  <img src="https://img.shields.io/badge/license-Apache--2.0-111111?style=flat-square" alt="Apache-2.0 license">
+</p>
 
-## Start here
-- Human setup: `docs/START_HERE.md`
-- Non-technical owners: `docs/FOR_NON_TECHNICAL_OWNERS.md`
-- Lily Doctor (self-check): `docs/LILY_DOCTOR.md`
-- Command guide: `docs/LILY_COMMANDS.md`
-- Existing repos: `docs/FOR_EXISTING_REPOS.md`
-- File purpose manifest: `docs/FILE_PURPOSE_AND_USAGE_V2_3.md`
-- Stage router: `references/75-stage-router-20-stage.md`
+<p align="center">
+  <strong>Enforced gates &middot; Zero-command UX &middot; Pro-level UI standards &middot; Self-improving memory</strong><br>
+  <sub>A portable AI-agent skill pack that installs into many IDEs and turns them into a disciplined software-build agent with executable security, verification, and design gates.</sub>
+</p>
 
-## Core rule
-Root files route. Reference files teach. Memory recalls. Scripts verify. Do not load everything.
+---
+
+You know the feeling. You ask the AI to build a feature, and it writes 300 lines of flat, generic UI, introduces a subtle security flaw, and burns through your entire token budget re-reading files.
+
+AdGhost Lily puts a stop to that. It is not just a prompt; it is an operating system backed by executable Python scripts that enforce quality by failing git pre-commit hooks and verification gates.
+
+## Why Lily?
+
+* **Enforced by Scripts:** Python scripts (`security-gate.py`, `check-ui-slop.py`, `check-minimal-diff.py`) run via git hooks. If the AI uses an emoji instead of a Lucide icon, or overbuilds a 1-line bug fix, the gate fails and the Reflection Loop forces it to fix it.
+* **Zero-Command UX:** You don't need to remember slash commands. Plain English ("make a feature", "is this secure?") automatically routes to the correct Lily pipeline.
+* **Token-Lean Architecture:** Uses `<tldr>` progressive disclosure. Lily is designed to read 1-line summaries of references first instead of loading whole files, minimizing context window usage.
+* **Pro UI/UX Engine:** 14 categories of expert design rules (60-30-10 color theory, 4-point grids, nested border radius math) are enforced by `check-ui-slop.py` to kill "vibe-coded" AI slop.
+* **Self-Improving (Approval-Gated):** Learns from your corrections. The `/lily evolve` command audits past sessions and proposes a diff to optimize its own rulebook for your approval.
+* **Parallel Orchestration:** Automatically detects large tasks and proposes spawning isolated sub-agents with disjoint file scopes to build different parts of the app simultaneously.
+
+## How it works
+
+Before writing code, Lily runs a Sequential Intake to pin the exact stage and ask one high-leverage question. It then reuses existing code, uses stdlib, and writes the smallest safe diff.
+
+```
+1. Sequential Intake       -> Pin stage, ask ONE question if ambiguous.
+2. Minimal-Diff Discipline -> Reuse existing -> stdlib -> dependency -> one-liner.
+3. Build & Enforce         -> Write code, run gates (verify, secure, ui-slop).
+4. Reflection Loop         -> If gate fails: root cause -> 2 fixes -> apply -> retry.
+5. Handoff                 -> Save decisions to .memory/ for next session.
+```
+
+Lazy, not negligent: trust-boundary validation, data-loss handling, security, and accessibility are never on the chopping block.
 
 ## Install
-Drop Lily into any repo (Claude Code · Cursor · Codex · Antigravity · Copilot · Windsurf · Cline · Roo · Continue):
+
+The most effort Lily will ever ask of you:
 
 ```bash
-npx adghost-lily                       # copies the skill into your repo (won't overwrite your config)
-python scripts/setup-hooks.py          # wire journal + security hooks (once per machine)
-python scripts/check-lily-install.py   # verify the install (expect 100/100)
+npx adghost-lily
 ```
 
-Then type `/lily` (or `/al`) in your AI IDE.
+Run this in your project root. The installer is data-loss safe: it never overwrites a file that already exists (your `CLAUDE.md` / config is untouched). Pass `--force` to update Lily in place.
 
-## Quick commands
-```txt
-/lily audit repo        Full read-only audit, grouped by severity.
-/lily fix-one           Fix the single highest-priority issue (smallest safe diff).
-/lily secure            One security verdict (7 scanners).
-/lily verify            Run the project's real lint/typecheck/tests/build.
-/lily prp <feature>     Plan a feature before writing code.
-```
+### Supported IDEs
 
-## Latest version
-`3.4.0`
+Lily installs native adapter folders for:
+Claude Code, Cursor, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo, Continue, and Aider.
 
+## Commands (Zero-Command Auto-Routed)
 
-## v2.4.1 Security Enforcement
+You can just talk to Lily in plain English, but these explicit commands are available:
 
-One clear security verdict so the app does not get hacked:
+| Command | What it does |
+|---------|--------------|
+| `/lily doctor` | Self-check: is Lily installed correctly? (Scores 100/100 on a clean install) |
+| `/lily audit repo` | Comprehensive audit: security, structure, frontend, backend, UI. |
+| `/lily secure` | Run 7 security scanners (secrets, SSRF, auth, etc.). |
+| `/lily verify` | Run project lint/typecheck/test/build. Prove "done". |
+| `/lily fix-one` | Fix the single highest-priority approved issue. |
+| `/lily prp` | Generate a Product Requirements Plan before coding. |
+| `/lily evolve` | Audit past sessions and propose self-improvements for approval. |
+| `/lily handoff` | Save state to `.memory/` for the next session. |
 
-```txt
-/lily secure   Runs secrets, dependency, code-pattern, auth, SSRF, and upload scanners
-               -> Security score, verdict, risk, blockers, next action.
-```
+## FAQ
 
-- `scripts/security-gate.py --dir <app-source> [--strict]` aggregates the seven scanners (incl. advanced threats: SSTI/ReDoS/LPDoS/NoSQL-SQL injection/clipboard/replay/env-leak) into one owner-friendly scorecard; `--strict` blocks deploy on findings (Secrets/Auth = Critical). `references/95-security-enforcement.md`.
-- Wired into the Definition of Done: security-sensitive changes are not "done" until `/lily secure` passes; never claim "secure" without proof.
-- Pre-commit now runs `verify-changes.py --quick`; set `LILY_APP_DIR` to enforce the full security gate on your app source.
+**Does it need a config file?**
+No. Lily reads the `.memory/` folder and project files automatically.
 
+**What if I really need the 120-line utility class?**
+Lily will block it if you commit it as a `fix:`. Commit it as a `feat:` or `refactor:` and the minimal-diff gate will let it pass.
 
-## v2.4.0 Enforced Quality (Beast Mode)
+**Does it scale?**
+The token discipline (`<tldr>` headers, max 1-2 references loaded) keeps Lily fast even in massive codebases.
 
-Clean, debuggable, error-free builds with less token waste and enforced (not just instructed) quality:
+## Attributions
 
-```txt
-/lily gate <feature>  Spec -> plan -> tasks gate. Code is BLOCKED until all three exist.
-/lily verify          Runs the project's own lint/typecheck/tests/build and shows proof.
-```
+Lily ingests and compresses concepts from several great open-source projects. See [NOTICE.md](NOTICE.md) for full attributions (including ECC, Ponytail, shadcn/improve, and Impeccable).
 
-- Enforced verification: `scripts/verify-changes.py` auto-detects Node/Python and runs the real checks; nothing is "done" without its output. `references/94-enforced-verification.md`.
-- Enforced spec gate: `scripts/check-spec-gate.py` blocks code until spec + plan + tasks exist. `references/93-spec-task-gate.md`.
-- Low-token agent execution (Minimize-Cursor-Cost method): answer-first, diffs not rewrites, no re-reads, search-before-read, scope guard. `references/92-agent-efficiency.md` + always-on rule `.cursor/rules/35-agent-efficiency.mdc`.
-- Enforced anti-hallucination: no claim of passing tests/build without proof; unknowns marked, not invented.
+## License
 
+[Apache-2.0](LICENSE).
 
-## v2.3.3 Owner & Doctor Upgrade
+## Star History
 
-Make Lily self-checking, owner-friendly, and measurable. New commands:
-
-```txt
-/lily doctor          Check if Lily is installed correctly (scripts/lily-doctor.sh).
-/lily owner audit     Strict scorecard: score, verdict, top 5, risk, cost, next action, fix now?
-/lily token audit     Detect token waste in the session.
-/lily judge-response  Score any AI response (paste it): Good/OK/Bad + reason + next.
-/lily fix-one         Fix only the single top approved issue, smallest safe change.
-```
-
-Non-technical owners: see `docs/FOR_NON_TECHNICAL_OWNERS.md`. No-Overwhelm rule: with `--simple`/owner mode, Lily shows max 5 issues, skips deep theory, always gives one next action.
-
-
-## v2.3.2 Zero-Reference Fast Paths
-
-Common owner/audit/bug/PRP/handoff commands now run directly from `SKILL.md` without loading reference files by default. Existing repos must check `.memory/` / `.skill/memory/` before loading any reference file. This is designed to save tokens and make Lily easier for non-technical users.
-
-Recommended first commands:
-
-```txt
-/lily owner audit
-/lily audit repo --simple --no-fix
-/lily audit ui --simple --no-fix
-/lily bug <issue> --diagnose-first
-/lily handoff
-```
-
-## v2.3 Execution Router
-
-Lily now includes execution contracts, PRP feature execution, existing repo maps, permission policies, personas, CI quality checks, golden tests, example runs, and the `/lily` / `/al` command layer.
-
-Start with:
-
-```txt
-/lily start
-/lily audit repo
-/lily audit ui
-/lily prp <feature>
-/lily bug <issue>
-/lily handoff
-```
-
-Low-token rule: fast-path first, check `.memory/` before references, use zero-reference answers for common tasks, and never load the whole pack for a scoped task.
+<a href="https://star-history.com/#adops-cyber/adghost-lily&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=adops-cyber/adghost-lily&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=adops-cyber/adghost-lily&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=adops-cyber/adghost-lily&type=Date" />
+  </picture>
+</a>

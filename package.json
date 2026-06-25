@@ -51,7 +51,7 @@
   "bugs": {
     "url": "https://github.com/adops-cyber/adghost-lily/issues"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "author": "AdGhost",
   "engines": {
     "node": ">=18"

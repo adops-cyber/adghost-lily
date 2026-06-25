@@ -23,7 +23,8 @@
     ".windsurfrules",
     "VERSION",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "NOTICE.md"
   ],
   "keywords": [
     "ai",

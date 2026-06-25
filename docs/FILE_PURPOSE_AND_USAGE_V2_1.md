@@ -178,9 +178,6 @@ Total files: 258
 | `references/57-api-design-guide.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
 | `references/58-cqrs-event-sourcing.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
 | `references/59-monitoring-observability.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
-| `references/60-ai-memory-system.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
-| `references/61-memory-schema-guide.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
-| `references/62-memory-agent-rules.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
 | `references/63-ai-builder-workflow.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
 | `references/64-stage-prompt-system.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |
 | `references/65-memory-operations.md` | Scoped lifecycle reference. Load only for the matching stage or problem. |

@@ -63,10 +63,22 @@ npx adghost-lily
 
 Run this in your project root. The installer is data-loss safe: it never overwrites a file that already exists (your `CLAUDE.md` / config is untouched). Pass `--force` to update Lily in place.
 
-### Supported IDEs
+### What `npx adghost-lily` installs
 
-Lily installs native adapter folders for:
-Claude Code, Cursor, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo, Continue, and Aider.
+The installer copies the shared runtime plus a native adapter per agent (it never overwrites files you already have):
+
+| Agent | Adapter it installs |
+|---|---|
+| **Claude Code** | `.claude/` (skill + rules) and `CLAUDE.md` |
+| **Cursor** | `.cursor/` (skill + rules) |
+| **Codex / AGENTS.md** | `.codex/` and `AGENTS.md` |
+| **Gemini CLI** | `GEMINI.md` |
+| **Antigravity** | `ANTIGRAVITY.md` |
+| **Windsurf** | `.windsurfrules` |
+
+Shared by every agent: `skills/`, `references/`, `templates/`, `prompts/`, `scripts/`, and a seeded `.memory/`.
+
+> Adapters for **Cline, Roo, Continue, GitHub Copilot, and Aider** also live in the repo (`.clinerules/`, `.roo/`, `.continue/`, `.github/`, `.aider.conf.yml`) — clone the repo to use those; they are not part of the `npx` install.
 
 ## Commands (Zero-Command Auto-Routed)
 

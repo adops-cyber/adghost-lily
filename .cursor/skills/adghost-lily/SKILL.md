@@ -547,6 +547,8 @@ Use when the user says: design, redesign, UI, UX, visual, layout, component, spa
 
 **UI is enforced (anti-slop):** `scripts/check-ui-slop.py` blocks emojis-as-icons, pure `#000`/`#FFF` backgrounds, blur-less shadows, Inter/Roboto/Arial fonts, `transition:all`, `scale(0)`, `<hr>`/`border-b` dividers, stock images (unsplash/pexels/placeholder), and nested same-radius corners. Load `references/ui-ux-design/PRO_UI_STANDARDS.md` for the rules.
 
+**UI gates are two-tier:** static slop scan on edit (`check-ui-slop.py`), plus a live Playwright visual check (`check-ui-visual.py`) on `/lily verify` when a dev server is running — screenshots at 375/1280 + horizontal-overflow + console-error asserts.
+
 **Real UI is not "spacing + text".** Flat, generic output = no design system + no depth model. The merged design skills (Impeccable, taste-skill, UI/UX Pro Max, Awesome DESIGN.md, Stitch, 21st.dev, SkillUI, WebGPU, Google Fonts, Playwright) live as loadable rule files in `references/ui-ux-design/skills/` — load the relevant one(s); their checks are mandatory, not decorative.
 
 **Redesign / "match this site"?** Extract the REAL design system first instead of guessing: `npx skillui --url <url> --mode ultra` (or `--dir`/`--repo`) → build against the extracted `DESIGN.md` + tokens (`references/ui-ux-design/skills/skillui.md`).

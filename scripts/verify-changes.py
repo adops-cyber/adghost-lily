@@ -166,6 +166,32 @@ def main():
             tail = "\n".join(out.splitlines()[-15:]) if out else ""
             results.append((label, "FAIL", tail))
 
+    # Tier 2 UI gate: live Playwright visual check. Boot a browser ONLY when the
+    # repo is actually a frontend project (vite/next config) AND Tier 1 (static
+    # ui-slop) did not fail - so the heavy browser runs only on already-clean code.
+    visual = Path(__file__).resolve().parent / "check-ui-visual.py"
+    is_frontend = any(
+        (root / f).exists()
+        for f in ("vite.config.ts", "vite.config.js", "vite.config.mjs",
+                  "next.config.ts", "next.config.js", "next.config.mjs")
+    )
+    slop_status = next((s for (l, s, _) in results if l == "ui-slop"), None)
+    if visual.is_file() and is_frontend and slop_status != "FAIL":
+        code, out = run([sys.executable, str(visual), "--quiet"], root)
+        low = (out or "").lower()
+        if code is None:
+            results.append(("ui-visual", "SKIP", out))
+        elif code != 0:
+            ran_any = True
+            failed = True
+            tail = "\n".join(out.splitlines()[-15:]) if out else ""
+            results.append(("ui-visual", "FAIL", tail))
+        elif "skipped" in low:
+            results.append(("ui-visual", "SKIP", out.strip()))
+        else:
+            ran_any = True
+            results.append(("ui-visual", "PASS", ""))
+
     for label, status, note in results:
         print(f"  {status:5} {label}")
     print("-" * 48)

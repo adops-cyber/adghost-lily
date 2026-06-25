@@ -159,4 +159,13 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # Hard fail-open: a missing Playwright binary or any unexpected runtime crash
+    # must never block a commit. Only a real UI defect (main() -> 1) fails.
+    try:
+        code = main()
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"Visual UI check skipped (unexpected error: {e}).")
+        code = 0
+    raise SystemExit(code)

@@ -19,7 +19,7 @@ import {
   statSync,
   copyFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -48,8 +48,20 @@ const ASSETS = [
 let copied = 0;
 let skipped = 0;
 
+// User-owned IDE config that --force must NEVER overwrite: a Lily update should
+// refresh the skill/rules/scripts but preserve the user's personal hooks and
+// settings. These paths are only ever written when they do not already exist.
+const PROTECTED = new Set([
+  ".claude/settings.json",
+  ".claude/settings.local.json",
+  ".cursor/hooks.json",
+  ".agents/hooks.json",
+]);
+
 function copyFileSafe(src, dest) {
-  if (existsSync(dest) && !force) {
+  const rel = relative(TARGET, dest).split(/[\\/]/).join("/");
+  const overwrite = force && !PROTECTED.has(rel);
+  if (existsSync(dest) && !overwrite) {
     skipped++;
     return;
   }

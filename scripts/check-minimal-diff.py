@@ -13,8 +13,8 @@ Rule (references/103-ingested-ponytail-patterns.md):
 Intent (bug fix vs feature/refactor) is read, in order, from:
   --message "<msg>"  ->  a commit-msg file passed as an arg (commit-msg hook)  ->
   .git/COMMIT_EDITMSG  ->  the current branch name.
-If intent can't be classified as a bug fix, the gate PASSES (it never blocks
-unclassified or feature work).
+Only an explicit feature/refactor bypasses the gate; "unknown" intent is treated
+as a fix and evaluated, so a plain commit (no conventional prefix) cannot bypass it.
 
 Diff source: staged changes if any (`git diff --cached`), else the working tree
 vs HEAD (`git diff HEAD`) - so it is useful both at commit time and from /lily verify.
@@ -167,10 +167,12 @@ def main():
     if intent == "unknown":
         intent = branch_intent()
 
-    if intent != "bugfix":
+    # Only an explicit feature/refactor bypasses the overbuild gate. "unknown"
+    # (e.g. a plain GitHub Desktop commit with no conventional prefix) is treated
+    # as a fix until proven otherwise, so the gate cannot be silently bypassed.
+    if intent == "feature":
         if not quiet:
-            label = intent if intent != "unknown" else "unclassified"
-            print(f"minimal-diff: PASS ({label} change - overbuild check applies to bug fixes only).")
+            print("minimal-diff: PASS (feature/refactor change - overbuild check applies to fixes).")
         return 0
 
     dargs = diff_args()
@@ -184,7 +186,7 @@ def main():
 
     reasons = []
     if added > MAX_FIX_LINES:
-        reasons.append(f"bug-fix diff adds +{added} lines (> {MAX_FIX_LINES})")
+        reasons.append(f"diff adds +{added} lines (> {MAX_FIX_LINES} for a fix)")
     if helpers:
         reasons.append("new utility/helper file(s): " + ", ".join(helpers))
 
@@ -192,12 +194,13 @@ def main():
         print(FAIL_LINE)
         for r in reasons:
             print(f"  - {r}")
-        print("  A fix should reuse existing code, not add bulk. If this is real new")
-        print("  functionality, commit it as a feature/refactor, not a fix.")
+        print("  A fix should reuse existing code, not add bulk. Downsize the diff,")
+        print("  or if this is real new functionality, use a `feat:` / `refactor:` commit.")
         return 1
 
+    label = "bug fix" if intent == "bugfix" else "unclassified change (treated as fix)"
     if not quiet:
-        print(f"minimal-diff: PASS (bug fix, +{added} lines, no new helper files).")
+        print(f"minimal-diff: PASS ({label}, +{added} lines, no new helper files).")
     return 0
 
 

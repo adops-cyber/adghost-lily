@@ -66,3 +66,35 @@ Should we fix now? Yes
 ## When to escalate to deep mode
 
 Escalate only if the owner asks `--deep`, or a `Critical` risk (exposed secret, no auth on sensitive endpoint, destructive migration) is found. Then load the matching domain reference (security/auth/database) for the single risky area, not the whole pack.
+
+---
+
+## /lily audit ui — plain-English output template (moved from SKILL.md)
+
+The mandatory plain-English structure for any UI/UX audit (live URL or codebase). Translate jargon; never show rule names or section numbers. Each problem says what it is, why it costs them (leads / trust / clarity / speed), and the fix in one breath.
+
+```txt
+## Site
+<name> — one plain sentence: what it does + who it's for.
+
+## First impression (the half-second test)
+2-3 plain sentences: what a new visitor thinks and whether it looks trustworthy/clear.
+
+## Score: __/100 — <plain verdict: Strong / Solid, a few fixes / Needs work / Rebuild basics>
+
+## What's working (max 5)
+- plain bullets
+
+## What's hurting you (max 6, worst first)
+- **<plain problem>** — why it costs you, then the fix. (no jargon, no rule refs)
+
+## Couldn't check without running it (needs a live render/speed test)
+- look & feel on mobile, load speed, animations, accessibility (color contrast, keyboard)
+- Offer once: "Want me to run the visual + speed + accessibility test?" (codebase: start the dev server then Playwright §8; live URL: run against the URL)
+
+## Do this first
+1. ... 2. ... 3.  (highest impact first)
+
+## Next
+one single next step
+```

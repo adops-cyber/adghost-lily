@@ -68,3 +68,45 @@ Use for `/lily audit`, `/lily owner audit`, review tasks. (Matches the existing 
 - `--variant=plan` → FAIL if `Data Flow` is missing.
 - `--variant=audit` → FAIL if `Score` / `Verdict` are missing (shares the existing audit checks).
 Without `--variant`, grading falls back to the generic Output Law (unchanged; golden tests stay green).
+
+---
+
+## Generic Result Structure (full reference — moved from SKILL.md)
+
+Every non-trivial task uses the **Output Law** at the top of `SKILL.md`. This is the full reference + examples that previously lived inline in the skill.
+
+**Status line — always first, pick ONE, no hedging** ("it should be fine" is banned):
+
+- `DONE & VERIFIED` — change made, a check ran and passed.
+- `DONE — NOT VERIFIED` — change made, no check ran. Not safe to trust yet.
+- `NEEDS YOUR APPROVAL` — touches something risky (login, database, payments, deploy, secrets, installing packages). Nothing changed yet.
+- `BLOCKED — NEED INFO` — can't proceed without one specific thing. Say what.
+- `ANSWER ONLY` — a question was answered; nothing in the project changed.
+
+**Body — lean, only what the task earns:**
+
+```txt
+Summary & Changes   1–2 sentences of what was done + bullets of files modified (or the exact diff)
+Proof               the exact check run + its result — OMIT this block entirely if no check ran
+Next                the single most important next action (not a menu)
+
+Risk & Rollback     ONLY when the task touches a dangerous surface (DB / auth / migrations /
+                    deploy / payments / package installs): risk level + the exact undo. Never
+                    for a UI tweak or standard bug fix. Flag real uncertainty inline in
+                    Summary as one phrase, not as a header.
+```
+
+Internal (owner does not read): append one line to `.memory/hot-memory.md` — decision · file touched · next task. No secrets.
+
+**Variants:**
+
+- **Quick question** (no project work): skip the form — give the answer plus one `Next` line.
+- **Full audit** ("how's my repo/site"): tell **ALL** — nothing capped or hidden. Lead with `Score: __/100` · `Verdict` (Good to continue / Clean up first / Stop and fix basics) · `Found: N — _ critical, _ high, _ medium, _ low`, then every confirmed issue grouped by severity (Critical → Low) and ranked inside each group as `<what> · <why it costs you> · <the fix>`. End with `Fix first: one thing` + `Don't touch:`. Never padded or invented to hit a number.
+- **Owner short view** (`--simple`): `Score` + `Verdict` + the few that matter most (worst first) + `Fix first` + `Don't touch`.
+- **Bug fix:** status · Symptom · Root Cause (not the symptom) · Affected layer/file · Smallest fix · Proof · Next.
+
+**Enforcement.** Self-check before sending: a status line is present, the body is lean (Summary & Changes · Proof only if a check ran · Next), no "done"/"verified" without real **Proof**, Risk & Rollback appears only for dangerous-surface changes, nothing padded/invented or boilerplate. Grade any saved response:
+
+```txt
+python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / FAIL
+```

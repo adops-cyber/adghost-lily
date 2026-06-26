@@ -306,31 +306,7 @@ Scoped output (single area): Output Law + score + **all confirmed issues** for t
 
 This format is mandatory for **every** UI/UX audit, not just live sites. If the target is a live URL, fetch it; if it's a codebase, read the components/pages/tokens. Either way, answer in **plain English for the owner**. Translate any jargon; **never show internal rule names, section numbers, or citations** (no "§9", no "rule 28", no skill jargon) in the output. Each problem must say what it is, why it costs them (leads / trust / clarity / speed), and the fix — in one breath. Use this exact structure:
 
-```txt
-## Site
-<name> — one plain sentence: what it does + who it's for.
-
-## First impression (the half-second test)
-2-3 plain sentences: what a new visitor thinks and whether it looks trustworthy/clear.
-
-## Score: __/100 — <plain verdict: Strong / Solid, a few fixes / Needs work / Rebuild basics>
-
-## What's working (max 5)
-- plain bullets
-
-## What's hurting you (max 6, worst first)
-- **<plain problem>** — why it costs you, then the fix. (no jargon, no rule refs)
-
-## Couldn't check without running it (needs a live render/speed test)
-- look & feel on mobile, load speed, animations, accessibility (color contrast, keyboard)
-- Offer once: "Want me to run the visual + speed + accessibility test?" (codebase: start the dev server then Playwright §8; live URL: run against the URL)
-
-## Do this first
-1. ... 2. ... 3.  (highest impact first)
-
-## Next
-one single next step
-```
+Plain-English output template (`## Site` → First impression → Score → What's working → What's hurting you → Couldn't check → Do this first → Next): `references/89-owner-mode-scorecard.md`.
 
 Keep it concrete and warm, not a lecture. The 15 website principles + anti-slop rules inform *what you flag*, but the user only sees plain language. **Before scoring, internally cover every row of the audit-coverage matrix** (`references/ui-ux-design/skills/README.md`): design system, color, typography, surface depth, components, layout/structure, motion, copy/conversion, accessibility, performance, responsive. Anything you can't verify from the page goes under "Couldn't check from here." Full depth: `references/ui-ux-design/COMPONENT_SYSTEM.md` §9; live visual/speed/a11y test: §8.
 
@@ -352,29 +328,7 @@ Proof (omit if no check ran)
 Next — one thing
 ```
 
-#### `/lily bug browser-console`
-
-Persona: Bug Investigator. For JS console errors, runtime exceptions, warnings in the browser.
-
-- Evidence: exact console message + full stack, `file:line` (use sourcemaps), repro steps, browser/version, last deploy/commit.
-- Likely causes (ranked): undefined/null access, bad import/missing default export, stale bundle/cache, build-time env var missing, blocked third-party script, CSP violation.
-- Fix: map stack to source → reproduce → smallest guard/fix → confirm console is clean. Use the `/lily bug` Return contract.
-
-#### `/lily bug network`
-
-Persona: Bug Investigator. For failed/abnormal HTTP requests.
-
-- Evidence: request URL + method, status code, response body, request/response headers, exact CORS error text, timing, Network HAR.
-- Likely causes by class: `0`/CORS → CORS config or mixed content; `4xx` → wrong base URL/env, missing/expired auth, request-contract/validation; `5xx` → server error/timeout; throttling → rate limit.
-- Fix: classify by status first, inspect both the client call and the server route, fix one layer, verify the request succeeds. Use the `/lily bug` Return contract.
-
-#### `/lily bug hydration`
-
-Persona: Bug Investigator. For SSR/CSR mismatches (React/Next/Nuxt/SvelteKit).
-
-- Evidence: hydration warning text (e.g. "Hydration failed" / "Text content did not match"), the component, server-vs-client HTML diff, framework + version.
-- Likely causes (ranked): non-deterministic render (`Date`/`Math.random`/locale), browser-only API during render, invalid HTML nesting, `typeof window` branching, mismatched state/props, third-party DOM mutation.
-- Fix: isolate the component → make render deterministic or defer to client (`useEffect` / dynamic import `ssr:false`) → confirm the warning is gone. Use the `/lily bug` Return contract.
+Sub-variants — `/lily bug browser-console` · `network` · `hydration` (evidence checklist, ranked causes, and fix path for each): `references/17-debugging-playbooks.md`.
 
 ### `/lily prp <feature>`
 
@@ -570,79 +524,16 @@ Then run the §7 pre-ship visual check + the 41 anti-slop rules in `UNIFIED_DESI
 
 ---
 
-## Lily Result Structure (reference — enforced via Output Law above)
+## Lily Result Structure
 
-Every non-trivial task uses the **Output Law** at the top of this file. This section is the full reference + examples.
-
-**Status line — always first, pick ONE, no hedging** ("it should be fine" is banned):
-
-- `DONE & VERIFIED` — change made, a check ran and passed.
-- `DONE — NOT VERIFIED` — change made, no check ran. Not safe to trust yet.
-- `NEEDS YOUR APPROVAL` — touches something risky (login, database, payments, deploy, secrets, installing packages). Nothing changed yet.
-- `BLOCKED — NEED INFO` — can't proceed without one specific thing. Say what.
-- `ANSWER ONLY` — a question was answered; nothing in the project changed.
-
-**Body — lean, only what the task earns:**
-
-```txt
-Summary & Changes   1–2 sentences of what was done + bullets of files modified (or the exact diff)
-Proof               the exact check run + its result — OMIT this block entirely if no check ran
-Next                the single most important next action (not a menu)
-
-Risk & Rollback     ONLY when the task touches a dangerous surface (DB / auth / migrations /
-                    deploy / payments / package installs): risk level + the exact undo. Never
-                    for a UI tweak or standard bug fix. Flag real uncertainty inline in
-                    Summary as one phrase, not as a header.
-```
-
-Internal (owner does not read): append one line to `.memory/hot-memory.md` — decision · file touched · next task. No secrets.
-
-**Variants:**
-
-- **Quick question** (no project work): skip the form — give the answer plus one `Next` line.
-- **Full audit** ("how's my repo/site"): tell **ALL** — nothing capped or hidden. Lead with `Score: __/100` · `Verdict` (Good to continue / Clean up first / Stop and fix basics) · `Found: N — _ critical, _ high, _ medium, _ low`, then every confirmed issue grouped by severity (Critical → Low) and ranked inside each group as `<what> · <why it costs you> · <the fix>`. End with `Fix first: one thing` + `Don't touch:`. Never padded or invented to hit a number.
-- **Owner short view** (`--simple`): `Score` + `Verdict` + the few that matter most (worst first) + `Fix first` + `Don't touch`.
-- **Bug fix:** status · Symptom · Root Cause (not the symptom) · Affected layer/file · Smallest fix · Proof · Next.
-
-**Enforcement.** Self-check before sending: a status line is present, the body is lean (Summary & Changes · Proof only if a check ran · Next), no "done"/"verified" without real **Proof**, Risk & Rollback appears only for dangerous-surface changes, nothing padded/invented or boilerplate. Grade any saved response:
-
-```txt
-python scripts/check-execution-form.py <response.md>   ->   Form: PASS / WEAK / FAIL
-```
+Full reference — status-line glossary, lean body, owner/full-audit/bug variants, and the `check-execution-form.py` grader: `references/102-enhanced-result-structures.md`. The Output Law at the top of this file is the enforced floor.
 
 ---
 
 ## Personas & Subagent Orchestration
 
-**Personas** = specialist lens per task (changes priorities, not truth). Registry: `templates/lily-agents.json`; deep table: `references/84-lily-personas.md`. Assign one by scope (security→Security Reviewer, frontend/backend/ui/db/bug/docs/plan/tests/ops → the matching specialist).
-
-**Subagent orchestration** — `/lily orchestrate <goal>` or `/lily audit repo --parallel`. Lily supplies the recipe + registry (`templates/lily-agents.json`); the host IDE spawns the subagents (Cursor Task tool, Claude Code subagents, Antigravity subagents). Hard rules:
-
-- **Read-only audits fan out in parallel** (security · frontend · backend · ui · docs), each with its persona, then merge into ONE report (overall + per-area scores + ranked fixes).
-- **Writes are serialized** — never run parallel edits on the same repo. Apply fixes one at a time.
-- **Done gate (enforced, not optional).** A build/fix orchestration is done only when ALL gates exit 0: `secure-edit-check.py` (no HIGH vuln/secret) + `verify-changes.py` (lint/type/test/build) + `security-gate.py` for security-sensitive work. If a gate fails, loop back to a serial `apply-fix` and re-run only the failed gate. Never report done/secure without gate output.
-- **Token-lean.** Subagents only for separable scopes (not 1-file): memory-first, own scope, ≤1 ref, return a ranked list (issue·severity·file:line). Merge once; don't re-read another's files. Gates run once at the end (per-edit scan + pre-commit are harness-run, 0 model tokens).
-
-Flow: decompose goal → assign personas → run parallel read-only subagents → merge ranked findings → apply fixes serially → pass the done gate → record. Validate the registry: `python scripts/check-agents.py`.
-
-### Parallel Orchestration Mode (v3.1 — auto-fracture, approval-gated)
-
-**Trigger (propose, never auto-run writers).** When a build/fix spans **>1 architectural domain OR would modify >3 files** AND the scopes are genuinely **disjoint**, propose Parallel Orchestration Mode. This does **not** override the scope gate: nothing is spawned or written until you approve. Status stays `NEEDS YOUR APPROVAL`; after a clean merge it becomes `DONE & VERIFIED`. Lily supplies the recipe; the host IDE spawns the agents (read-only audit fan-out still needs no approval).
-
-**Spawn banner (body line, not the status).** The five status labels are fixed (`check-execution-form.py` allows no others), so the parallel banner is a **mandatory first body line**, with the status line still canonical:
-
-```txt
-[PARALLEL EXECUTION] Spawning N isolated agents · targets: [file1, file2, …] · internal verification REQUIRED
-```
-
-**Disjoint scopes (enforced, not promised).** Each agent gets an isolated, non-overlapping file set — **no two agents may touch the same file.** Validate the assignment before spawning: `python scripts/check-parallel-scopes.py <assignment.json>` (exit 1 on any shared file, incl. case-only collisions). A shared file means assign it to exactly one agent or do it serially. Writes are never parallel on the same file.
-
-**Strict sub-agent constraints:**
-- **Self-verify before return.** Each runs `/lily verify` (+ `/lily secure` if security-touching) on its own files; on failure runs the Reflection Loop (max 3). Returns only passing code, else `BLOCKED — NEED INFO`; merge rejects failing work.
-- **Token starvation.** Fed only its scope's file(s) + relevant `<tldr>` headers — never whole references or another agent's files.
-- **Minimal return.** No logs/thoughts/file dumps; write to disk, return one line (e.g. `AuthController.py — created, gates passed`).
-
-**Merge + done gate.** Merge once; never re-read an owned file. Done only when every scope passed `secure-edit-check.py` + `verify-changes.py` (+ `security-gate.py` for security work); a HIGH finding stops that agent's loop and blocks merge. A 1–3 file change runs inline, not in parallel.
+Trigger: `/lily orchestrate <goal>` or `/lily audit repo --parallel` — one persona per scope; read-only audits fan out in parallel, writes stay serial, done gate must pass before "done".
+Full persona registry, orchestration rules, and Parallel Orchestration Mode (auto-fracture, disjoint scopes via `check-parallel-scopes.py`, spawn banner): `references/84-lily-personas.md`. Validate registry: `python scripts/check-agents.py`.
 
 ---
 
@@ -683,24 +574,6 @@ Flow: decompose goal → assign personas → run parallel read-only subagents �
 Always strip noise: stale logs, generated files, full stack traces, commented-out code, unrelated docs.
 
 **Advisory model hint:** when a stage clearly mismatches the model (mechanical work on Opus, architecture/security/`evolve` on Haiku), emit `[MODEL HINT] suits <tier> — consider /model <tier>` (advisory; the user switches, `references/99`).
-
----
-
-## How Lily compares (honest)
-
-| Capability | **Lily** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (~60k★) |
-|---|---|---|
-| **Output contract** | Status line + Proof + `check-execution-form.py` grader + always-on rule | Per-skill workflows; verify in prose |
-| **Security** | 7 Python scanners + write-time hook + pre-commit block | `security-and-hardening` skill (prompt-led) |
-| **Memory / continuity** | `.memory/` + auto journal hooks + instincts | Varies by skill |
-| **UI/UX depth** | 10 merged skills + Playwright CLI + anti-slop detectors | `frontend-ui-engineering` skill |
-| **Multi-IDE** | Cursor · Claude · Codex · Antigravity copies + hooks | Cursor · Claude · Antigravity docs |
-| **Token discipline** | Fast-path · memory-first · max 1–2 refs | Load skill on demand |
-| **Lifecycle breadth** | 20-stage router + 80+ references | 24 phase skills |
-
-**Lily's edge:** executable gates (not prompt-only), defensive security depth, enforced plain-English owner output, existing-repo recovery, and an approval-gated self-improvement loop.
-
-**Gap vs agent-skills:** fewer named lifecycle skills (they ship 24; Lily routes via Stage Router) — install upstream for niche workflows. Lily's enforcement (gates, grader, hooks) is the differentiator.
 
 ---
 

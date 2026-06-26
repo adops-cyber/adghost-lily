@@ -95,6 +95,22 @@ You can just talk to Lily in plain English, but these explicit commands are avai
 | `/lily evolve` | Audit past sessions and propose self-improvements for approval. |
 | `/lily handoff` | Save state to `.memory/` for the next session. |
 
+## How Lily compares (honest)
+
+| Capability | **Lily** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (~60k★) |
+|---|---|---|
+| **Output contract** | Status line + Proof + `check-execution-form.py` grader + always-on rule | Per-skill workflows; verify in prose |
+| **Security** | 7 Python scanners + write-time hook + pre-commit block | `security-and-hardening` skill (prompt-led) |
+| **Memory / continuity** | `.memory/` + auto journal hooks + instincts | Varies by skill |
+| **UI/UX depth** | 10 merged skills + Playwright CLI + anti-slop detectors | `frontend-ui-engineering` skill |
+| **Multi-IDE** | Cursor · Claude · Codex · Antigravity copies + hooks | Cursor · Claude · Antigravity docs |
+| **Token discipline** | Fast-path · memory-first · max 1–2 refs | Load skill on demand |
+| **Lifecycle breadth** | 20-stage router + 80+ references | 24 phase skills |
+
+**Lily's edge:** executable gates (not prompt-only), defensive security depth, enforced plain-English owner output, existing-repo recovery, and an approval-gated self-improvement loop.
+
+**Gap vs agent-skills:** fewer named lifecycle skills (they ship 24; Lily routes via Stage Router) — install upstream for niche workflows. Lily's enforcement (gates, grader, hooks) is the differentiator.
+
 ## FAQ
 
 **Does it need a config file?**

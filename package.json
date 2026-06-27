@@ -1,6 +1,6 @@
 {
   "name": "adghost-lily",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "Lily (built by AdGhost) - an enforced, multi-IDE AI engineering skill pack: status-line output contract, executable security / UI-slop / minimal-diff gates, persistent memory, and a 20-stage router. Installs into Claude Code, Cursor, Codex, Antigravity, Copilot, Windsurf, Cline, Roo, and Continue.",
   "type": "module",
   "bin": {

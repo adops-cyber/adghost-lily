@@ -474,6 +474,19 @@ Use this only when a fast path is not enough.
 
 Trigger: write, build, generate, create, scaffold, implement, add, code, refactor.
 
+### Minimal-Code Ladder (every write/build/generate task — before writing code)
+
+Stop at the first rung that holds; don't descend further than the task needs:
+
+1. **Does this need to exist?** → No: skip it (YAGNI). Don't build what wasn't asked for.
+2. **Does the language/stdlib already do it?** → Use that, write nothing.
+3. **Is there a native platform feature?** (e.g. `<input type="date">`, CSS, a built-in API) → Use it instead of a component/library.
+4. **Is it already an installed dependency?** → Use it; don't add a new one.
+5. **Can it be one line / a few lines?** → Write that, not an abstraction.
+6. **Only then:** write the minimum that works.
+
+Lazy, not careless: never cut input validation, error handling, security, or accessibility to save lines — those stay regardless of rung. The diff stays small because the code is *necessary*, not golfed.
+
 **Diagram-first (v3.0):** before backend or complex frontend code with real structure (multi-hop data flow, a state machine, a non-trivial component tree), emit an Excalidraw diagram first (`skills/excalidraw/SKILL.md`) and build against it. Skip for 1–2 file or obvious changes.
 
 Run the **Agentic Coding Loop** above. Identify the layer (frontend · backend · API · database · script · config), check memory/conventions first, apply **secure-by-default rules** (`references/96-secure-coding-rules.md`), and pass `/lily gate` before non-trivial features.
